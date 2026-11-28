@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PopQ! - コメント・質問共有</title>
+  <style>
+    :root {
+      --bg-page: #0d1117;
+      --bg-surface: #161b22;
+      --bg-subtle: #1f2630;
+      --bg-card: #12171f;
+      --ink: #e6edf3;
+      --ink-muted: #8b949e;
+      --line: #30363d;
+      --line-bright: #58a6ff;
+      --accent-cyan: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-amber: #d29922;
+      --accent-purple: #bc8cff;
+      --accent-rose: #ff7b72;
+      --shadow: 4px 4px 0px #010409;
+      --shadow-sm: 2px 2px 0px #010409;
+      --code-font: "SF Mono", "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, Monaco, Consolas, "Hiragino Kaku Gothic ProN", "Yu Gothic", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--code-font);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 60px;
+    }
+
+    /* Room Lobby (Initial Entry Screen) */
+    .lobby-view {
+      max-width: 720px;
+      margin: 32px auto 0;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px 32px;
+      text-align: center;
+    }
+
+    .lobby-view.hidden {
+      display: none;
+    }
+
+    .lobby-title {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent-cyan);
+    }
+
+    .lobby-sub {
+      margin: 0 0 24px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .room-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 620px) {
+      .room-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .room-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 24px 18px;
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-family: var(--code-font);
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .room-card-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent-cyan);
+      transform: translate(-2px, -2px);
+    }
+
+    .room-card-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .room-card-btn[data-enter-room="てっつがく"] .room-card-name {
+      color: var(--accent-purple);
+    }
+
+    .room-card-desc {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .lobby-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+      min-height: 22px;
+    }
+
+    /* Workspace View (Inside a Room) */
+    .workspace-view {
+      display: block;
+    }
+
+    .workspace-view.hidden {
+      display: none;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--accent-cyan);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .room-pill {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: rgba(63, 185, 80, 0.14);
+      color: var(--accent-green);
+      border: 1.5px solid var(--accent-green);
+      border-radius: 999px;
+      padding: 2px 12px;
+    }
+
+    .sync-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(210, 153, 34, 0.14);
+      color: var(--accent-amber);
+      border: 1.5px solid var(--accent-amber);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .sync-badge.live {
+      background: rgba(88, 166, 255, 0.14);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: var(--code-font);
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      background: var(--bg-card);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--accent-cyan);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #010409;
+    }
+
+    .btn-primary {
+      background: rgba(88, 166, 255, 0.18);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-primary:hover {
+      background: rgba(88, 166, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .btn-teacher.active {
+      background: rgba(188, 140, 255, 0.2);
+      color: var(--accent-purple);
+      border-color: var(--accent-purple);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 330px) 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .panel-title {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--accent-cyan);
+    }
+
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--code-font);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg-card);
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .textarea-input {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+    }
+
+    .status-line {
+      margin-top: 10px;
+      min-height: 22px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    /* Bulletin Board Area */
+    .board-panel {
+      position: relative;
+      background: #090c10;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px 24px;
+      background-image: radial-gradient(#262d36 1px, transparent 1px);
+      background-size: 20px 20px;
+      overflow: hidden;
+    }
+
+    .board-panel.board-shake {
+      animation: boardImpactShake 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes boardImpactShake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-3px, 4px); }
+      45% { transform: translate(3px, -2px); }
+      70% { transform: translate(-2px, 1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .board-pins {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      pointer-events: none;
+    }
+
+    .board-pin {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--accent-cyan);
+    }
+
+    .feed-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .feed-heading {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+    }
+
+    .feed-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .teacher-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--accent-purple);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+    }
+
+    .teacher-bar.visible {
+      display: flex;
+    }
+
+    /* Center-Gravitation Interactive Board Stage */
+    .board-stage {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      border-radius: 12px;
+      touch-action: none;
+    }
+
+    .bubble-item {
+      position: absolute;
+      width: 280px;
+      max-width: calc(100% - 20px);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 15px 17px 17px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      will-change: left, top, transform;
+      transition: left 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+                  top 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+
+    .bubble-item.dragging-local {
+      cursor: grabbing;
+      z-index: 90 !important;
+      transition: none !important;
+      transform: scale(1.04) rotate(-1.2deg);
+      border-color: var(--accent-cyan);
+      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.85);
+    }
+
+    .bubble-item.dragging-remote {
+      z-index: 85 !important;
+      transition: left 0.09s linear, top 0.09s linear !important;
+      transform: scale(1.03) rotate(1deg);
+      border-color: var(--accent-purple);
+      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.75);
+    }
+
+    .bubble-item::before {
+      content: "";
+      position: absolute;
+      left: 28px;
+      bottom: -14px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 14px solid var(--line);
+    }
+
+    .bubble-item::after {
+      content: "";
+      position: absolute;
+      left: 29px;
+      bottom: -12px;
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 12px solid var(--bg-surface);
+    }
+
+    .bubble-item.answered {
+      background: #14181f;
+      border-color: #262c36;
+      opacity: 0.78;
+    }
+
+    .bubble-item.answered::after {
+      border-top-color: #14181f;
+    }
+
+    .bubble-item.is-center-star {
+      border-color: var(--accent-amber);
+      box-shadow: 5px 5px 0px rgba(210, 153, 34, 0.35);
+    }
+
+    .bubble-item.slam-enter {
+      animation: boardSlam 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .bubble-item.floating-wake {
+      animation: bubbleFloatGentle 1.6s ease-in-out;
+    }
+
+    /* "Bom!" Dust Puff Animation (~3 seconds) */
+    .dust-ring {
+      position: absolute;
+      inset: -16px;
+      border-radius: 26px;
+      border: 2px dashed rgba(88, 166, 255, 0.65);
+      pointer-events: none;
+      z-index: 4;
+      animation: dustRingBoom 3s cubic-bezier(0.12, 0.85, 0.24, 1) forwards;
+    }
+
+    .dust-puff {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--puff-size, 42px);
+      height: var(--puff-size, 42px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(88, 166, 255, 0.45) 0%, rgba(188, 140, 255, 0.22) 55%, rgba(13, 17, 23, 0) 100%);
+      border: 1px solid rgba(88, 166, 255, 0.4);
+      pointer-events: none;
+      z-index: 7;
+      animation: dustPuffFloat 3s cubic-bezier(0.14, 0.88, 0.28, 1) forwards;
+    }
+
+    .dust-speck {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--speck-size, 8px);
+      height: var(--speck-size, 8px);
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      pointer-events: none;
+      z-index: 8;
+      animation: dustSpeckFly 2.8s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
+    }
+
+    @keyframes boardSlam {
+      0% {
+        opacity: 0;
+        transform: scale(1.75) translateY(-45px) rotate(-3deg);
+      }
+      38% {
+        opacity: 1;
+        transform: scale(0.92) translateY(5px) rotate(1deg);
+      }
+      62% {
+        transform: scale(1.04) translateY(-2px) rotate(-0.5deg);
+      }
+      82% {
+        transform: scale(0.99) translateY(1px) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0px) rotate(0deg);
+      }
+    }
+
+    @keyframes dustRingBoom {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.75);
+      }
+      25% {
+        opacity: 0.7;
+        transform: scale(1.18);
+      }
+      70% {
+        opacity: 0.28;
+        transform: scale(1.36);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.48);
+      }
+    }
+
+    @keyframes dustPuffFloat {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(0.35);
+      }
+      14% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55)) scale(1.05);
+      }
+      55% {
+        opacity: 0.65;
+        transform: translate(-50%, -50%) translate(var(--dx), calc(var(--dy) - 10px)) scale(1.35);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.18), calc(var(--dy) - 28px)) scale(1.65);
+      }
+    }
+
+    @keyframes dustSpeckFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(0.5);
+      }
+      35% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.25), calc(var(--dy) + 18px)) scale(0.3);
+      }
+    }
+
+    @keyframes bubbleFloatGentle {
+      0% {
+        transform: translateY(0px) scale(1);
+      }
+      35% {
+        transform: translateY(-10px) scale(1.03);
+      }
+      70% {
+        transform: translateY(-4px) scale(1.01);
+      }
+      100% {
+        transform: translateY(0px) scale(1);
+      }
+    }
+
+    .bubble-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-green);
+      background: rgba(63, 185, 80, 0.16);
+      color: var(--accent-green);
+    }
+
+    .author-time {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .bubble-body {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .bubble-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wakaru-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--code-font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent-cyan);
+      background: rgba(88, 166, 255, 0.1);
+      color: var(--accent-cyan);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .wakaru-btn:hover {
+      background: rgba(88, 166, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .wakaru-btn.voted {
+      background: rgba(63, 185, 80, 0.22);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .wakaru-count {
+      background: var(--bg-card);
+      color: var(--accent-amber);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .teacher-item-actions {
+      display: none;
+      gap: 6px;
+    }
+
+    .teacher-item-actions.visible {
+      display: flex;
+    }
+
+    .empty-state {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(440px, 90%);
+      text-align: center;
+      padding: 32px 18px;
+      border: 1.5px dashed var(--line);
+      border-radius: 14px;
+      background: var(--bg-surface);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .modal-desc {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .qr-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .url-box {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: var(--code-font);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--accent-green);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Step 1: Room Selection Lobby -->
+    <section id="lobbyView" class="lobby-view" aria-label="ルーム選択">
+      <h1 class="lobby-title">PopQ!</h1>
+      <p class="lobby-sub">入るルームを選んでください</p>
+
+      <div class="room-cards">
+        <button class="room-card-btn" type="button" data-enter-room="おうりん">
+          <span class="room-card-name">おうりん</span>
+          <span class="room-card-desc">おうりんルームに入る</span>
+        </button>
+        <button class="room-card-btn" type="button" data-enter-room="てっつがく">
+          <span class="room-card-name">てっつがく</span>
+          <span class="room-card-desc">てっつがくルームに入る</span>
+        </button>
+      </div>
+
+      <div id="lobbyStatus" class="lobby-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Step 2: Room Workspace -->
+    <div id="workspaceView" class="workspace-view hidden">
+      <header class="topbar">
+        <div class="brand-block">
+          <h1 class="brand-title">
+            PopQ!
+            <span id="currentRoomPill" class="room-pill">おうりん</span>
+            <span id="syncBadge" class="sync-badge">接続準備中</span>
+          </h1>
+          <p class="brand-sub">コメント、質問があったらどうぞ</p>
+        </div>
+
+        <div class="controls-row">
+          <button id="backToLobbyBtn" class="btn" type="button">ルーム選択に戻る</button>
+          <button id="qrOpenBtn" class="btn" type="button">QR表示</button>
+          <button id="teacherToggleBtn" class="btn btn-teacher" type="button">先生モード</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel" aria-label="投稿フォーム">
+          <h2 class="panel-title">投稿する</h2>
+
+          <form id="postForm">
+            <div class="field">
+              <label for="nicknameInput">ニックネーム（任意）</label>
+              <input id="nicknameInput" class="text-input" type="text" maxlength="20" placeholder="例：窓際の人（匿名でも投稿できます）" />
+            </div>
+
+            <div class="field">
+              <label for="bodyInput">コメント・質問内容</label>
+              <textarea id="bodyInput" class="textarea-input" maxlength="500" placeholder="コメント、質問があったらどうぞ" required></textarea>
+            </div>
+
+            <button class="btn btn-primary submit-btn" type="submit">投稿する</button>
+            <div id="statusLine" class="status-line" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section id="boardPanel" class="board-panel" aria-label="掲示板">
+          <div class="board-pins" aria-hidden="true">
+            <span class="board-pin"></span>
+            <span class="board-pin"></span>
+          </div>
+
+          <div class="feed-header">
+            <h2 id="feedHeading" class="feed-heading">掲示板</h2>
+            <div id="feedMeta" class="feed-meta">0件</div>
+          </div>
+
+          <div id="teacherBar" class="teacher-bar">
+            <span>先生モード：回答済みの切り替え・削除・リセットができます</span>
+            <button id="resetRoomBtn" class="btn btn-sm" type="button">ルーム内を全消去</button>
+          </div>
+
+          <div id="boardStage" class="board-stage"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card">
+      <h2 id="qrModalTitle" class="modal-title">アクセス用QRコード</h2>
+      <p id="qrModalDesc" class="modal-desc">現在のページURLとルーム情報からQRコードを表示します</p>
+      <div id="qrFrame" class="qr-frame"></div>
+      <input id="shareUrlInput" class="url-box" type="text" readonly aria-label="共有URL" />
+      <div class="modal-actions">
+        <button id="copyUrlBtn" class="btn btn-primary btn-sm" type="button">URLをコピー</button>
+        <button id="closeQrBtn" class="btn btn-sm" type="button">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 【ここにご自身の firebaseConfig を貼り付けてください】
+    // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
+    // =========================================================================
+    const firebaseConfig = {
+  apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
+  authDomain: "tetsu-bb810.firebaseapp.com",
+  projectId: "tetsu-bb810",
+  storageBucket: "tetsu-bb810.firebasestorage.app",
+  messagingSenderId: "651155902738",
+  appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
+  measurementId: "G-R7Z9PMM4CV"
+    };
+    // =========================================================================
+
+    const VALID_ROOMS = ["おうりん", "てっつがく"];
+    const clientId = "c_" + Math.random().toString(36).slice(2, 9);
+    const localRoomStore = new Map();
+    let currentRoom = null;
+    let teacherMode = false;
+    const votedIds = new Set();
+    const knownPostIds = new Set();
+    const slamPlayedIds = new Set();
+    const activeLocalDrags = new Map();
+    const cardElements = new Map();
+    let lastDragPushAt = 0;
+
+    let db = null;
+    let firestoreEnabled = false;
+    let unsubscribeRoom = null;
+
+    const lobbyView = document.getElementById("lobbyView");
+    const workspaceView = document.getElementById("workspaceView");
+    const lobbyStatus = document.getElementById("lobbyStatus");
+    const enterRoomBtns = Array.from(document.querySelectorAll("[data-enter-room]"));
+    const backToLobbyBtn = document.getElementById("backToLobbyBtn");
+    const currentRoomPill = document.getElementById("currentRoomPill");
+    const syncBadge = document.getElementById("syncBadge");
+    const postForm = document.getElementById("postForm");
+    const nicknameInput = document.getElementById("nicknameInput");
+    const bodyInput = document.getElementById("bodyInput");
+    const statusLine = document.getElementById("statusLine");
+    const boardPanel = document.getElementById("boardPanel");
+    const boardStage = document.getElementById("boardStage");
+    const feedHeading = document.getElementById("feedHeading");
+    const feedMeta = document.getElementById("feedMeta");
+    const teacherToggleBtn = document.getElementById("teacherToggleBtn");
+    const teacherBar = document.getElementById("teacherBar");
+    const resetRoomBtn = document.getElementById("resetRoomBtn");
+    const qrOpenBtn = document.getElementById("qrOpenBtn");
+    const qrModal = document.getElementById("qrModal");
+    const qrFrame = document.getElementById("qrFrame");
+    const qrModalDesc = document.getElementById("qrModalDesc");
+    const shareUrlInput = document.getElementById("shareUrlInput");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const closeQrBtn = document.getElementById("closeQrBtn");
+
+    function isConfigReady(cfg) {
+      return Boolean(
+        cfg &&
+        cfg.apiKey &&
+        cfg.apiKey !== "YOUR_API_KEY" &&
+        cfg.projectId &&
+        cfg.projectId !== "YOUR_PROJECT_ID"
+      );
+    }
+
+    function updateSyncBadgeText() {
+      if (!isConfigReady(firebaseConfig)) {
+        syncBadge.textContent = "ローカル動作（Firebase未設定）";
+        syncBadge.classList.remove("live");
+        lobbyStatus.textContent = "Firebase未設定のためローカル動作です";
+      } else if (firestoreEnabled) {
+        syncBadge.textContent = "リアルタイム共有中";
+        syncBadge.classList.add("live");
+        lobbyStatus.textContent = "リアルタイム共有の準備ができています";
+      } else {
+        syncBadge.textContent = "ローカル動作（接続エラー）";
+        syncBadge.classList.remove("live");
+        lobbyStatus.textContent = "Firebase接続エラーのためローカル動作です";
+      }
+    }
+
+    function initFirebase() {
+      if (!isConfigReady(firebaseConfig)) {
+        firestoreEnabled = false;
+        updateSyncBadgeText();
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        firestoreEnabled = true;
+        updateSyncBadgeText();
+        if (currentRoom) {
+          subscribeToRoom(currentRoom);
+        }
+      } catch (err) {
+        console.error("Firebase init failed:", err);
+        firestoreEnabled = false;
+        updateSyncBadgeText();
+      }
+    }
+
+    function readInitialRoomFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramRoom = params.get("room");
+        if (paramRoom && VALID_ROOMS.includes(paramRoom)) {
+          return paramRoom;
+        }
+        return null;
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function showLobby() {
+      currentRoom = null;
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+      lobbyView.classList.remove("hidden");
+      workspaceView.classList.add("hidden");
+      updateSyncBadgeText();
+    }
+
+    function enterRoom(roomName) {
+      if (!VALID_ROOMS.includes(roomName)) return;
+      currentRoom = roomName;
+      currentRoomPill.textContent = roomName;
+      feedHeading.textContent = roomName + " の掲示板";
+
+      statusLine.textContent = "「" + roomName + "」ルームに入りました";
+      lobbyView.classList.add("hidden");
+      workspaceView.classList.remove("hidden");
+
+      if (firestoreEnabled) {
+        subscribeToRoom(currentRoom);
+      } else {
+        render(null, null);
+      }
+    }
+
+    function getShareUrl() {
+      const targetRoom = currentRoom || "おうりん";
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("room", targetRoom);
+        return url.toString();
+      } catch (_err) {
+        return window.location.href;
+      }
+    }
+
+    function getLocalPosts(roomName) {
+      if (!localRoomStore.has(roomName)) {
+        localRoomStore.set(roomName, []);
+      }
+      return localRoomStore.get(roomName);
+    }
+
+    function getPostsCollectionRef(roomName) {
+      return collection(db, "popq_rooms", roomName, "posts");
+    }
+
+    function subscribeToRoom(roomName) {
+      if (!firestoreEnabled || !db || !roomName) return;
+      if (unsubscribeRoom) {
+        unsubscribeRoom();
+        unsubscribeRoom = null;
+      }
+
+      knownPostIds.clear();
+      let isInitialSnapshot = true;
+
+      const colRef = getPostsCollectionRef(roomName);
+      unsubscribeRoom = onSnapshot(
+        colRef,
+        function (snapshot) {
+          if (currentRoom !== roomName) return;
+          const nextPosts = [];
+          let newlyAddedSlamId = null;
+
+          snapshot.forEach(function (docSnap) {
+            const data = docSnap.data() || {};
+            const post = {
+              id: docSnap.id,
+              nickname: data.nickname || "",
+              body: data.body || "",
+              wakaru: Number(data.wakaru) || 0,
+              answered: Boolean(data.answered),
+              createdAt: Number(data.createdAt) || Date.now(),
+              dragRatioX: typeof data.dragRatioX === "number" ? data.dragRatioX : null,
+              dragRatioY: typeof data.dragRatioY === "number" ? data.dragRatioY : null,
+              dragBy: data.dragBy || null
+            };
+            nextPosts.push(post);
+
+            if (!isInitialSnapshot && !knownPostIds.has(post.id)) {
+              newlyAddedSlamId = post.id;
+            }
+            knownPostIds.add(post.id);
+          });
+
+          isInitialSnapshot = false;
+          localRoomStore.set(roomName, nextPosts);
+          render(null, newlyAddedSlamId);
+        },
+        function (err) {
+          console.error("Firestore snapshot error:", err);
+          syncBadge.textContent = "同期エラー（ルール確認）";
+          syncBadge.classList.remove("live");
+          statusLine.textContent = "Firestoreの読み取り権限（ルール）を確認してください";
+        }
+      );
+    }
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return hh + ":" + mm;
+    }
+
+    function triggerBoardImpact() {
+      boardPanel.classList.remove("board-shake");
+      void boardPanel.offsetWidth;
+      boardPanel.classList.add("board-shake");
+    }
+
+    function attachDustBurst(card) {
+      const ring = document.createElement("span");
+      ring.className = "dust-ring";
+      card.appendChild(ring);
+
+      const puffCount = 16;
+      for (let i = 0; i < puffCount; i++) {
+        const angle = (Math.PI * 2 * i) / puffCount + (Math.random() - 0.5) * 0.35;
+        const distX = Math.cos(angle) * (85 + Math.random() * 95);
+        const distY = Math.sin(angle) * (65 + Math.random() * 80);
+        const size = Math.round(30 + Math.random() * 34) + "px";
+
+        const puff = document.createElement("span");
+        puff.className = "dust-puff";
+        puff.style.setProperty("--dx", distX.toFixed(1) + "px");
+        puff.style.setProperty("--dy", distY.toFixed(1) + "px");
+        puff.style.setProperty("--puff-size", size);
+        puff.style.animationDelay = (Math.random() * 0.14).toFixed(2) + "s";
+        card.appendChild(puff);
+      }
+
+      const speckCount = 14;
+      for (let j = 0; j < speckCount; j++) {
+        const angle = (Math.PI * 2 * j) / speckCount + (Math.random() - 0.5) * 0.4;
+        const distX = Math.cos(angle) * (110 + Math.random() * 115);
+        const distY = Math.sin(angle) * (90 + Math.random() * 95);
+        const speckSize = Math.round(5 + Math.random() * 6) + "px";
+
+        const speck = document.createElement("span");
+        speck.className = "dust-speck";
+        speck.style.setProperty("--dx", distX.toFixed(1) + "px");
+        speck.style.setProperty("--dy", distY.toFixed(1) + "px");
+        speck.style.setProperty("--speck-size", speckSize);
+        card.appendChild(speck);
+      }
+
+      window.setTimeout(function () {
+        card.querySelectorAll(".dust-ring, .dust-puff, .dust-speck").forEach(function (el) {
+          el.remove();
+        });
+      }, 3100);
+    }
+
+    function getSortedPosts() {
+      if (!currentRoom) return [];
+      const list = getLocalPosts(currentRoom).slice();
+      list.sort(function (a, b) {
+        if (b.wakaru !== a.wakaru) {
+          return b.wakaru - a.wakaru;
+        }
+        return b.createdAt - a.createdAt;
+      });
+      return list;
+    }
+
+    function computeCenterGravityPositions(items) {
+      const stageW = Math.max(boardStage.clientWidth, 300);
+      const cardW = Math.min(280, Math.max(220, stageW - 24));
+      const estCardH = 165;
+      const count = items.length;
+
+      if (stageW < 580) {
+        const totalH = Math.max(520, count * (estCardH + 22) + 24);
+        boardStage.style.height = totalH + "px";
+        return items.map(function (_item, idx) {
+          return {
+            x: Math.max(8, (stageW - cardW) / 2),
+            y: 12 + idx * (estCardH + 22),
+            w: cardW,
+            z: 50 - idx
+          };
+        });
+      }
+
+      const ringsNeeded = Math.ceil(Math.max(0, count - 1) / 6);
+      const stageH = Math.max(540, 440 + ringsNeeded * 230);
+      boardStage.style.height = stageH + "px";
+
+      const centerX = (stageW - cardW) / 2;
+      const centerY = (stageH - estCardH) / 2;
+      const maxRx = Math.max(130, (stageW - cardW) / 2 - 14);
+      const maxRy = Math.max(115, (stageH - estCardH) / 2 - 16);
+
+      return items.map(function (_item, idx) {
+        if (idx === 0) {
+          return { x: centerX, y: centerY, w: cardW, z: 60 };
+        }
+        const ring = Math.floor((idx - 1) / 6) + 1;
+        const posInRing = (idx - 1) % 6;
+        const slotsInRing = Math.min(6, count - 1 - (ring - 1) * 6);
+        const angleStep = (Math.PI * 2) / Math.max(slotsInRing, 1);
+        const angle = -Math.PI / 2 + posInRing * angleStep + (ring % 2 === 0 ? 0.28 : 0);
+
+        const rx = Math.min(maxRx, 185 + (ring - 1) * 145);
+        const ry = Math.min(maxRy, 155 + (ring - 1) * 120);
+
+        const rawX = centerX + Math.cos(angle) * rx;
+        const rawY = centerY + Math.sin(angle) * ry;
+
+        return {
+          x: Math.max(10, Math.min(stageW - cardW - 10, rawX)),
+          y: Math.max(10, Math.min(stageH - estCardH - 18, rawY)),
+          w: cardW,
+          z: Math.max(10, 55 - idx)
+        };
+      });
+    }
+
+    async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
+      if (!firestoreEnabled || !db || !currentRoom) return;
+      try {
+        const docRef = doc(db, "popq_rooms", currentRoom, "posts", postId);
+        await updateDoc(docRef, {
+          dragRatioX: isDragging ? ratioX : null,
+          dragRatioY: isDragging ? ratioY : null,
+          dragBy: isDragging ? clientId : null
+        });
+      } catch (_err) {
+        // Ignore transient drag sync errors
+      }
+    }
+
+    function attachPointerDrag(card, post) {
+      card.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("button") || e.target.closest("input") || e.target.closest("textarea")) {
+          return;
+        }
+        e.preventDefault();
+        card.setPointerCapture(e.pointerId);
+
+        const startLeft = parseFloat(card.style.left) || 0;
+        const startTop = parseFloat(card.style.top) || 0;
+
+        activeLocalDrags.set(post.id, {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft: startLeft,
+          origTop: startTop,
+          currLeft: startLeft,
+          currTop: startTop
+        });
+
+        card.classList.add("dragging-local");
+
+        const stageW = Math.max(boardStage.clientWidth, 1);
+        const stageH = Math.max(boardStage.clientHeight, 1);
+        syncDragStateToFirestore(post.id, startLeft / stageW, startTop / stageH, true);
+      });
+
+      card.addEventListener("pointermove", function (e) {
+        const drag = activeLocalDrags.get(post.id);
+        if (!drag || drag.pointerId !== e.pointerId) return;
+
+        const stageW = Math.max(boardStage.clientWidth, 1);
+        const stageH = Math.max(boardStage.clientHeight, 1);
+        const cardW = card.offsetWidth || 260;
+        const cardH = card.offsetHeight || 150;
+
+        const nextLeft = Math.max(4, Math.min(stageW - cardW - 4, drag.origLeft + (e.clientX - drag.startX)));
+        const nextTop = Math.max(4, Math.min(stageH - cardH - 14, drag.origTop + (e.clientY - drag.startY)));
+
+        drag.currLeft = nextLeft;
+        drag.currTop = nextTop;
+        card.style.left = nextLeft + "px";
+        card.style.top = nextTop + "px";
+
+        const now = Date.now();
+        if (now - lastDragPushAt >= 75) {
+          lastDragPushAt = now;
+          syncDragStateToFirestore(post.id, nextLeft / stageW, nextTop / stageH, true);
+        }
+      });
+
+      function endLocalDrag(e) {
+        const drag = activeLocalDrags.get(post.id);
+        if (!drag || drag.pointerId !== e.pointerId) return;
+
+        activeLocalDrags.delete(post.id);
+        card.classList.remove("dragging-local");
+        if (card.hasPointerCapture(e.pointerId)) {
+          card.releasePointerCapture(e.pointerId);
+        }
+
+        post.dragRatioX = null;
+        post.dragRatioY = null;
+        post.dragBy = null;
+        syncDragStateToFirestore(post.id, null, null, false);
+        render(null, null);
+      }
+
+      card.addEventListener("pointerup", endLocalDrag);
+      card.addEventListener("pointercancel", endLocalDrag);
+    }
+
+    function createCardElement(post) {
+      const card = document.createElement("article");
+      card.className = "bubble-item";
+      card.dataset.postId = post.id;
+
+      const top = document.createElement("div");
+      top.className = "bubble-top";
+
+      const badges = document.createElement("div");
+      badges.className = "badges";
+
+      const ansBadge = document.createElement("span");
+      ansBadge.className = "status-badge";
+      ansBadge.textContent = "回答済み";
+      badges.appendChild(ansBadge);
+
+      const meta = document.createElement("span");
+      meta.className = "author-time";
+
+      top.appendChild(badges);
+      top.appendChild(meta);
+
+      const body = document.createElement("p");
+      body.className = "bubble-body";
+
+      const actions = document.createElement("div");
+      actions.className = "bubble-actions";
+
+      const wakaruBtn = document.createElement("button");
+      wakaruBtn.type = "button";
+      wakaruBtn.className = "wakaru-btn";
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = "わかる！";
+      const countSpan = document.createElement("span");
+      countSpan.className = "wakaru-count";
+      wakaruBtn.appendChild(labelSpan);
+      wakaruBtn.appendChild(countSpan);
+
+      const teacherActions = document.createElement("div");
+      teacherActions.className = "teacher-item-actions";
+
+      const toggleAnsBtn = document.createElement("button");
+      toggleAnsBtn.type = "button";
+      toggleAnsBtn.className = "btn btn-sm";
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-sm";
+      delBtn.textContent = "削除";
+
+      teacherActions.appendChild(toggleAnsBtn);
+      teacherActions.appendChild(delBtn);
+
+      actions.appendChild(wakaruBtn);
+      actions.appendChild(teacherActions);
+
+      card.appendChild(top);
+      card.appendChild(body);
+      card.appendChild(actions);
+
+      card._refs = {
+        ansBadge,
+        meta,
+        body,
+        wakaruBtn,
+        countSpan,
+        teacherActions,
+        toggleAnsBtn,
+        delBtn,
+        postData: post
+      };
+
+      wakaruBtn.addEventListener("click", async function (e) {
+        e.stopPropagation();
+        if (!currentRoom) return;
+        const currentPost = card._refs.postData;
+        const adding = !votedIds.has(currentPost.id);
+        const nextCount = adding ? currentPost.wakaru + 1 : Math.max(0, currentPost.wakaru - 1);
+
+        if (adding) {
+          votedIds.add(currentPost.id);
+        } else {
+          votedIds.delete(currentPost.id);
+        }
+        currentPost.wakaru = nextCount;
+        render(currentPost.id, null);
+
+        if (firestoreEnabled && db) {
+          try {
+            await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
+              wakaru: nextCount
+            });
+          } catch (err) {
+            console.error("Failed to update wakaru:", err);
+          }
+        }
+      });
+
+      toggleAnsBtn.addEventListener("click", async function (e) {
+        e.stopPropagation();
+        if (!currentRoom) return;
+        const currentPost = card._refs.postData;
+        const nextAnswered = !currentPost.answered;
+        currentPost.answered = nextAnswered;
+        render(null, null);
+
+        if (firestoreEnabled && db) {
+          try {
+            await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
+              answered: nextAnswered
+            });
+          } catch (err) {
+            console.error("Failed to toggle answered:", err);
+          }
+        }
+      });
+
+      delBtn.addEventListener("click", async function (e) {
+        e.stopPropagation();
+        if (!currentRoom) return;
+        const currentPost = card._refs.postData;
+        const list = getLocalPosts(currentRoom);
+        const idx = list.findIndex(function (x) { return x.id === currentPost.id; });
+        if (idx !== -1) list.splice(idx, 1);
+        render(null, null);
+
+        if (firestoreEnabled && db) {
+          try {
+            await deleteDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id));
+          } catch (err) {
+            console.error("Failed to delete post:", err);
+          }
+        }
+      });
+
+      attachPointerDrag(card, post);
+      return card;
+    }
+
+    function render(floatingId, slamId) {
+      if (!currentRoom) return;
+      const items = getSortedPosts();
+      feedMeta.textContent = items.length + "件";
+
+      const visibleIds = new Set(items.map(function (it) { return it.id; }));
+      for (const [id, el] of cardElements.entries()) {
+        if (!visibleIds.has(id)) {
+          el.remove();
+          cardElements.delete(id);
+          activeLocalDrags.delete(id);
+        }
+      }
+
+      const existingEmpty = boardStage.querySelector(".empty-state");
+      if (items.length === 0) {
+        boardStage.style.height = "360px";
+        if (!existingEmpty) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "「" + currentRoom + "」ルームにはまだ投稿がありません。左のフォームから投稿してください。";
+          boardStage.appendChild(empty);
+        }
+        return;
+      } else if (existingEmpty) {
+        existingEmpty.remove();
+      }
+
+      const layoutPositions = computeCenterGravityPositions(items);
+      const stageW = Math.max(boardStage.clientWidth, 1);
+      const stageH = Math.max(boardStage.clientHeight, 1);
+
+      items.forEach(function (post, idx) {
+        let card = cardElements.get(post.id);
+        if (!card) {
+          card = createCardElement(post);
+          cardElements.set(post.id, card);
+          boardStage.appendChild(card);
+        }
+
+        const refs = card._refs;
+        refs.postData = post;
+
+        card.classList.toggle("answered", Boolean(post.answered));
+        card.classList.toggle("is-center-star", idx === 0 && post.wakaru > 0);
+
+        if (floatingId && post.id === floatingId) {
+          card.classList.remove("floating-wake");
+          void card.offsetWidth;
+          card.classList.add("floating-wake");
+        }
+
+        if (slamId && post.id === slamId && !slamPlayedIds.has(post.id)) {
+          slamPlayedIds.add(post.id);
+          card.classList.add("slam-enter");
+          triggerBoardImpact();
+          attachDustBurst(card);
+        }
+
+        refs.ansBadge.style.display = post.answered ? "inline-block" : "none";
+
+        const authorText = post.nickname ? post.nickname : "匿名";
+        refs.meta.textContent = authorText + " / " + formatTime(post.createdAt);
+        refs.body.textContent = post.body;
+
+        refs.wakaruBtn.classList.toggle("voted", votedIds.has(post.id));
+        refs.countSpan.textContent = String(post.wakaru);
+
+        refs.teacherActions.classList.toggle("visible", teacherMode);
+        refs.toggleAnsBtn.textContent = post.answered ? "未回答に戻す" : "回答済みにする";
+
+        const pos = layoutPositions[idx];
+        card.style.width = pos.w + "px";
+        card.style.zIndex = String(pos.z);
+
+        const localDrag = activeLocalDrags.get(post.id);
+        const isRemoteDragging =
+          !localDrag &&
+          post.dragBy &&
+          post.dragBy !== clientId &&
+          typeof post.dragRatioX === "number" &&
+          typeof post.dragRatioY === "number";
+
+        card.classList.toggle("dragging-remote", Boolean(isRemoteDragging));
+
+        if (localDrag) {
+          card.style.left = localDrag.currLeft + "px";
+          card.style.top = localDrag.currTop + "px";
+        } else if (isRemoteDragging) {
+          const rx = Math.max(4, Math.min(stageW - pos.w - 4, post.dragRatioX * stageW));
+          const ry = Math.max(4, Math.min(stageH - 140, post.dragRatioY * stageH));
+          card.style.left = rx + "px";
+          card.style.top = ry + "px";
+        } else {
+          card.style.left = pos.x + "px";
+          card.style.top = pos.y + "px";
+        }
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      if (currentRoom) {
+        render(null, null);
+      }
+    });
+
+    enterRoomBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetRoom = btn.getAttribute("data-enter-room");
+        enterRoom(targetRoom);
+      });
+    });
+
+    backToLobbyBtn.addEventListener("click", function () {
+      showLobby();
+    });
+
+    postForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (!currentRoom) return;
+
+      const text = bodyInput.value.trim();
+      if (!text) {
+        statusLine.textContent = "コメント・質問内容を入力してください";
+        bodyInput.focus();
+        return;
+      }
+
+      const nickValue = nicknameInput.value.trim();
+      const postId = "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+
+      const newPost = {
+        id: postId,
+        nickname: nickValue,
+        body: text,
+        wakaru: 0,
+        answered: false,
+        createdAt: Date.now(),
+        dragRatioX: null,
+        dragRatioY: null,
+        dragBy: null
+      };
+
+      knownPostIds.add(postId);
+      const list = getLocalPosts(currentRoom);
+      list.unshift(newPost);
+
+      bodyInput.value = "";
+      statusLine.textContent = "「" + currentRoom + "」ルームに投稿しました";
+      render(null, postId);
+
+      if (firestoreEnabled && db) {
+        try {
+          await setDoc(doc(db, "popq_rooms", currentRoom, "posts", postId), {
+            nickname: newPost.nickname,
+            body: newPost.body,
+            wakaru: 0,
+            answered: false,
+            createdAt: newPost.createdAt,
+            dragRatioX: null,
+            dragRatioY: null,
+            dragBy: null
+          });
+        } catch (err) {
+          console.error("Failed to save post to Firestore:", err);
+          statusLine.textContent = "送信エラー：Firestoreのルール設定を確認してください";
+        }
+      }
+    });
+
+    teacherToggleBtn.addEventListener("click", function () {
+      teacherMode = !teacherMode;
+      teacherToggleBtn.classList.toggle("active", teacherMode);
+      teacherBar.classList.toggle("visible", teacherMode);
+      render(null, null);
+    });
+
+    resetRoomBtn.addEventListener("click", async function () {
+      if (!currentRoom) return;
+      localRoomStore.set(currentRoom, []);
+      statusLine.textContent = "「" + currentRoom + "」ルームの投稿を全消去しました";
+      render(null, null);
+
+      if (firestoreEnabled && db) {
+        try {
+          const snap = await getDocs(getPostsCollectionRef(currentRoom));
+          const deletions = [];
+          snap.forEach(function (docSnap) {
+            deletions.push(deleteDoc(docSnap.ref));
+          });
+          await Promise.all(deletions);
+        } catch (err) {
+          console.error("Failed to reset room:", err);
+        }
+      }
+    });
+
+    // Standard QR Code (Mode: Byte, EC Level: L, Versions 1-4) SVG generator
+    function buildStandardQrSvg(text) {
+      const rawBytes = Array.from(new TextEncoder().encode(text));
+      const specs = [
+        { version: 1, size: 21, dataBytes: 19, ecBytes: 7, align: [] },
+        { version: 2, size: 25, dataBytes: 34, ecBytes: 10, align: [6, 18] },
+        { version: 3, size: 29, dataBytes: 55, ecBytes: 15, align: [6, 22] }
+      ];
+
+      const chosen = specs.find(function (s) {
+        return 2 + rawBytes.length <= s.dataBytes;
+      }) || { version: 4, size: 33, dataBytes: 80, ecBytes: 20, align: [6, 26] };
+
+      const size = chosen.size;
+      const maxBits = chosen.dataBytes * 8;
+      const bits = [];
+
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) {
+          bits.push((val >> i) & 1);
+        }
+      }
+
+      pushBits(0b0100, 4);
+      pushBits(rawBytes.length, 8);
+      rawBytes.forEach(function (b) {
+        pushBits(b, 8);
+      });
+
+      const termLen = Math.min(4, Math.max(0, maxBits - bits.length));
+      pushBits(0, termLen);
+      while (bits.length % 8 !== 0) {
+        bits.push(0);
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byte = 0;
+        for (let j = 0; j < 8; j++) {
+          byte = (byte << 1) | (bits[i + j] || 0);
+        }
+        dataCodewords.push(byte);
+      }
+
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (dataCodewords.length < chosen.dataBytes) {
+        dataCodewords.push(padBytes[padIdx % 2]);
+        padIdx++;
+      }
+
+      const gfExp = new Array(256);
+      const gfLog = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        gfExp[i] = x;
+        gfLog[x] = i;
+        x <<= 1;
+        if (x & 0x100) {
+          x ^= 0x11d;
+        }
+      }
+      gfExp[255] = gfExp[0];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return gfExp[(gfLog[a] + gfLog[b]) % 255];
+      }
+
+      function buildGeneratorPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          const alpha = gfExp[i];
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], alpha);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      const genPoly = buildGeneratorPoly(chosen.ecBytes);
+      const ecc = new Array(chosen.ecBytes).fill(0);
+      for (let i = 0; i < dataCodewords.length; i++) {
+        const factor = dataCodewords[i] ^ ecc[0];
+        ecc.shift();
+        ecc.push(0);
+        for (let j = 0; j < chosen.ecBytes; j++) {
+          ecc[j] ^= gfMul(genPoly[j + 1], factor);
+        }
+      }
+
+      const fullCodewords = dataCodewords.concat(ecc);
+      const allBits = [];
+      fullCodewords.forEach(function (cw) {
+        for (let b = 7; b >= 0; b--) {
+          allBits.push((cw >> b) & 1);
+        }
+      });
+
+      const matrix = Array.from({ length: size }, function () {
+        return Array(size).fill(null);
+      });
+      const isFunction = Array.from({ length: size }, function () {
+        return Array(size).fill(false);
+      });
+
+      function setFuncModule(r, c, val) {
+        if (r < 0 || r >= size || c < 0 || c >= size) return;
+        matrix[r][c] = val;
+        isFunction[r][c] = true;
+      }
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+            if (!inBox) {
+              setFuncModule(rr, cc, false);
+              continue;
+            }
+            const border = r === 0 || r === 6 || c === 0 || c === 6;
+            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            setFuncModule(rr, cc, border || center);
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      if (chosen.align.length >= 2) {
+        const coords = chosen.align;
+        for (let i = 0; i < coords.length; i++) {
+          for (let j = 0; j < coords.length; j++) {
+            const ar = coords[i];
+            const ac = coords[j];
+            const overlapsFinder =
+              (ar < 8 && ac < 8) ||
+              (ar < 8 && ac > size - 9) ||
+              (ar > size - 9 && ac < 8);
+            if (overlapsFinder) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const isDark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                setFuncModule(ar + dr, ac + dc, isDark);
+              }
+            }
+          }
+        }
+      }
+
+      for (let i = 8; i < size - 8; i++) {
+        if (!isFunction[6][i]) setFuncModule(6, i, i % 2 === 0);
+        if (!isFunction[i][6]) setFuncModule(i, 6, i % 2 === 0);
+      }
+
+      setFuncModule(size - 8, 8, true);
+
+      const formatBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      for (let i = 0; i < 6; i++) {
+        isFunction[8][i] = true;
+        isFunction[i][8] = true;
+      }
+      isFunction[8][7] = true;
+      isFunction[8][8] = true;
+      isFunction[7][8] = true;
+      for (let i = 0; i < 8; i++) {
+        isFunction[8][size - 1 - i] = true;
+      }
+      for (let i = 0; i < 7; i++) {
+        isFunction[size - 1 - i][8] = true;
+      }
+
+      let bitCursor = 0;
+      let upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col = 5;
+        for (let step = 0; step < size; step++) {
+          const row = upward ? size - 1 - step : step;
+          for (let dc = 0; dc <= 1; dc++) {
+            const c = col - dc;
+            if (isFunction[row][c]) continue;
+            let bit = bitCursor < allBits.length ? allBits[bitCursor++] : 0;
+            if ((row + c) % 2 === 0) {
+              bit ^= 1;
+            }
+            matrix[row][c] = bit === 1;
+          }
+        }
+        upward = !upward;
+      }
+
+      const horizCoords = [
+        [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+        [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5], [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
+      ];
+      const vertCoords = [
+        [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8], [size - 5, 8], [size - 6, 8], [size - 7, 8],
+        [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const val = formatBits[i] === 1;
+        const h = horizCoords[i];
+        if (h) matrix[h[0]][h[1]] = val;
+        const v = vertCoords[i];
+        if (v) matrix[v[0]][v[1]] = val;
+      }
+
+      const cell = 8;
+      const quietZone = 24;
+      const totalPx = size * cell + quietZone * 2;
+      let rects = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            const x = quietZone + c * cell;
+            const y = quietZone + r * cell;
+            rects += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="#0d1117" />';
+          }
+        }
+      }
+
+      return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' +
+        totalPx +
+        '" height="' +
+        totalPx +
+        '" viewBox="0 0 ' +
+        totalPx +
+        " " +
+        totalPx +
+        '" role="img" aria-label="QRコード">' +
+        '<rect width="' +
+        totalPx +
+        '" height="' +
+        totalPx +
+        '" fill="#ffffff" />' +
+        rects +
+        "</svg>"
+      );
+    }
+
+    qrOpenBtn.addEventListener("click", function () {
+      const shareUrl = getShareUrl();
+      const targetRoom = currentRoom || "おうりん";
+      shareUrlInput.value = shareUrl;
+      qrModalDesc.textContent = "ROOM: " + targetRoom + " のアクセスURL";
+      qrFrame.innerHTML = buildStandardQrSvg(shareUrl);
+      qrModal.classList.add("open");
+    });
+
+    closeQrBtn.addEventListener("click", function () {
+      qrModal.classList.remove("open");
+    });
+
+    qrModal.addEventListener("click", function (event) {
+      if (event.target === qrModal) {
+        qrModal.classList.remove("open");
+      }
+    });
+
+    copyUrlBtn.addEventListener("click", function () {
+      shareUrlInput.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrlInput.value).then(function () {
+          copyUrlBtn.textContent = "コピーしました";
+          setTimeout(function () {
+            copyUrlBtn.textContent = "URLをコピー";
+          }, 1500);
+        }).catch(function () {
+          document.execCommand("copy");
+        });
+      } else {
+        document.execCommand("copy");
+      }
+    });
+
+    initFirebase();
+
+    const initialRoomFromUrl = readInitialRoomFromUrl();
+    if (initialRoomFromUrl) {
+      enterRoom(initialRoomFromUrl);
+    } else {
+      showLobby();
+    }
+  </script>
+</body>
+</html>
