@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PopQ!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,6 +45,7 @@
       font-family: var(--code-font);
       line-height: 1.65;
       overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
     .app-shell {
@@ -55,7 +56,7 @@
 
     .app-shell.map-mode-shell {
       max-width: 1440px;
-      padding-bottom: 132px;
+      padding-bottom: 148px;
     }
 
     .tok-com { color: var(--ink-muted); }
@@ -388,11 +389,11 @@
     .main-grid.map-layout .form-panel {
       position: fixed;
       left: 50%;
-      bottom: 14px;
+      bottom: 12px;
       transform: translateX(-50%);
-      width: min(1120px, calc(100% - 24px));
+      width: min(1120px, calc(100% - 20px));
       z-index: 120;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 14px;
       border: 1.5px solid var(--accent-cyan);
       background: rgba(13, 17, 23, 0.96);
@@ -407,7 +408,7 @@
     .main-grid.map-layout .form-panel .closed-notice {
       margin-bottom: 8px;
       padding: 6px 10px;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
     }
 
     .main-grid.map-layout #postForm {
@@ -428,7 +429,7 @@
     .main-grid.map-layout #postForm .text-input {
       height: 44px;
       padding: 8px 10px;
-      font-size: 0.78rem;
+      font-size: 16px;
     }
 
     .main-grid.map-layout #postForm .textarea-input {
@@ -436,8 +437,8 @@
       height: 44px;
       max-height: 96px;
       padding: 9px 12px;
-      font-size: 0.85rem;
-      line-height: 1.4;
+      font-size: 16px;
+      line-height: 1.35;
       resize: none;
     }
 
@@ -445,7 +446,7 @@
       width: auto;
       height: 44px;
       padding: 0 18px;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       white-space: nowrap;
     }
 
@@ -453,7 +454,7 @@
       grid-column: 1 / -1;
       margin-top: 2px;
       min-height: 0;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
     }
 
     .main-grid.map-layout #postForm .status-line:empty {
@@ -462,9 +463,9 @@
 
     @media (max-width: 780px) {
       .main-grid.map-layout .form-panel {
-        bottom: 10px;
-        width: calc(100% - 16px);
-        padding: 9px 10px;
+        bottom: 8px;
+        width: calc(100% - 12px);
+        padding: 8px 10px;
       }
 
       .main-grid.map-layout #postForm {
@@ -478,8 +479,9 @@
       }
 
       .main-grid.map-layout #postForm .text-input {
-        height: 36px;
-        font-size: 0.78rem;
+        height: 40px;
+        padding: 6px 10px;
+        font-size: 16px;
       }
 
       .main-grid.map-layout #postForm .field-body {
@@ -487,16 +489,17 @@
       }
 
       .main-grid.map-layout #postForm .textarea-input {
-        height: 42px;
-        min-height: 42px;
-        font-size: 0.84rem;
+        height: 44px;
+        min-height: 44px;
+        padding: 9px 10px;
+        font-size: 16px;
       }
 
       .main-grid.map-layout #postForm .submit-btn {
         grid-column: 2 / 3;
-        height: 42px;
+        height: 44px;
         padding: 0 14px;
-        font-size: 0.82rem;
+        font-size: 0.86rem;
       }
     }
 
@@ -550,7 +553,7 @@
       border-radius: 8px;
       padding: 10px 12px;
       font-family: var(--code-font);
-      font-size: 0.88rem;
+      font-size: 16px;
       font-weight: 500;
       color: var(--ink);
       background: var(--bg-card);
@@ -1235,7 +1238,7 @@
       border-radius: 7px;
       padding: 8px 10px;
       font-family: var(--code-font);
-      font-size: 0.76rem;
+      font-size: 16px;
       font-weight: 500;
       background: var(--bg-card);
       color: var(--accent-green);
