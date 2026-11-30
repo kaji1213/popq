@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PopQ! - コメント・質問共有</title>
+  <title>PopQ!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #0d1117;
-      --bg-surface: #161b22;
-      --bg-subtle: #1f2630;
-      --bg-card: #12171f;
+      --bg-page: #07090d;
+      --bg-surface: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-card: #101620;
       --ink: #e6edf3;
-      --ink-muted: #8b949e;
-      --line: #30363d;
-      --line-bright: #58a6ff;
-      --accent-cyan: #58a6ff;
+      --ink-muted: #7d8590;
+      --line: #283241;
+      --accent-cyan: #39c5cf;
+      --accent-blue: #58a6ff;
       --accent-green: #3fb950;
-      --accent-amber: #d29922;
+      --accent-amber: #e3b341;
       --accent-purple: #bc8cff;
+      --accent-orange: #ffa657;
       --accent-rose: #ff7b72;
       --shadow: 4px 4px 0px #010409;
       --shadow-sm: 2px 2px 0px #010409;
-      --code-font: "SF Mono", "JetBrains Mono", "Fira Code", "Cascadia Code", Menlo, Monaco, Consolas, "Hiragino Kaku Gothic ProN", "Yu Gothic", monospace;
+      --code-font: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Monaco, Consolas, "Osaka-Mono", "MS Gothic", monospace;
     }
 
     * {
@@ -33,6 +37,10 @@
       padding: 0;
       min-height: 100vh;
       background-color: var(--bg-page);
+      background-image:
+        linear-gradient(rgba(57, 197, 207, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57, 197, 207, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--ink);
       font-family: var(--code-font);
       line-height: 1.65;
@@ -40,18 +48,20 @@
     }
 
     .app-shell {
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 18px 60px;
+      padding: 20px 18px 64px;
     }
 
-    /* Room Lobby (Initial Entry Screen) */
+    .tok-com { color: var(--ink-muted); }
+
+    /* ルーム選択画面 */
     .lobby-view {
-      max-width: 720px;
-      margin: 32px auto 0;
+      max-width: 880px;
+      margin: 34px auto 0;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
       padding: 28px 24px 32px;
       text-align: center;
@@ -61,29 +71,57 @@
       display: none;
     }
 
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .terminal-dots {
+      display: inline-flex;
+      gap: 7px;
+    }
+
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-r { background: var(--accent-rose); }
+    .dot-y { background: var(--accent-amber); }
+    .dot-g { background: var(--accent-green); }
+
     .lobby-title {
       margin: 0 0 8px;
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--accent-cyan);
     }
 
     .lobby-sub {
       margin: 0 0 24px;
-      font-size: 0.96rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
     .room-cards {
       display: grid;
-      grid-template-columns: repeat(2, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(210px, 1fr));
+      gap: 16px;
       margin-bottom: 18px;
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 760px) {
       .room-cards {
         grid-template-columns: 1fr;
       }
@@ -92,50 +130,62 @@
     .room-card-btn {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      gap: 6px;
-      padding: 24px 18px;
+      gap: 8px;
+      padding: 20px 18px;
       background: var(--bg-card);
       color: var(--ink);
       border: 1.5px solid var(--line);
-      border-radius: 12px;
+      border-radius: 10px;
       box-shadow: var(--shadow);
       cursor: pointer;
       font-family: var(--code-font);
-      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     }
 
     .room-card-btn:hover {
       background: var(--bg-subtle);
       border-color: var(--accent-cyan);
-      transform: translate(-2px, -2px);
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 7px 0px #010409;
+    }
+
+    .room-card-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
     }
 
     .room-card-name {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: var(--accent-green);
     }
 
-    .room-card-btn[data-enter-room="てっつがく"] .room-card-name {
+    .room-card-btn[data-enter-room="てつがく"] .room-card-name {
       color: var(--accent-purple);
     }
 
+    .room-card-btn[data-enter-room="テーマ"] .room-card-name {
+      color: var(--accent-amber);
+    }
+
     .room-card-desc {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
     .lobby-status {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--accent-amber);
       min-height: 22px;
     }
 
-    /* Workspace View (Inside a Room) */
+    /* ルーム内ワークスペース */
     .workspace-view {
       display: block;
     }
@@ -144,7 +194,7 @@
       display: none;
     }
 
-    /* Header */
+    /* ヘッダー */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -153,10 +203,10 @@
       gap: 14px;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 16px 20px;
-      margin-bottom: 22px;
+      padding: 15px 20px;
+      margin-bottom: 20px;
     }
 
     .brand-block {
@@ -167,9 +217,9 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--accent-cyan);
       display: flex;
       flex-wrap: wrap;
@@ -179,36 +229,57 @@
 
     .room-pill {
       display: inline-block;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       background: rgba(63, 185, 80, 0.14);
       color: var(--accent-green);
       border: 1.5px solid var(--accent-green);
-      border-radius: 999px;
-      padding: 2px 12px;
+      border-radius: 6px;
+      padding: 2px 11px;
+    }
+
+    .room-pill.theme-mode {
+      background: rgba(227, 179, 65, 0.14);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber);
+    }
+
+    .closed-pill {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(255, 123, 114, 0.16);
+      color: var(--accent-rose);
+      border: 1.5px solid var(--accent-rose);
+      border-radius: 6px;
+      padding: 2px 10px;
+    }
+
+    .closed-pill.visible {
+      display: inline-block;
     }
 
     .sync-badge {
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      background: rgba(210, 153, 34, 0.14);
+      background: rgba(227, 179, 65, 0.12);
       color: var(--accent-amber);
-      border: 1.5px solid var(--accent-amber);
-      border-radius: 999px;
+      border: 1px solid var(--accent-amber);
+      border-radius: 6px;
       padding: 2px 9px;
     }
 
     .sync-badge.live {
-      background: rgba(88, 166, 255, 0.14);
+      background: rgba(57, 197, 207, 0.14);
       color: var(--accent-cyan);
       border-color: var(--accent-cyan);
     }
 
     .brand-sub {
       margin: 0;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
@@ -221,11 +292,11 @@
 
     .btn {
       font-family: var(--code-font);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border: 1.5px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 14px;
+      border-radius: 8px;
+      padding: 8px 13px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
@@ -233,25 +304,30 @@
       color: var(--ink);
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: var(--accent-cyan);
       transform: translate(-1px, -1px);
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0px #010409;
     }
 
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
-      background: rgba(88, 166, 255, 0.18);
+      background: rgba(57, 197, 207, 0.16);
       color: var(--accent-cyan);
       border-color: var(--accent-cyan);
     }
 
-    .btn-primary:hover {
-      background: rgba(88, 166, 255, 0.28);
+    .btn-primary:hover:not(:disabled) {
+      background: rgba(57, 197, 207, 0.28);
       color: #ffffff;
     }
 
@@ -261,21 +337,39 @@
       border-color: var(--accent-purple);
     }
 
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.78rem;
-      border-radius: 8px;
+    .btn-danger {
+      background: rgba(255, 123, 114, 0.14);
+      color: var(--accent-rose);
+      border-color: var(--accent-rose);
     }
 
-    /* Main Grid */
+    .btn-warn {
+      background: rgba(227, 179, 65, 0.16);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber);
+    }
+
+    .btn-rank.active {
+      background: rgba(63, 185, 80, 0.2);
+      color: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 6px;
+    }
+
+    /* メインレイアウト */
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(270px, 330px) 1fr;
-      gap: 22px;
+      grid-template-columns: minmax(275px, 330px) 1fr;
+      gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -284,16 +378,32 @@
     .panel {
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 20px;
+      padding: 18px;
     }
 
     .panel-title {
       margin: 0 0 14px;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--accent-green);
+    }
+
+    .closed-notice {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent-rose);
+      background: rgba(255, 123, 114, 0.12);
+      color: var(--accent-rose);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .closed-notice.visible {
+      display: block;
     }
 
     .field {
@@ -302,91 +412,109 @@
 
     .field label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 6px;
-      color: var(--accent-cyan);
+      color: var(--accent-blue);
     }
 
     .text-input,
     .textarea-input {
       width: 100%;
       border: 1.5px solid var(--line);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px 12px;
       font-family: var(--code-font);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--ink);
       background: var(--bg-card);
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: #636e7b;
+      opacity: 1;
     }
 
     .text-input:focus,
     .textarea-input:focus {
       outline: none;
       border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px rgba(57, 197, 207, 0.16);
+    }
+
+    .text-input:disabled,
+    .textarea-input:disabled {
+      opacity: 0.5;
+      background: #090c12;
+      cursor: not-allowed;
     }
 
     .textarea-input {
-      min-height: 112px;
+      min-height: 126px;
       resize: vertical;
     }
 
     .submit-btn {
       width: 100%;
       padding: 11px 16px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .status-line {
       margin-top: 10px;
       min-height: 22px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--accent-amber);
     }
 
-    /* Bulletin Board Area */
+    /* 掲示板エリア */
     .board-panel {
       position: relative;
-      background: #090c10;
-      border: 2px solid var(--line);
-      border-radius: 16px;
+      background: #080b10;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
       box-shadow: var(--shadow);
-      padding: 18px 20px 24px;
-      background-image: radial-gradient(#262d36 1px, transparent 1px);
-      background-size: 20px 20px;
+      padding: 16px 18px 22px;
+      background-image:
+        radial-gradient(rgba(88, 166, 255, 0.18) 1px, transparent 1px);
+      background-size: 22px 22px;
       overflow: hidden;
     }
 
     .board-panel.board-shake {
-      animation: boardImpactShake 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: boardImpactShake 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .board-panel.board-flash::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(57, 197, 207, 0.18) 0%, transparent 72%);
+      pointer-events: none;
+      animation: boardPulseGlow 0.9s ease-out forwards;
+      z-index: 1;
     }
 
     @keyframes boardImpactShake {
       0% { transform: translate(0, 0); }
-      20% { transform: translate(-3px, 4px); }
-      45% { transform: translate(3px, -2px); }
-      70% { transform: translate(-2px, 1px); }
+      18% { transform: translate(-4px, 5px); }
+      38% { transform: translate(4px, -3px); }
+      60% { transform: translate(-2px, 2px); }
+      82% { transform: translate(2px, -1px); }
       100% { transform: translate(0, 0); }
     }
 
-    .board-pins {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      pointer-events: none;
-    }
-
-    .board-pin {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--accent-cyan);
+    @keyframes boardPulseGlow {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
     }
 
     .feed-header {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -395,7 +523,7 @@
       margin-bottom: 14px;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px 14px;
     }
 
@@ -413,6 +541,8 @@
     }
 
     .teacher-bar {
+      position: relative;
+      z-index: 2;
       display: none;
       flex-wrap: wrap;
       align-items: center;
@@ -420,10 +550,10 @@
       gap: 10px;
       background: var(--bg-surface);
       border: 1.5px dashed var(--accent-purple);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px 14px;
       margin-bottom: 14px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-purple);
     }
@@ -432,175 +562,323 @@
       display: flex;
     }
 
-    /* Center-Gravitation Interactive Board Stage */
+    .teacher-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ランキングビュー */
+    .ranking-view {
+      position: relative;
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 360px;
+    }
+
+    .ranking-view.visible {
+      display: flex;
+    }
+
+    .ranking-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-amber);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .ranking-banner-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rank-card {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 640px) {
+      .rank-card {
+        grid-template-columns: 62px 1fr;
+      }
+      .rank-score-box {
+        grid-column: 1 / -1;
+        justify-self: end;
+      }
+    }
+
+    .rank-card.rank-1 {
+      border-color: var(--accent-amber);
+      background: rgba(227, 179, 65, 0.06);
+    }
+
+    .rank-card.rank-2 {
+      border-color: var(--accent-cyan);
+    }
+
+    .rank-card.rank-3 {
+      border-color: var(--accent-purple);
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1.5px solid var(--line);
+      background: var(--bg-card);
+      color: var(--ink);
+    }
+
+    .rank-1 .rank-badge {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+      background: rgba(227, 179, 65, 0.16);
+    }
+
+    .rank-2 .rank-badge {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      background: rgba(57, 197, 207, 0.15);
+    }
+
+    .rank-3 .rank-badge {
+      border-color: var(--accent-purple);
+      color: var(--accent-purple);
+      background: rgba(188, 140, 255, 0.15);
+    }
+
+    .rank-main {
+      min-width: 0;
+    }
+
+    .rank-meta {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .rank-body {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .rank-score-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent-orange);
+      background: rgba(255, 166, 87, 0.14);
+      color: var(--accent-orange);
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 重なり防止グリッドステージ */
     .board-stage {
       position: relative;
+      z-index: 2;
       width: 100%;
-      min-height: 540px;
-      border-radius: 12px;
+      min-height: 460px;
+      border-radius: 10px;
       touch-action: none;
+    }
+
+    .board-stage.hidden {
+      display: none;
     }
 
     .bubble-item {
       position: absolute;
-      width: 280px;
-      max-width: calc(100% - 20px);
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 15px 17px 17px;
+      padding: 13px 15px 15px;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
       will-change: left, top, transform;
-      transition: left 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
-                  top 0.55s cubic-bezier(0.22, 1.25, 0.36, 1),
+      transition: left 0.48s cubic-bezier(0.22, 1.2, 0.36, 1),
+                  top 0.48s cubic-bezier(0.22, 1.2, 0.36, 1),
                   box-shadow 0.2s ease,
                   border-color 0.2s ease,
                   background-color 0.2s ease;
+    }
+
+    .bubble-item::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      bottom: -12px;
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 12px solid var(--line);
+    }
+
+    .bubble-item::after {
+      content: "";
+      position: absolute;
+      left: 23px;
+      bottom: -10px;
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 10px solid var(--bg-surface);
     }
 
     .bubble-item.dragging-local {
       cursor: grabbing;
       z-index: 90 !important;
       transition: none !important;
-      transform: scale(1.04) rotate(-1.2deg);
+      transform: scale(1.03) rotate(-1deg);
       border-color: var(--accent-cyan);
-      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.85);
+      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.9);
     }
 
     .bubble-item.dragging-remote {
       z-index: 85 !important;
-      transition: left 0.09s linear, top 0.09s linear !important;
-      transform: scale(1.03) rotate(1deg);
+      transition: left 0.08s linear, top 0.08s linear !important;
+      transform: scale(1.02) rotate(0.8deg);
       border-color: var(--accent-purple);
-      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.75);
-    }
-
-    .bubble-item::before {
-      content: "";
-      position: absolute;
-      left: 28px;
-      bottom: -14px;
-      width: 0;
-      height: 0;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-top: 14px solid var(--line);
-    }
-
-    .bubble-item::after {
-      content: "";
-      position: absolute;
-      left: 29px;
-      bottom: -12px;
-      width: 0;
-      height: 0;
-      border-left: 9px solid transparent;
-      border-right: 9px solid transparent;
-      border-top: 12px solid var(--bg-surface);
     }
 
     .bubble-item.answered {
-      background: #14181f;
-      border-color: #262c36;
-      opacity: 0.78;
+      background: #0b0e14;
+      border-color: #1f2631;
+      opacity: 0.72;
     }
 
     .bubble-item.answered::after {
-      border-top-color: #14181f;
+      border-top-color: #0b0e14;
     }
 
     .bubble-item.is-center-star {
       border-color: var(--accent-amber);
-      box-shadow: 5px 5px 0px rgba(210, 153, 34, 0.35);
+      box-shadow: 0 0 0 1px rgba(227, 179, 65, 0.35), 5px 5px 0px rgba(227, 179, 65, 0.28);
     }
 
+    /* 落下＆衝撃波＆投票アニメーション */
     .bubble-item.slam-enter {
-      animation: boardSlam 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: boardSlamDrop 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .bubble-item.floating-wake {
-      animation: bubbleFloatGentle 1.6s ease-in-out;
+      animation: voteAscendPulse 0.95s cubic-bezier(0.2, 1.3, 0.35, 1);
     }
 
-    /* "Bom!" Dust Puff Animation (~3 seconds) */
-    .dust-ring {
+    .shock-wave {
       position: absolute;
-      inset: -16px;
-      border-radius: 26px;
-      border: 2px dashed rgba(88, 166, 255, 0.65);
+      inset: -14px;
+      border-radius: 18px;
+      border: 2px solid var(--accent-cyan);
       pointer-events: none;
       z-index: 4;
-      animation: dustRingBoom 3s cubic-bezier(0.12, 0.85, 0.24, 1) forwards;
+      animation: shockWaveExpand 1.4s cubic-bezier(0.12, 0.85, 0.24, 1) forwards;
+    }
+
+    .shock-wave.secondary {
+      border-style: dashed;
+      border-color: var(--accent-purple);
+      animation-delay: 0.12s;
+      animation-duration: 1.8s;
     }
 
     .dust-puff {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: var(--puff-size, 42px);
-      height: var(--puff-size, 42px);
+      width: var(--puff-size, 36px);
+      height: var(--puff-size, 36px);
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, rgba(88, 166, 255, 0.45) 0%, rgba(188, 140, 255, 0.22) 55%, rgba(13, 17, 23, 0) 100%);
-      border: 1px solid rgba(88, 166, 255, 0.4);
+      background: radial-gradient(circle at 35% 35%, rgba(57, 197, 207, 0.45) 0%, rgba(188, 140, 255, 0.2) 60%, rgba(7, 9, 13, 0) 100%);
+      border: 1px solid rgba(57, 197, 207, 0.38);
       pointer-events: none;
       z-index: 7;
-      animation: dustPuffFloat 3s cubic-bezier(0.14, 0.88, 0.28, 1) forwards;
+      animation: dustPuffFloat 2.4s cubic-bezier(0.14, 0.88, 0.28, 1) forwards;
     }
 
     .dust-speck {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: var(--speck-size, 8px);
-      height: var(--speck-size, 8px);
-      border-radius: 50%;
-      background: var(--accent-cyan);
+      width: var(--speck-size, 7px);
+      height: var(--speck-size, 7px);
+      border-radius: 2px;
+      background: var(--speck-color, #39c5cf);
       pointer-events: none;
       z-index: 8;
-      animation: dustSpeckFly 2.8s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
+      animation: dustSpeckFly 2.1s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
     }
 
-    @keyframes boardSlam {
+    @keyframes boardSlamDrop {
       0% {
         opacity: 0;
-        transform: scale(1.75) translateY(-45px) rotate(-3deg);
+        transform: scale(1.85) translateY(-60px) rotate(-4deg);
+        filter: brightness(1.8);
       }
-      38% {
+      32% {
         opacity: 1;
-        transform: scale(0.92) translateY(5px) rotate(1deg);
+        transform: scale(0.9) translateY(7px) rotate(1.5deg);
+        filter: brightness(1.25);
       }
-      62% {
-        transform: scale(1.04) translateY(-2px) rotate(-0.5deg);
+      55% {
+        transform: scale(1.06) translateY(-4px) rotate(-0.8deg);
       }
-      82% {
-        transform: scale(0.99) translateY(1px) rotate(0deg);
+      78% {
+        transform: scale(0.98) translateY(2px) rotate(0.3deg);
       }
       100% {
         opacity: 1;
         transform: scale(1) translateY(0px) rotate(0deg);
+        filter: brightness(1);
       }
     }
 
-    @keyframes dustRingBoom {
+    @keyframes shockWaveExpand {
       0% {
         opacity: 0.95;
-        transform: scale(0.75);
-      }
-      25% {
-        opacity: 0.7;
-        transform: scale(1.18);
-      }
-      70% {
-        opacity: 0.28;
-        transform: scale(1.36);
+        transform: scale(0.82);
       }
       100% {
         opacity: 0;
-        transform: scale(1.48);
+        transform: scale(1.42);
       }
     }
 
@@ -609,44 +887,41 @@
         opacity: 0;
         transform: translate(-50%, -50%) translate(0px, 0px) scale(0.35);
       }
-      14% {
-        opacity: 0.95;
+      16% {
+        opacity: 0.92;
         transform: translate(-50%, -50%) translate(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55)) scale(1.05);
-      }
-      55% {
-        opacity: 0.65;
-        transform: translate(-50%, -50%) translate(var(--dx), calc(var(--dy) - 10px)) scale(1.35);
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.18), calc(var(--dy) - 28px)) scale(1.65);
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.15), calc(var(--dy) - 24px)) scale(1.55);
       }
     }
 
     @keyframes dustSpeckFly {
       0% {
         opacity: 1;
-        transform: translate(-50%, -50%) translate(0px, 0px) scale(0.5);
+        transform: translate(-50%, -50%) translate(0px, 0px) rotate(0deg) scale(0.6);
       }
       35% {
-        opacity: 0.85;
-        transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1);
+        opacity: 0.9;
+        transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(140deg) scale(1.1);
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.25), calc(var(--dy) + 18px)) scale(0.3);
+        transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.25), calc(var(--dy) + 16px)) rotate(280deg) scale(0.25);
       }
     }
 
-    @keyframes bubbleFloatGentle {
+    @keyframes voteAscendPulse {
       0% {
         transform: translateY(0px) scale(1);
       }
-      35% {
-        transform: translateY(-10px) scale(1.03);
+      30% {
+        transform: translateY(-12px) scale(1.05);
+        box-shadow: 0 0 18px rgba(63, 185, 80, 0.45), 6px 8px 0px #010409;
       }
-      70% {
-        transform: translateY(-4px) scale(1.01);
+      65% {
+        transform: translateY(-3px) scale(1.01);
       }
       100% {
         transform: translateY(0px) scale(1);
@@ -660,6 +935,8 @@
       justify-content: space-between;
       gap: 6px;
       margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #212936;
     }
 
     .badges {
@@ -669,27 +946,33 @@
       gap: 6px;
     }
 
-    .status-badge {
-      display: inline-block;
+    .code-line-tag {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
+      color: var(--accent-purple);
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
       border: 1px solid var(--accent-green);
       background: rgba(63, 185, 80, 0.16);
       color: var(--accent-green);
     }
 
     .author-time {
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.73rem;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
     .bubble-body {
       margin: 0 0 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
@@ -708,20 +991,20 @@
       align-items: center;
       gap: 7px;
       font-family: var(--code-font);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 5px 11px;
+      border-radius: 7px;
       border: 1.5px solid var(--accent-cyan);
-      background: rgba(88, 166, 255, 0.1);
+      background: rgba(57, 197, 207, 0.1);
       color: var(--accent-cyan);
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
-    .wakaru-btn:hover {
-      background: rgba(88, 166, 255, 0.22);
+    .wakaru-btn:hover:not(:disabled) {
+      background: rgba(57, 197, 207, 0.22);
       transform: translateY(-1px);
     }
 
@@ -731,13 +1014,30 @@
       color: var(--accent-green);
     }
 
+    .wakaru-btn.theme-vote {
+      border-color: var(--accent-amber);
+      background: rgba(227, 179, 65, 0.1);
+      color: var(--accent-amber);
+    }
+
+    .wakaru-btn.theme-vote.voted {
+      background: rgba(255, 166, 87, 0.24);
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .wakaru-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .wakaru-count {
       background: var(--bg-card);
-      color: var(--accent-amber);
+      color: var(--accent-orange);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-size: 0.74rem;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
       font-weight: 700;
     }
 
@@ -755,22 +1055,22 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: min(440px, 90%);
+      width: min(460px, 90%);
       text-align: center;
       padding: 32px 18px;
       border: 1.5px dashed var(--line);
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--bg-surface);
       color: var(--ink-muted);
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 500;
+      font-size: 0.86rem;
     }
 
-    /* Modal */
+    /* モーダル */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(1, 4, 9, 0.78);
+      background: rgba(1, 4, 9, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -787,7 +1087,7 @@
       max-width: 390px;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
-      border-radius: 16px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
       padding: 20px;
       text-align: center;
@@ -795,15 +1095,15 @@
 
     .modal-title {
       margin: 0 0 6px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--accent-cyan);
     }
 
     .modal-desc {
       margin: 0 0 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
@@ -814,18 +1114,18 @@
       padding: 16px;
       background: #ffffff;
       border: 2px solid var(--line);
-      border-radius: 12px;
+      border-radius: 10px;
       margin-bottom: 12px;
     }
 
     .url-box {
       width: 100%;
       border: 1.5px solid var(--line);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 8px 10px;
       font-family: var(--code-font);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 500;
       background: var(--bg-card);
       color: var(--accent-green);
       margin-bottom: 12px;
@@ -841,35 +1141,52 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Step 1: Room Selection Lobby -->
+    <!-- ルーム選択画面 -->
     <section id="lobbyView" class="lobby-view" aria-label="ルーム選択">
+      <div class="terminal-bar">
+        <span class="terminal-dots" aria-hidden="true">
+          <span class="terminal-dot dot-r"></span>
+          <span class="terminal-dot dot-y"></span>
+          <span class="terminal-dot dot-g"></span>
+        </span>
+        <span>ルーム選択</span>
+      </div>
+
       <h1 class="lobby-title">PopQ!</h1>
-      <p class="lobby-sub">入るルームを選んでください</p>
+      <p class="lobby-sub"><span class="tok-com">// 入るルームを選択してください</span></p>
 
       <div class="room-cards">
         <button class="room-card-btn" type="button" data-enter-room="おうりん">
+          <span class="room-card-tag">[01] ルーム</span>
           <span class="room-card-name">おうりん</span>
-          <span class="room-card-desc">おうりんルームに入る</span>
+          <span class="room-card-desc">コメント・質問を共有</span>
         </button>
-        <button class="room-card-btn" type="button" data-enter-room="てっつがく">
-          <span class="room-card-name">てっつがく</span>
-          <span class="room-card-desc">てっつがくルームに入る</span>
+        <button class="room-card-btn" type="button" data-enter-room="てつがく">
+          <span class="room-card-tag">[02] ルーム</span>
+          <span class="room-card-name">てつがく</span>
+          <span class="room-card-desc">コメント・質問を共有</span>
+        </button>
+        <button class="room-card-btn" type="button" data-enter-room="テーマ">
+          <span class="room-card-tag">[03] テーマ投票</span>
+          <span class="room-card-name">テーマ</span>
+          <span class="room-card-desc">哲学的テーマの投稿と投票</span>
         </button>
       </div>
 
       <div id="lobbyStatus" class="lobby-status" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- Step 2: Room Workspace -->
+    <!-- ルーム内画面 -->
     <div id="workspaceView" class="workspace-view hidden">
       <header class="topbar">
         <div class="brand-block">
           <h1 class="brand-title">
             PopQ!
             <span id="currentRoomPill" class="room-pill">おうりん</span>
+            <span id="closedPill" class="closed-pill">締め切り中</span>
             <span id="syncBadge" class="sync-badge">接続準備中</span>
           </h1>
-          <p class="brand-sub">コメント、質問があったらどうぞ</p>
+          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ</p>
         </div>
 
         <div class="controls-row">
@@ -881,38 +1198,49 @@
 
       <main class="main-grid">
         <section class="panel" aria-label="投稿フォーム">
-          <h2 class="panel-title">投稿する</h2>
+          <h2 id="panelTitle" class="panel-title">投稿する</h2>
+
+          <div id="closedNotice" class="closed-notice" role="alert">
+            このルームは締め切られました。新規投稿と投票は停止中です。
+          </div>
 
           <form id="postForm">
             <div class="field">
-              <label for="nicknameInput">ニックネーム（任意）</label>
+              <label for="nicknameInput">ニックネーム <span class="tok-com">// 任意</span></label>
               <input id="nicknameInput" class="text-input" type="text" maxlength="20" placeholder="例：窓際の人（匿名でも投稿できます）" />
             </div>
 
             <div class="field">
-              <label for="bodyInput">コメント・質問内容</label>
+              <label id="bodyLabel" for="bodyInput">コメント・質問内容</label>
               <textarea id="bodyInput" class="textarea-input" maxlength="500" placeholder="コメント、質問があったらどうぞ" required></textarea>
             </div>
 
-            <button class="btn btn-primary submit-btn" type="submit">投稿する</button>
+            <button id="submitBtn" class="btn btn-primary submit-btn" type="submit">投稿する</button>
             <div id="statusLine" class="status-line" role="status" aria-live="polite"></div>
           </form>
         </section>
 
         <section id="boardPanel" class="board-panel" aria-label="掲示板">
-          <div class="board-pins" aria-hidden="true">
-            <span class="board-pin"></span>
-            <span class="board-pin"></span>
-          </div>
-
           <div class="feed-header">
             <h2 id="feedHeading" class="feed-heading">掲示板</h2>
             <div id="feedMeta" class="feed-meta">0件</div>
           </div>
 
           <div id="teacherBar" class="teacher-bar">
-            <span>先生モード：回答済みの切り替え・削除・リセットができます</span>
-            <button id="resetRoomBtn" class="btn btn-sm" type="button">ルーム内を全消去</button>
+            <span>先生モード：締め切り・ランキング・削除ができます</span>
+            <div class="teacher-controls">
+              <button id="toggleCloseBtn" class="btn btn-sm btn-warn" type="button">締め切る</button>
+              <button id="toggleRankingBtn" class="btn btn-sm btn-rank" type="button">ランキング表示</button>
+              <button id="resetRoomBtn" class="btn btn-sm btn-danger" type="button">ルーム内を全消去</button>
+            </div>
+          </div>
+
+          <div id="rankingView" class="ranking-view" aria-label="ランキング">
+            <div class="ranking-banner">
+              <span id="rankingBannerTitle" class="ranking-banner-title">投票数ランキング</span>
+              <button id="closeRankingBtn" class="btn btn-sm" type="button">掲示板に戻る</button>
+            </div>
+            <div id="rankingList" class="ranking-list"></div>
           </div>
 
           <div id="boardStage" class="board-stage"></div>
@@ -921,15 +1249,15 @@
     </div>
   </div>
 
-  <!-- QR Modal -->
+  <!-- QRコード表示モーダル -->
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-card">
       <h2 id="qrModalTitle" class="modal-title">アクセス用QRコード</h2>
-      <p id="qrModalDesc" class="modal-desc">現在のページURLとルーム情報からQRコードを表示します</p>
+      <p id="qrModalDesc" class="modal-desc">現在のページとルームのQRコードを表示します</p>
       <div id="qrFrame" class="qr-frame"></div>
-      <input id="shareUrlInput" class="url-box" type="text" readonly aria-label="共有URL" />
+      <input id="shareUrlInput" class="url-box" type="text" readonly aria-label="共有アドレス" />
       <div class="modal-actions">
-        <button id="copyUrlBtn" class="btn btn-primary btn-sm" type="button">URLをコピー</button>
+        <button id="copyUrlBtn" class="btn btn-primary btn-sm" type="button">アドレスをコピー</button>
         <button id="closeQrBtn" class="btn btn-sm" type="button">閉じる</button>
       </div>
     </div>
@@ -953,21 +1281,23 @@
     // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
     // =========================================================================
     const firebaseConfig = {
-  apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
-  authDomain: "tetsu-bb810.firebaseapp.com",
-  projectId: "tetsu-bb810",
-  storageBucket: "tetsu-bb810.firebasestorage.app",
-  messagingSenderId: "651155902738",
-  appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
-  measurementId: "G-R7Z9PMM4CV"
+      apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
+      authDomain: "tetsu-bb810.firebaseapp.com",
+      projectId: "tetsu-bb810",
+      storageBucket: "tetsu-bb810.firebasestorage.app",
+      messagingSenderId: "651155902738",
+      appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
+      measurementId: "G-R7Z9PMM4CV"
     };
     // =========================================================================
 
-    const VALID_ROOMS = ["おうりん", "てっつがく"];
+    const VALID_ROOMS = ["おうりん", "てつがく", "テーマ"];
     const clientId = "c_" + Math.random().toString(36).slice(2, 9);
     const localRoomStore = new Map();
+    const roomClosedStore = new Map();
     let currentRoom = null;
     let teacherMode = false;
+    let rankingVisible = false;
     const votedIds = new Set();
     const knownPostIds = new Set();
     const slamPlayedIds = new Set();
@@ -978,6 +1308,7 @@
     let db = null;
     let firestoreEnabled = false;
     let unsubscribeRoom = null;
+    let unsubscribeMeta = null;
 
     const lobbyView = document.getElementById("lobbyView");
     const workspaceView = document.getElementById("workspaceView");
@@ -985,17 +1316,29 @@
     const enterRoomBtns = Array.from(document.querySelectorAll("[data-enter-room]"));
     const backToLobbyBtn = document.getElementById("backToLobbyBtn");
     const currentRoomPill = document.getElementById("currentRoomPill");
+    const closedPill = document.getElementById("closedPill");
+    const closedNotice = document.getElementById("closedNotice");
+    const brandSub = document.getElementById("brandSub");
     const syncBadge = document.getElementById("syncBadge");
+    const panelTitle = document.getElementById("panelTitle");
+    const bodyLabel = document.getElementById("bodyLabel");
+    const submitBtn = document.getElementById("submitBtn");
     const postForm = document.getElementById("postForm");
     const nicknameInput = document.getElementById("nicknameInput");
     const bodyInput = document.getElementById("bodyInput");
     const statusLine = document.getElementById("statusLine");
     const boardPanel = document.getElementById("boardPanel");
     const boardStage = document.getElementById("boardStage");
+    const rankingView = document.getElementById("rankingView");
+    const rankingBannerTitle = document.getElementById("rankingBannerTitle");
+    const rankingList = document.getElementById("rankingList");
+    const closeRankingBtn = document.getElementById("closeRankingBtn");
     const feedHeading = document.getElementById("feedHeading");
     const feedMeta = document.getElementById("feedMeta");
     const teacherToggleBtn = document.getElementById("teacherToggleBtn");
     const teacherBar = document.getElementById("teacherBar");
+    const toggleCloseBtn = document.getElementById("toggleCloseBtn");
+    const toggleRankingBtn = document.getElementById("toggleRankingBtn");
     const resetRoomBtn = document.getElementById("resetRoomBtn");
     const qrOpenBtn = document.getElementById("qrOpenBtn");
     const qrModal = document.getElementById("qrModal");
@@ -1004,6 +1347,15 @@
     const shareUrlInput = document.getElementById("shareUrlInput");
     const copyUrlBtn = document.getElementById("copyUrlBtn");
     const closeQrBtn = document.getElementById("closeQrBtn");
+
+    function isThemeRoom() {
+      return currentRoom === "テーマ";
+    }
+
+    function isRoomClosed() {
+      if (!currentRoom) return false;
+      return Boolean(roomClosedStore.get(currentRoom));
+    }
 
     function isConfigReady(cfg) {
       return Boolean(
@@ -1017,17 +1369,17 @@
 
     function updateSyncBadgeText() {
       if (!isConfigReady(firebaseConfig)) {
-        syncBadge.textContent = "ローカル動作（Firebase未設定）";
+        syncBadge.textContent = "ローカル動作（未接続）";
         syncBadge.classList.remove("live");
-        lobbyStatus.textContent = "Firebase未設定のためローカル動作です";
+        lobbyStatus.textContent = "// データベース未設定のためローカル動作です";
       } else if (firestoreEnabled) {
         syncBadge.textContent = "リアルタイム共有中";
         syncBadge.classList.add("live");
-        lobbyStatus.textContent = "リアルタイム共有の準備ができています";
+        lobbyStatus.textContent = "// リアルタイム共有の準備ができています";
       } else {
         syncBadge.textContent = "ローカル動作（接続エラー）";
         syncBadge.classList.remove("live");
-        lobbyStatus.textContent = "Firebase接続エラーのためローカル動作です";
+        lobbyStatus.textContent = "// 接続エラーのためローカル動作です";
       }
     }
 
@@ -1066,11 +1418,39 @@
       }
     }
 
+    function applyClosedStateUI() {
+      const closed = isRoomClosed();
+      closedPill.classList.toggle("visible", closed);
+      closedNotice.classList.toggle("visible", closed);
+      nicknameInput.disabled = closed;
+      bodyInput.disabled = closed;
+      submitBtn.disabled = closed;
+      submitBtn.textContent = closed
+        ? "締め切り中"
+        : (isThemeRoom() ? "テーマを投稿する" : "投稿する");
+
+      toggleCloseBtn.textContent = closed ? "受付を再開する" : "締め切る";
+      toggleCloseBtn.classList.toggle("btn-warn", !closed);
+      toggleCloseBtn.classList.toggle("btn-primary", closed);
+    }
+
+    function applyRankingViewUI() {
+      rankingView.classList.toggle("visible", rankingVisible);
+      boardStage.classList.toggle("hidden", rankingVisible);
+      toggleRankingBtn.classList.toggle("active", rankingVisible);
+      toggleRankingBtn.textContent = rankingVisible ? "掲示板に戻る" : "ランキング表示";
+    }
+
     function showLobby() {
       currentRoom = null;
+      rankingVisible = false;
       if (unsubscribeRoom) {
         unsubscribeRoom();
         unsubscribeRoom = null;
+      }
+      if (unsubscribeMeta) {
+        unsubscribeMeta();
+        unsubscribeMeta = null;
       }
       lobbyView.classList.remove("hidden");
       workspaceView.classList.add("hidden");
@@ -1080,9 +1460,28 @@
     function enterRoom(roomName) {
       if (!VALID_ROOMS.includes(roomName)) return;
       currentRoom = roomName;
+      rankingVisible = false;
       currentRoomPill.textContent = roomName;
-      feedHeading.textContent = roomName + " の掲示板";
+      currentRoomPill.classList.toggle("theme-mode", roomName === "テーマ");
 
+      if (roomName === "テーマ") {
+        brandSub.textContent = "哲学的テーマを投稿し、気になるテーマに投票してください";
+        panelTitle.textContent = "テーマを投稿する";
+        bodyLabel.textContent = "哲学的テーマ";
+        bodyInput.placeholder = "普段、疑問に思っていることや、もやもやしていることを書いてください";
+        feedHeading.textContent = "テーマ一覧・投票ボード";
+        rankingBannerTitle.textContent = "テーマ投票ランキング";
+      } else {
+        brandSub.textContent = "コメント、質問があったらどうぞ";
+        panelTitle.textContent = "投稿する";
+        bodyLabel.textContent = "コメント・質問内容";
+        bodyInput.placeholder = "コメント、質問があったらどうぞ";
+        feedHeading.textContent = roomName + " の掲示板";
+        rankingBannerTitle.textContent = roomName + " ランキング";
+      }
+
+      applyClosedStateUI();
+      applyRankingViewUI();
       statusLine.textContent = "「" + roomName + "」ルームに入りました";
       lobbyView.classList.add("hidden");
       workspaceView.classList.remove("hidden");
@@ -1116,15 +1515,37 @@
       return collection(db, "popq_rooms", roomName, "posts");
     }
 
+    function getRoomMetaDocRef(roomName) {
+      return doc(db, "popq_rooms", roomName);
+    }
+
     function subscribeToRoom(roomName) {
       if (!firestoreEnabled || !db || !roomName) return;
       if (unsubscribeRoom) {
         unsubscribeRoom();
         unsubscribeRoom = null;
       }
+      if (unsubscribeMeta) {
+        unsubscribeMeta();
+        unsubscribeMeta = null;
+      }
 
       knownPostIds.clear();
       let isInitialSnapshot = true;
+
+      unsubscribeMeta = onSnapshot(
+        getRoomMetaDocRef(roomName),
+        function (docSnap) {
+          if (currentRoom !== roomName) return;
+          const closed = docSnap.exists() ? Boolean((docSnap.data() || {}).closed) : false;
+          roomClosedStore.set(roomName, closed);
+          applyClosedStateUI();
+          render(null, null);
+        },
+        function (err) {
+          console.error("Room meta snapshot error:", err);
+        }
+      );
 
       const colRef = getPostsCollectionRef(roomName);
       unsubscribeRoom = onSnapshot(
@@ -1161,9 +1582,9 @@
         },
         function (err) {
           console.error("Firestore snapshot error:", err);
-          syncBadge.textContent = "同期エラー（ルール確認）";
+          syncBadge.textContent = "同期エラー（権限確認）";
           syncBadge.classList.remove("live");
-          statusLine.textContent = "Firestoreの読み取り権限（ルール）を確認してください";
+          statusLine.textContent = "データベースの読み取り権限を確認してください";
         }
       );
     }
@@ -1176,52 +1597,58 @@
     }
 
     function triggerBoardImpact() {
-      boardPanel.classList.remove("board-shake");
+      boardPanel.classList.remove("board-shake", "board-flash");
       void boardPanel.offsetWidth;
-      boardPanel.classList.add("board-shake");
+      boardPanel.classList.add("board-shake", "board-flash");
     }
 
     function attachDustBurst(card) {
-      const ring = document.createElement("span");
-      ring.className = "dust-ring";
-      card.appendChild(ring);
+      const wave1 = document.createElement("span");
+      wave1.className = "shock-wave";
+      card.appendChild(wave1);
 
-      const puffCount = 16;
+      const wave2 = document.createElement("span");
+      wave2.className = "shock-wave secondary";
+      card.appendChild(wave2);
+
+      const puffCount = 14;
       for (let i = 0; i < puffCount; i++) {
         const angle = (Math.PI * 2 * i) / puffCount + (Math.random() - 0.5) * 0.35;
-        const distX = Math.cos(angle) * (85 + Math.random() * 95);
-        const distY = Math.sin(angle) * (65 + Math.random() * 80);
-        const size = Math.round(30 + Math.random() * 34) + "px";
+        const distX = Math.cos(angle) * (80 + Math.random() * 90);
+        const distY = Math.sin(angle) * (60 + Math.random() * 75);
+        const size = Math.round(28 + Math.random() * 30) + "px";
 
         const puff = document.createElement("span");
         puff.className = "dust-puff";
         puff.style.setProperty("--dx", distX.toFixed(1) + "px");
         puff.style.setProperty("--dy", distY.toFixed(1) + "px");
         puff.style.setProperty("--puff-size", size);
-        puff.style.animationDelay = (Math.random() * 0.14).toFixed(2) + "s";
+        puff.style.animationDelay = (Math.random() * 0.12).toFixed(2) + "s";
         card.appendChild(puff);
       }
 
-      const speckCount = 14;
+      const speckColors = ["#39c5cf", "#3fb950", "#e3b341", "#bc8cff", "#ffa657"];
+      const speckCount = 16;
       for (let j = 0; j < speckCount; j++) {
         const angle = (Math.PI * 2 * j) / speckCount + (Math.random() - 0.5) * 0.4;
-        const distX = Math.cos(angle) * (110 + Math.random() * 115);
-        const distY = Math.sin(angle) * (90 + Math.random() * 95);
-        const speckSize = Math.round(5 + Math.random() * 6) + "px";
+        const distX = Math.cos(angle) * (100 + Math.random() * 110);
+        const distY = Math.sin(angle) * (80 + Math.random() * 90);
+        const speckSize = Math.round(5 + Math.random() * 5) + "px";
 
         const speck = document.createElement("span");
         speck.className = "dust-speck";
         speck.style.setProperty("--dx", distX.toFixed(1) + "px");
         speck.style.setProperty("--dy", distY.toFixed(1) + "px");
         speck.style.setProperty("--speck-size", speckSize);
+        speck.style.setProperty("--speck-color", speckColors[j % speckColors.length]);
         card.appendChild(speck);
       }
 
       window.setTimeout(function () {
-        card.querySelectorAll(".dust-ring, .dust-puff, .dust-speck").forEach(function (el) {
+        card.querySelectorAll(".shock-wave, .dust-puff, .dust-speck").forEach(function (el) {
           el.remove();
         });
-      }, 3100);
+      }, 2600);
     }
 
     function getSortedPosts() {
@@ -1236,57 +1663,149 @@
       return list;
     }
 
-    function computeCenterGravityPositions(items) {
-      const stageW = Math.max(boardStage.clientWidth, 300);
-      const cardW = Math.min(280, Math.max(220, stageW - 24));
-      const estCardH = 165;
-      const count = items.length;
+    function renderRanking(sortedItems) {
+      const themeMode = isThemeRoom();
+      const unitLabel = themeMode ? "票" : "わかる";
+      rankingList.innerHTML = "";
 
-      if (stageW < 580) {
-        const totalH = Math.max(520, count * (estCardH + 22) + 24);
-        boardStage.style.height = totalH + "px";
-        return items.map(function (_item, idx) {
-          return {
-            x: Math.max(8, (stageW - cardW) / 2),
-            y: 12 + idx * (estCardH + 22),
-            w: cardW,
-            z: 50 - idx
-          };
-        });
+      if (sortedItems.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.style.position = "static";
+        empty.style.transform = "none";
+        empty.style.margin = "24px auto";
+        empty.textContent = "ランキング対象のデータがありません。";
+        rankingList.appendChild(empty);
+        return;
       }
 
-      const ringsNeeded = Math.ceil(Math.max(0, count - 1) / 6);
-      const stageH = Math.max(540, 440 + ringsNeeded * 230);
-      boardStage.style.height = stageH + "px";
+      sortedItems.forEach(function (post, idx) {
+        const rankNum = idx + 1;
+        const row = document.createElement("div");
+        row.className = "rank-card";
+        if (rankNum === 1) row.classList.add("rank-1");
+        else if (rankNum === 2) row.classList.add("rank-2");
+        else if (rankNum === 3) row.classList.add("rank-3");
 
-      const centerX = (stageW - cardW) / 2;
-      const centerY = (stageH - estCardH) / 2;
-      const maxRx = Math.max(130, (stageW - cardW) / 2 - 14);
-      const maxRy = Math.max(115, (stageH - estCardH) / 2 - 16);
+        const badge = document.createElement("div");
+        badge.className = "rank-badge";
+        badge.textContent = rankNum + "位";
 
-      return items.map(function (_item, idx) {
-        if (idx === 0) {
-          return { x: centerX, y: centerY, w: cardW, z: 60 };
-        }
-        const ring = Math.floor((idx - 1) / 6) + 1;
-        const posInRing = (idx - 1) % 6;
-        const slotsInRing = Math.min(6, count - 1 - (ring - 1) * 6);
-        const angleStep = (Math.PI * 2) / Math.max(slotsInRing, 1);
-        const angle = -Math.PI / 2 + posInRing * angleStep + (ring % 2 === 0 ? 0.28 : 0);
+        const main = document.createElement("div");
+        main.className = "rank-main";
 
-        const rx = Math.min(maxRx, 185 + (ring - 1) * 145);
-        const ry = Math.min(maxRy, 155 + (ring - 1) * 120);
+        const meta = document.createElement("div");
+        meta.className = "rank-meta";
+        const authorText = post.nickname ? post.nickname : "匿名";
+        meta.textContent = authorText + " ・ " + formatTime(post.createdAt);
 
-        const rawX = centerX + Math.cos(angle) * rx;
-        const rawY = centerY + Math.sin(angle) * ry;
+        const body = document.createElement("p");
+        body.className = "rank-body";
+        body.textContent = post.body;
 
-        return {
-          x: Math.max(10, Math.min(stageW - cardW - 10, rawX)),
-          y: Math.max(10, Math.min(stageH - estCardH - 18, rawY)),
-          w: cardW,
-          z: Math.max(10, 55 - idx)
-        };
+        main.appendChild(meta);
+        main.appendChild(body);
+
+        const scoreBox = document.createElement("div");
+        scoreBox.className = "rank-score-box";
+        scoreBox.textContent = post.wakaru + " " + unitLabel;
+
+        row.appendChild(badge);
+        row.appendChild(main);
+        row.appendChild(scoreBox);
+        rankingList.appendChild(row);
       });
+    }
+
+    function buildCenterSpiralGridOrder(cols, rows) {
+      const cells = [];
+      const centerC = (cols - 1) / 2;
+      const centerR = (rows - 1) / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const dist = Math.hypot(c - centerC, r - centerR);
+          cells.push({ r, c, dist });
+        }
+      }
+      cells.sort(function (a, b) {
+        if (Math.abs(a.dist - b.dist) > 0.001) {
+          return a.dist - b.dist;
+        }
+        if (a.r !== b.r) return a.r - b.r;
+        return a.c - b.c;
+      });
+      return cells;
+    }
+
+    function resolveNonOverlappingPositions(items, heightsMap, activeOverride) {
+      const stageW = Math.max(boardStage.clientWidth, 280);
+      const gapX = 20;
+      const gapY = 26;
+      const minCardW = 240;
+      const cols = Math.max(1, Math.min(3, Math.floor((stageW + gapX) / (minCardW + gapX))));
+      const cardW = Math.floor((stageW - gapX * (cols - 1)) / cols);
+      const count = items.length;
+      const rows = Math.max(1, Math.ceil(count / cols));
+
+      const spiralSlots = buildCenterSpiralGridOrder(cols, rows);
+      const baseAssigned = new Array(count);
+
+      items.forEach(function (item, idx) {
+        const slot = spiralSlots[idx] || { r: Math.floor(idx / cols), c: idx % cols };
+        baseAssigned[idx] = { r: slot.r, c: slot.c, id: item.id };
+      });
+
+      if (activeOverride) {
+        const draggedIdx = baseAssigned.findIndex(function (b) { return b.id === activeOverride.id; });
+        if (draggedIdx !== -1) {
+          const targetCol = Math.max(0, Math.min(cols - 1, Math.round(activeOverride.x / (cardW + gapX))));
+          const estRowH = 185;
+          const targetRow = Math.max(0, Math.min(rows - 1, Math.round(activeOverride.y / estRowH)));
+          const swapIdx = baseAssigned.findIndex(function (b, i) {
+            return i !== draggedIdx && b.r === targetRow && b.c === targetCol;
+          });
+          if (swapIdx !== -1) {
+            const tempR = baseAssigned[draggedIdx].r;
+            const tempC = baseAssigned[draggedIdx].c;
+            baseAssigned[draggedIdx].r = baseAssigned[swapIdx].r;
+            baseAssigned[draggedIdx].c = baseAssigned[swapIdx].c;
+            baseAssigned[swapIdx].r = tempR;
+            baseAssigned[swapIdx].c = tempC;
+          }
+        }
+      }
+
+      const rowHeights = new Array(rows).fill(155);
+      baseAssigned.forEach(function (cell) {
+        const h = heightsMap.get(cell.id) || 155;
+        if (h > rowHeights[cell.r]) {
+          rowHeights[cell.r] = h;
+        }
+      });
+
+      const rowTops = new Array(rows);
+      let cursorY = 8;
+      for (let r = 0; r < rows; r++) {
+        rowTops[r] = cursorY;
+        cursorY += rowHeights[r] + gapY;
+      }
+
+      const totalH = Math.max(460, cursorY + 14);
+      boardStage.style.height = totalH + "px";
+
+      const resultMap = new Map();
+      baseAssigned.forEach(function (cell, idx) {
+        const x = cell.c * (cardW + gapX);
+        const y = rowTops[cell.r];
+        resultMap.set(cell.id, {
+          x: x,
+          y: y,
+          w: cardW,
+          z: idx === 0 ? 30 : Math.max(5, 25 - idx)
+        });
+      });
+
+      return resultMap;
     }
 
     async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
@@ -1299,7 +1818,6 @@
           dragBy: isDragging ? clientId : null
         });
       } catch (_err) {
-        // Ignore transient drag sync errors
       }
     }
 
@@ -1340,13 +1858,15 @@
         const cardW = card.offsetWidth || 260;
         const cardH = card.offsetHeight || 150;
 
-        const nextLeft = Math.max(4, Math.min(stageW - cardW - 4, drag.origLeft + (e.clientX - drag.startX)));
-        const nextTop = Math.max(4, Math.min(stageH - cardH - 14, drag.origTop + (e.clientY - drag.startY)));
+        const nextLeft = Math.max(0, Math.min(stageW - cardW, drag.origLeft + (e.clientX - drag.startX)));
+        const nextTop = Math.max(0, Math.min(stageH - cardH - 12, drag.origTop + (e.clientY - drag.startY)));
 
         drag.currLeft = nextLeft;
         drag.currTop = nextTop;
         card.style.left = nextLeft + "px";
         card.style.top = nextTop + "px";
+
+        render(null, null);
 
         const now = Date.now();
         if (now - lastDragPushAt >= 75) {
@@ -1387,9 +1907,14 @@
       const badges = document.createElement("div");
       badges.className = "badges";
 
+      const lineTag = document.createElement("span");
+      lineTag.className = "code-line-tag";
+
       const ansBadge = document.createElement("span");
       ansBadge.className = "status-badge";
       ansBadge.textContent = "回答済み";
+
+      badges.appendChild(lineTag);
       badges.appendChild(ansBadge);
 
       const meta = document.createElement("span");
@@ -1437,10 +1962,12 @@
       card.appendChild(actions);
 
       card._refs = {
+        lineTag,
         ansBadge,
         meta,
         body,
         wakaruBtn,
+        labelSpan,
         countSpan,
         teacherActions,
         toggleAnsBtn,
@@ -1450,7 +1977,7 @@
 
       wakaruBtn.addEventListener("click", async function (e) {
         e.stopPropagation();
-        if (!currentRoom) return;
+        if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
         const adding = !votedIds.has(currentPost.id);
         const nextCount = adding ? currentPost.wakaru + 1 : Math.max(0, currentPost.wakaru - 1);
@@ -1469,7 +1996,7 @@
               wakaru: nextCount
             });
           } catch (err) {
-            console.error("Failed to update wakaru:", err);
+            console.error("Failed to update vote:", err);
           }
         }
       });
@@ -1518,7 +2045,13 @@
     function render(floatingId, slamId) {
       if (!currentRoom) return;
       const items = getSortedPosts();
+      const themeMode = isThemeRoom();
+      const closed = isRoomClosed();
       feedMeta.textContent = items.length + "件";
+
+      if (rankingVisible) {
+        renderRanking(items);
+      }
 
       const visibleIds = new Set(items.map(function (it) { return it.id; }));
       for (const [id, el] of cardElements.entries()) {
@@ -1535,18 +2068,27 @@
         if (!existingEmpty) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
-          empty.textContent = "「" + currentRoom + "」ルームにはまだ投稿がありません。左のフォームから投稿してください。";
+          empty.textContent = themeMode
+            ? "まだテーマが投稿されていません。普段疑問に思っていることやもやもやしていることを投稿してください。"
+            : "「" + currentRoom + "」ルームにはまだ投稿がありません。左のフォームから投稿してください。";
           boardStage.appendChild(empty);
+        } else {
+          existingEmpty.textContent = themeMode
+            ? "まだテーマが投稿されていません。普段疑問に思っていることやもやもやしていることを投稿してください。"
+            : "「" + currentRoom + "」ルームにはまだ投稿がありません。左のフォームから投稿してください。";
         }
         return;
       } else if (existingEmpty) {
         existingEmpty.remove();
       }
 
-      const layoutPositions = computeCenterGravityPositions(items);
-      const stageW = Math.max(boardStage.clientWidth, 1);
-      const stageH = Math.max(boardStage.clientHeight, 1);
+      const stageW = Math.max(boardStage.clientWidth, 280);
+      const gapX = 20;
+      const minCardW = 240;
+      const cols = Math.max(1, Math.min(3, Math.floor((stageW + gapX) / (minCardW + gapX))));
+      const preCardW = Math.floor((stageW - gapX * (cols - 1)) / cols);
 
+      const heightsMap = new Map();
       items.forEach(function (post, idx) {
         let card = cardElements.get(post.id);
         if (!card) {
@@ -1557,9 +2099,58 @@
 
         const refs = card._refs;
         refs.postData = post;
+        card.style.width = preCardW + "px";
 
         card.classList.toggle("answered", Boolean(post.answered));
         card.classList.toggle("is-center-star", idx === 0 && post.wakaru > 0);
+
+        refs.lineTag.textContent = "#" + String(idx + 1).padStart(2, "0");
+        refs.ansBadge.style.display = post.answered ? "inline-block" : "none";
+
+        const authorText = post.nickname ? post.nickname : "匿名";
+        refs.meta.textContent = authorText + " ・ " + formatTime(post.createdAt);
+        refs.body.textContent = post.body;
+
+        refs.wakaruBtn.classList.toggle("theme-vote", themeMode);
+        refs.wakaruBtn.classList.toggle("voted", votedIds.has(post.id));
+        refs.wakaruBtn.disabled = closed;
+        refs.labelSpan.textContent = themeMode
+          ? (votedIds.has(post.id) ? "投票済み" : "投票する")
+          : "わかる！";
+        refs.countSpan.textContent = String(post.wakaru);
+
+        refs.teacherActions.classList.toggle("visible", teacherMode);
+        refs.toggleAnsBtn.textContent = post.answered ? "未完了に戻す" : "完了にする";
+
+        heightsMap.set(post.id, card.offsetHeight || 155);
+      });
+
+      let activeOverride = null;
+      for (const [dragId, dragData] of activeLocalDrags.entries()) {
+        activeOverride = { id: dragId, x: dragData.currLeft, y: dragData.currTop };
+        break;
+      }
+      if (!activeOverride) {
+        const remoteItem = items.find(function (p) {
+          return p.dragBy && p.dragBy !== clientId && typeof p.dragRatioX === "number" && typeof p.dragRatioY === "number";
+        });
+        if (remoteItem) {
+          const estH = Math.max(boardStage.clientHeight, 460);
+          activeOverride = {
+            id: remoteItem.id,
+            x: remoteItem.dragRatioX * stageW,
+            y: remoteItem.dragRatioY * estH
+          };
+        }
+      }
+
+      const layoutMap = resolveNonOverlappingPositions(items, heightsMap, activeOverride);
+      const stageH = Math.max(boardStage.clientHeight, 1);
+
+      items.forEach(function (post) {
+        const card = cardElements.get(post.id);
+        if (!card) return;
+        const pos = layoutMap.get(post.id);
 
         if (floatingId && post.id === floatingId) {
           card.classList.remove("floating-wake");
@@ -1574,19 +2165,6 @@
           attachDustBurst(card);
         }
 
-        refs.ansBadge.style.display = post.answered ? "inline-block" : "none";
-
-        const authorText = post.nickname ? post.nickname : "匿名";
-        refs.meta.textContent = authorText + " / " + formatTime(post.createdAt);
-        refs.body.textContent = post.body;
-
-        refs.wakaruBtn.classList.toggle("voted", votedIds.has(post.id));
-        refs.countSpan.textContent = String(post.wakaru);
-
-        refs.teacherActions.classList.toggle("visible", teacherMode);
-        refs.toggleAnsBtn.textContent = post.answered ? "未回答に戻す" : "回答済みにする";
-
-        const pos = layoutPositions[idx];
         card.style.width = pos.w + "px";
         card.style.zIndex = String(pos.z);
 
@@ -1604,8 +2182,8 @@
           card.style.left = localDrag.currLeft + "px";
           card.style.top = localDrag.currTop + "px";
         } else if (isRemoteDragging) {
-          const rx = Math.max(4, Math.min(stageW - pos.w - 4, post.dragRatioX * stageW));
-          const ry = Math.max(4, Math.min(stageH - 140, post.dragRatioY * stageH));
+          const rx = Math.max(0, Math.min(stageW - pos.w, post.dragRatioX * stageW));
+          const ry = Math.max(0, Math.min(stageH - 140, post.dragRatioY * stageH));
           card.style.left = rx + "px";
           card.style.top = ry + "px";
         } else {
@@ -1635,10 +2213,16 @@
     postForm.addEventListener("submit", async function (event) {
       event.preventDefault();
       if (!currentRoom) return;
+      if (isRoomClosed()) {
+        statusLine.textContent = "締め切り中のため新規投稿はできません";
+        return;
+      }
 
       const text = bodyInput.value.trim();
       if (!text) {
-        statusLine.textContent = "コメント・質問内容を入力してください";
+        statusLine.textContent = isThemeRoom()
+          ? "哲学的テーマを入力してください"
+          : "コメント・質問内容を入力してください";
         bodyInput.focus();
         return;
       }
@@ -1663,7 +2247,9 @@
       list.unshift(newPost);
 
       bodyInput.value = "";
-      statusLine.textContent = "「" + currentRoom + "」ルームに投稿しました";
+      statusLine.textContent = isThemeRoom()
+        ? "テーマを投稿しました"
+        : "「" + currentRoom + "」ルームに投稿しました";
       render(null, postId);
 
       if (firestoreEnabled && db) {
@@ -1680,7 +2266,7 @@
           });
         } catch (err) {
           console.error("Failed to save post to Firestore:", err);
-          statusLine.textContent = "送信エラー：Firestoreのルール設定を確認してください";
+          statusLine.textContent = "送信エラー：データベースの権限設定を確認してください";
         }
       }
     });
@@ -1689,6 +2275,42 @@
       teacherMode = !teacherMode;
       teacherToggleBtn.classList.toggle("active", teacherMode);
       teacherBar.classList.toggle("visible", teacherMode);
+      if (!teacherMode && rankingVisible) {
+        rankingVisible = false;
+        applyRankingViewUI();
+      }
+      render(null, null);
+    });
+
+    toggleCloseBtn.addEventListener("click", async function () {
+      if (!currentRoom) return;
+      const nextClosed = !isRoomClosed();
+      roomClosedStore.set(currentRoom, nextClosed);
+      applyClosedStateUI();
+      statusLine.textContent = nextClosed
+        ? "「" + currentRoom + "」ルームを締め切りました"
+        : "「" + currentRoom + "」ルームの受付を再開しました";
+      render(null, null);
+
+      if (firestoreEnabled && db) {
+        try {
+          await setDoc(getRoomMetaDocRef(currentRoom), { closed: nextClosed }, { merge: true });
+        } catch (err) {
+          console.error("Failed to update room closed state:", err);
+        }
+      }
+    });
+
+    toggleRankingBtn.addEventListener("click", function () {
+      if (!currentRoom) return;
+      rankingVisible = !rankingVisible;
+      applyRankingViewUI();
+      render(null, null);
+    });
+
+    closeRankingBtn.addEventListener("click", function () {
+      rankingVisible = false;
+      applyRankingViewUI();
       render(null, null);
     });
 
@@ -1712,7 +2334,6 @@
       }
     });
 
-    // Standard QR Code (Mode: Byte, EC Level: L, Versions 1-4) SVG generator
     function buildStandardQrSvg(text) {
       const rawBytes = Array.from(new TextEncoder().encode(text));
       const specs = [
@@ -1936,7 +2557,7 @@
           if (matrix[r][c]) {
             const x = quietZone + c * cell;
             const y = quietZone + r * cell;
-            rects += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="#0d1117" />';
+            rects += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="#07090d" />';
           }
         }
       }
@@ -1965,7 +2586,7 @@
       const shareUrl = getShareUrl();
       const targetRoom = currentRoom || "おうりん";
       shareUrlInput.value = shareUrl;
-      qrModalDesc.textContent = "ROOM: " + targetRoom + " のアクセスURL";
+      qrModalDesc.textContent = "ルーム「" + targetRoom + "」のアクセス用QRコード";
       qrFrame.innerHTML = buildStandardQrSvg(shareUrl);
       qrModal.classList.add("open");
     });
@@ -1986,7 +2607,7 @@
         navigator.clipboard.writeText(shareUrlInput.value).then(function () {
           copyUrlBtn.textContent = "コピーしました";
           setTimeout(function () {
-            copyUrlBtn.textContent = "URLをコピー";
+            copyUrlBtn.textContent = "アドレスをコピー";
           }, 1500);
         }).catch(function () {
           document.execCommand("copy");
