@@ -48,7 +48,7 @@
     }
 
     .app-shell {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 20px 18px 64px;
     }
@@ -364,7 +364,7 @@
     /* メインレイアウト */
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(275px, 330px) 1fr;
+      grid-template-columns: minmax(265px, 310px) 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -470,7 +470,7 @@
       color: var(--accent-amber);
     }
 
-    /* 掲示板エリア */
+    /* 掲示板エリア（ドットキャンバス） */
     .board-panel {
       position: relative;
       background: #080b10;
@@ -479,7 +479,7 @@
       box-shadow: var(--shadow);
       padding: 16px 18px 22px;
       background-image:
-        radial-gradient(rgba(88, 166, 255, 0.18) 1px, transparent 1px);
+        radial-gradient(rgba(88, 166, 255, 0.2) 1.25px, transparent 1.25px);
       background-size: 22px 22px;
       overflow: hidden;
     }
@@ -706,12 +706,12 @@
       white-space: nowrap;
     }
 
-    /* 重なり防止グリッドステージ */
+    /* 自由移動＋中心集約＋非重なりステージ */
     .board-stage {
       position: relative;
       z-index: 2;
       width: 100%;
-      min-height: 460px;
+      min-height: 540px;
       border-radius: 10px;
       touch-action: none;
     }
@@ -726,50 +726,26 @@
       border: 1.5px solid var(--line);
       border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 13px 15px 15px;
+      padding: 12px 14px 14px;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
       will-change: left, top, transform;
-      transition: left 0.48s cubic-bezier(0.22, 1.2, 0.36, 1),
-                  top 0.48s cubic-bezier(0.22, 1.2, 0.36, 1),
+      transition: left 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
+                  top 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
                   box-shadow 0.2s ease,
                   border-color 0.2s ease,
                   background-color 0.2s ease;
     }
 
-    .bubble-item::before {
-      content: "";
-      position: absolute;
-      left: 22px;
-      bottom: -12px;
-      width: 0;
-      height: 0;
-      border-left: 8px solid transparent;
-      border-right: 8px solid transparent;
-      border-top: 12px solid var(--line);
-    }
-
-    .bubble-item::after {
-      content: "";
-      position: absolute;
-      left: 23px;
-      bottom: -10px;
-      width: 0;
-      height: 0;
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-      border-top: 10px solid var(--bg-surface);
-    }
-
     .bubble-item.dragging-local {
       cursor: grabbing;
-      z-index: 90 !important;
+      z-index: 95 !important;
       transition: none !important;
       transform: scale(1.03) rotate(-1deg);
       border-color: var(--accent-cyan);
-      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.9);
+      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.92);
     }
 
     .bubble-item.dragging-remote {
@@ -785,13 +761,13 @@
       opacity: 0.72;
     }
 
-    .bubble-item.answered::after {
-      border-top-color: #0b0e14;
-    }
-
     .bubble-item.is-center-star {
       border-color: var(--accent-amber);
-      box-shadow: 0 0 0 1px rgba(227, 179, 65, 0.35), 5px 5px 0px rgba(227, 179, 65, 0.28);
+      box-shadow: 0 0 0 1.5px rgba(227, 179, 65, 0.45), 5px 6px 0px rgba(227, 179, 65, 0.28);
+    }
+
+    .bubble-item.is-core-cluster {
+      border-color: var(--accent-cyan);
     }
 
     /* 落下＆衝撃波＆投票アニメーション */
@@ -934,8 +910,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
       border-bottom: 1px dashed #212936;
     }
 
@@ -947,14 +923,14 @@
     }
 
     .code-line-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--accent-purple);
     }
 
     .status-badge {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 5px;
@@ -964,14 +940,14 @@
     }
 
     .author-time {
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 500;
       color: var(--ink-muted);
     }
 
     .bubble-body {
-      margin: 0 0 12px;
-      font-size: 0.9rem;
+      margin: 0 0 10px;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--ink);
       white-space: pre-wrap;
@@ -983,17 +959,17 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .wakaru-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-family: var(--code-font);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 7px;
       border: 1.5px solid var(--accent-cyan);
       background: rgba(57, 197, 207, 0.1);
@@ -1037,13 +1013,13 @@
       border: 1px solid var(--line);
       border-radius: 5px;
       padding: 1px 6px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
     }
 
     .teacher-item-actions {
       display: none;
-      gap: 6px;
+      gap: 5px;
     }
 
     .teacher-item-actions.visible {
@@ -1295,6 +1271,7 @@
     const clientId = "c_" + Math.random().toString(36).slice(2, 9);
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
+    const customOffsetsStore = new Map(); // postId -> { dx, dy }
     let currentRoom = null;
     let teacherMode = false;
     let rankingVisible = false;
@@ -1717,93 +1694,141 @@
       });
     }
 
-    function buildCenterSpiralGridOrder(cols, rows) {
-      const cells = [];
-      const centerC = (cols - 1) / 2;
-      const centerR = (rows - 1) / 2;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const dist = Math.hypot(c - centerC, r - centerR);
-          cells.push({ r, c, dist });
-        }
+    // 決定論的な疑似乱数（投稿IDごとに自然なばらつきを作るため）
+    function hashStringToUnit(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
-      cells.sort(function (a, b) {
-        if (Math.abs(a.dist - b.dist) > 0.001) {
-          return a.dist - b.dist;
-        }
-        if (a.r !== b.r) return a.r - b.r;
-        return a.c - b.c;
-      });
-      return cells;
+      return ((h >>> 0) % 10000) / 10000;
     }
 
-    function resolveNonOverlappingPositions(items, heightsMap, activeOverride) {
-      const stageW = Math.max(boardStage.clientWidth, 280);
-      const gapX = 20;
-      const gapY = 26;
-      const minCardW = 240;
-      const cols = Math.max(1, Math.min(3, Math.floor((stageW + gapX) / (minCardW + gapX))));
-      const cardW = Math.floor((stageW - gapX * (cols - 1)) / cols);
-      const count = items.length;
-      const rows = Math.max(1, Math.ceil(count / cols));
+    function rectsOverlap(a, b, padX, padY) {
+      return !(
+        a.x + a.w + padX <= b.x ||
+        b.x + b.w + padX <= a.x ||
+        a.y + a.h + padY <= b.y ||
+        b.y + b.h + padY <= a.y
+      );
+    }
 
-      const spiralSlots = buildCenterSpiralGridOrder(cols, rows);
-      const baseAssigned = new Array(count);
+    // 「わかる！」が多いほど中心に集まり、かつ重ならない配置を計算
+    function computeCenterGravityNonOverlappingLayout(items, sizesMap) {
+      const stageW = Math.max(boardStage.clientWidth, 320);
+      const cardW = Math.max(210, Math.min(255, Math.floor((stageW - 44) / 3)));
+      const maxWakaru = items.reduce(function (m, it) {
+        return Math.max(m, it.wakaru || 0);
+      }, 0);
 
-      items.forEach(function (item, idx) {
-        const slot = spiralSlots[idx] || { r: Math.floor(idx / cols), c: idx % cols };
-        baseAssigned[idx] = { r: slot.r, c: slot.c, id: item.id };
-      });
+      // 初期のステージ高さを見積もり、重なり解消後に必要な高さへ拡張する
+      const baseHeight = Math.max(540, Math.ceil(items.length / 2) * 145 + 160);
+      const cx = stageW / 2;
+      const cy = baseHeight / 2;
 
-      if (activeOverride) {
-        const draggedIdx = baseAssigned.findIndex(function (b) { return b.id === activeOverride.id; });
-        if (draggedIdx !== -1) {
-          const targetCol = Math.max(0, Math.min(cols - 1, Math.round(activeOverride.x / (cardW + gapX))));
-          const estRowH = 185;
-          const targetRow = Math.max(0, Math.min(rows - 1, Math.round(activeOverride.y / estRowH)));
-          const swapIdx = baseAssigned.findIndex(function (b, i) {
-            return i !== draggedIdx && b.r === targetRow && b.c === targetCol;
-          });
-          if (swapIdx !== -1) {
-            const tempR = baseAssigned[draggedIdx].r;
-            const tempC = baseAssigned[draggedIdx].c;
-            baseAssigned[draggedIdx].r = baseAssigned[swapIdx].r;
-            baseAssigned[draggedIdx].c = baseAssigned[swapIdx].c;
-            baseAssigned[swapIdx].r = tempR;
-            baseAssigned[swapIdx].c = tempC;
+      const placed = [];
+      const resultMap = new Map();
+
+      items.forEach(function (post, idx) {
+        const h = sizesMap.get(post.id) || 140;
+        const w = cardW;
+
+        // 投票数比率（0〜1）：1に近いほど中心へ引き寄せる
+        const voteRatio = maxWakaru > 0 ? Math.max(0, Math.min(1, post.wakaru / maxWakaru)) : 0;
+        // 順位による中心引力補正（上位ほど中心寄り）
+        const rankFactor = items.length > 1 ? 1 - idx / (items.length - 1) : 1;
+        const attraction = Math.min(1, voteRatio * 0.72 + rankFactor * 0.28);
+
+        // 黄金角で渦巻き状に角度を分散させつつ、中心からの希望半径を決定
+        const goldenAngle = idx * 2.39996323;
+        const jitterAngle = (hashStringToUnit(post.id + "_ang") - 0.5) * 0.45;
+        const angle = goldenAngle + jitterAngle;
+
+        const maxRadiusX = Math.max(80, (stageW - w) * 0.44);
+        const maxRadiusY = Math.max(90, (baseHeight - h) * 0.42);
+
+        // attraction が高い（わかるが多い）ほど希望半径が小さくなり中心に集まる
+        const desiredRadiusScale = Math.pow(1 - attraction * 0.88, 1.15);
+        const radiusJitter = 0.85 + hashStringToUnit(post.id + "_rad") * 0.3;
+
+        let targetCx = cx + Math.cos(angle) * maxRadiusX * desiredRadiusScale * radiusJitter;
+        let targetCy = cy + Math.sin(angle) * maxRadiusY * desiredRadiusScale * radiusJitter;
+
+        // ユーザーがドラッグで動かしたオフセットがあれば反映
+        const customOffset = customOffsetsStore.get(post.id);
+        if (customOffset) {
+          targetCx += customOffset.dx;
+          targetCy += customOffset.dy;
+        }
+
+        let x = targetCx - w / 2;
+        let y = targetCy - h / 2;
+
+        // ステージ左右ははみ出さないようにクランプ
+        x = Math.max(6, Math.min(stageW - w - 6, x));
+        y = Math.max(8, y);
+
+        const padX = 14;
+        const padY = 16;
+
+        // すでに配置されたカードと重なる場合、希望位置（中心方向）から螺旋状に空きスペースを探す
+        let candidate = { x: x, y: y, w: w, h: h };
+        const hasCollision = function (rect) {
+          for (let k = 0; k < placed.length; k++) {
+            if (rectsOverlap(rect, placed[k], padX, padY)) {
+              return true;
+            }
+          }
+          return false;
+        };
+
+        if (hasCollision(candidate)) {
+          let found = false;
+          for (let step = 1; step <= 260; step++) {
+            const rStep = 14 * Math.sqrt(step);
+            const theta = step * 0.72 + jitterAngle;
+            const tryCx = targetCx + Math.cos(theta) * rStep;
+            const tryCy = targetCy + Math.sin(theta) * rStep * 0.85;
+            const clampedX = Math.max(6, Math.min(stageW - w - 6, tryCx - w / 2));
+            const clampedY = Math.max(8, tryCy - h / 2);
+            const testRect = { x: clampedX, y: clampedY, w: w, h: h };
+            if (!hasCollision(testRect)) {
+              candidate = testRect;
+              found = true;
+              break;
+            }
+          }
+
+          // 万が一すべて埋まっていた場合は最下段の空いているY位置へ置く
+          if (!found) {
+            let maxBottom = 8;
+            placed.forEach(function (p) {
+              if (p.y + p.h + padY > maxBottom) {
+                maxBottom = p.y + p.h + padY;
+              }
+            });
+            candidate = { x: x, y: maxBottom, w: w, h: h };
           }
         }
-      }
 
-      const rowHeights = new Array(rows).fill(155);
-      baseAssigned.forEach(function (cell) {
-        const h = heightsMap.get(cell.id) || 155;
-        if (h > rowHeights[cell.r]) {
-          rowHeights[cell.r] = h;
-        }
-      });
-
-      const rowTops = new Array(rows);
-      let cursorY = 8;
-      for (let r = 0; r < rows; r++) {
-        rowTops[r] = cursorY;
-        cursorY += rowHeights[r] + gapY;
-      }
-
-      const totalH = Math.max(460, cursorY + 14);
-      boardStage.style.height = totalH + "px";
-
-      const resultMap = new Map();
-      baseAssigned.forEach(function (cell, idx) {
-        const x = cell.c * (cardW + gapX);
-        const y = rowTops[cell.r];
-        resultMap.set(cell.id, {
-          x: x,
-          y: y,
-          w: cardW,
-          z: idx === 0 ? 30 : Math.max(5, 25 - idx)
+        placed.push(candidate);
+        resultMap.set(post.id, {
+          x: candidate.x,
+          y: candidate.y,
+          w: w,
+          h: h,
+          z: idx === 0 && post.wakaru > 0 ? 40 : Math.max(6, 30 - idx),
+          isCoreCluster: post.wakaru > 0 && attraction >= 0.55
         });
       });
+
+      let lowestBottom = 480;
+      placed.forEach(function (rect) {
+        if (rect.y + rect.h + 24 > lowestBottom) {
+          lowestBottom = rect.y + rect.h + 24;
+        }
+      });
+      boardStage.style.height = Math.max(540, lowestBottom) + "px";
 
       return resultMap;
     }
@@ -1855,8 +1880,8 @@
 
         const stageW = Math.max(boardStage.clientWidth, 1);
         const stageH = Math.max(boardStage.clientHeight, 1);
-        const cardW = card.offsetWidth || 260;
-        const cardH = card.offsetHeight || 150;
+        const cardW = card.offsetWidth || 230;
+        const cardH = card.offsetHeight || 140;
 
         const nextLeft = Math.max(0, Math.min(stageW - cardW, drag.origLeft + (e.clientX - drag.startX)));
         const nextTop = Math.max(0, Math.min(stageH - cardH - 12, drag.origTop + (e.clientY - drag.startY)));
@@ -1865,8 +1890,6 @@
         drag.currTop = nextTop;
         card.style.left = nextLeft + "px";
         card.style.top = nextTop + "px";
-
-        render(null, null);
 
         const now = Date.now();
         if (now - lastDragPushAt >= 75) {
@@ -1878,6 +1901,14 @@
       function endLocalDrag(e) {
         const drag = activeLocalDrags.get(post.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
+
+        const deltaX = drag.currLeft - drag.origLeft;
+        const deltaY = drag.currTop - drag.origTop;
+        const prevOffset = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
+        customOffsetsStore.set(post.id, {
+          dx: prevOffset.dx + deltaX,
+          dy: prevOffset.dy + deltaY
+        });
 
         activeLocalDrags.delete(post.id);
         card.classList.remove("dragging-local");
@@ -2027,6 +2058,7 @@
         const list = getLocalPosts(currentRoom);
         const idx = list.findIndex(function (x) { return x.id === currentPost.id; });
         if (idx !== -1) list.splice(idx, 1);
+        customOffsetsStore.delete(currentPost.id);
         render(null, null);
 
         if (firestoreEnabled && db) {
@@ -2064,7 +2096,7 @@
 
       const existingEmpty = boardStage.querySelector(".empty-state");
       if (items.length === 0) {
-        boardStage.style.height = "360px";
+        boardStage.style.height = "420px";
         if (!existingEmpty) {
           const empty = document.createElement("div");
           empty.className = "empty-state";
@@ -2082,13 +2114,10 @@
         existingEmpty.remove();
       }
 
-      const stageW = Math.max(boardStage.clientWidth, 280);
-      const gapX = 20;
-      const minCardW = 240;
-      const cols = Math.max(1, Math.min(3, Math.floor((stageW + gapX) / (minCardW + gapX))));
-      const preCardW = Math.floor((stageW - gapX * (cols - 1)) / cols);
+      const stageW = Math.max(boardStage.clientWidth, 320);
+      const preCardW = Math.max(210, Math.min(255, Math.floor((stageW - 44) / 3)));
 
-      const heightsMap = new Map();
+      const sizesMap = new Map();
       items.forEach(function (post, idx) {
         let card = cardElements.get(post.id);
         if (!card) {
@@ -2122,35 +2151,18 @@
         refs.teacherActions.classList.toggle("visible", teacherMode);
         refs.toggleAnsBtn.textContent = post.answered ? "未完了に戻す" : "完了にする";
 
-        heightsMap.set(post.id, card.offsetHeight || 155);
+        sizesMap.set(post.id, card.offsetHeight || 140);
       });
 
-      let activeOverride = null;
-      for (const [dragId, dragData] of activeLocalDrags.entries()) {
-        activeOverride = { id: dragId, x: dragData.currLeft, y: dragData.currTop };
-        break;
-      }
-      if (!activeOverride) {
-        const remoteItem = items.find(function (p) {
-          return p.dragBy && p.dragBy !== clientId && typeof p.dragRatioX === "number" && typeof p.dragRatioY === "number";
-        });
-        if (remoteItem) {
-          const estH = Math.max(boardStage.clientHeight, 460);
-          activeOverride = {
-            id: remoteItem.id,
-            x: remoteItem.dragRatioX * stageW,
-            y: remoteItem.dragRatioY * estH
-          };
-        }
-      }
-
-      const layoutMap = resolveNonOverlappingPositions(items, heightsMap, activeOverride);
+      const layoutMap = computeCenterGravityNonOverlappingLayout(items, sizesMap);
       const stageH = Math.max(boardStage.clientHeight, 1);
 
       items.forEach(function (post) {
         const card = cardElements.get(post.id);
         if (!card) return;
         const pos = layoutMap.get(post.id);
+
+        card.classList.toggle("is-core-cluster", Boolean(pos.isCoreCluster));
 
         if (floatingId && post.id === floatingId) {
           card.classList.remove("floating-wake");
@@ -2317,6 +2329,7 @@
     resetRoomBtn.addEventListener("click", async function () {
       if (!currentRoom) return;
       localRoomStore.set(currentRoom, []);
+      customOffsetsStore.clear();
       statusLine.textContent = "「" + currentRoom + "」ルームの投稿を全消去しました";
       render(null, null);
 
