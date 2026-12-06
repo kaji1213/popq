@@ -1054,7 +1054,7 @@
 
     .pickup-card.top-1 {
       border-color: var(--accent-amber);
-      box-shadow: 0 0 24px rgba(227, 179, 65, 0.22), var(--shadow);
+      box-shadow: 0 0 20px rgba(227, 179, 65, 0.18), var(--shadow);
     }
 
     .pickup-card.top-2 {
@@ -1518,238 +1518,181 @@
       opacity: 0.72;
     }
 
-    /* 派手にずっと光り輝く演出（カード本体＋外周オーラ ::after） */
+    /* 控えめで上品にずっと光り続ける演出 */
     .bubble-item.glow-lv1::after,
     .bubble-item.glow-lv2::after,
     .bubble-item.glow-lv3::after,
     .bubble-item.is-center-star::after {
       content: "";
       position: absolute;
-      inset: -14px;
-      border-radius: 24px;
+      inset: -8px;
+      border-radius: 19px;
       pointer-events: none;
       z-index: -1;
-      filter: blur(14px);
+      filter: blur(10px);
     }
 
     .bubble-item.glow-lv1 {
-      border-width: 2px;
-      border-color: #67e8f9;
-      background: rgba(12, 26, 36, 0.97);
-      animation: loudNeonPulse1 2.4s ease-in-out infinite;
+      border-color: rgba(57, 197, 207, 0.72);
+      animation: softGlowPulse1 3.2s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv1::after {
-      background: radial-gradient(circle, rgba(57, 197, 207, 0.52) 0%, rgba(88, 166, 255, 0.18) 65%, transparent 100%);
-      animation: auraBreath1 2.4s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(57, 197, 207, 0.28) 0%, transparent 72%);
+      animation: softAuraBreath 3.2s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv1 {
-      border-color: #5eead4;
-      background: rgba(10, 34, 32, 0.97);
-      animation: loudNeonPulseCafe1 2.4s ease-in-out infinite;
+      border-color: rgba(45, 212, 191, 0.72);
+      animation: softGlowPulseCafe1 3.2s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv1::after {
-      background: radial-gradient(circle, rgba(45, 212, 191, 0.56) 0%, rgba(94, 234, 212, 0.2) 65%, transparent 100%);
-      animation: auraBreath1 2.4s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.28) 0%, transparent 72%);
+      animation: softAuraBreath 3.2s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv2 {
-      border-width: 2px;
-      border-color: #d8b4fe;
-      background: rgba(24, 18, 42, 0.98);
-      animation: loudNeonPulse2 2.0s ease-in-out infinite;
+      border-color: rgba(188, 140, 255, 0.82);
+      background: rgba(18, 20, 32, 0.96);
+      animation: softGlowPulse2 2.8s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv2::after {
-      inset: -18px;
-      filter: blur(18px);
-      background: radial-gradient(circle, rgba(188, 140, 255, 0.68) 0%, rgba(57, 197, 207, 0.32) 62%, transparent 100%);
-      animation: auraBreath2 2.0s ease-in-out infinite;
+      inset: -11px;
+      filter: blur(12px);
+      background: radial-gradient(circle, rgba(188, 140, 255, 0.36) 0%, rgba(57, 197, 207, 0.14) 68%, transparent 100%);
+      animation: softAuraBreath 2.8s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv2 {
-      border-color: #99f6e4;
-      background: rgba(11, 38, 35, 0.98);
-      animation: loudNeonPulseCafe2 2.0s ease-in-out infinite;
+      border-color: rgba(94, 234, 212, 0.82);
+      background: rgba(11, 31, 29, 0.97);
+      animation: softGlowPulseCafe2 2.8s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv2::after {
-      inset: -18px;
-      filter: blur(18px);
-      background: radial-gradient(circle, rgba(94, 234, 212, 0.7) 0%, rgba(56, 189, 248, 0.32) 62%, transparent 100%);
-      animation: auraBreath2 2.0s ease-in-out infinite;
+      inset: -11px;
+      filter: blur(12px);
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.36) 0%, rgba(45, 212, 191, 0.15) 68%, transparent 100%);
+      animation: softAuraBreath 2.8s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv3,
     .bubble-item.is-center-star {
-      border-width: 2.5px;
-      border-color: #fde047;
-      background: rgba(36, 25, 10, 0.99);
-      animation: loudNeonPulse3 1.75s ease-in-out infinite;
+      border-color: rgba(227, 179, 65, 0.92);
+      background: rgba(28, 22, 13, 0.98);
+      animation: softGlowPulse3 2.5s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv3::after,
     .bubble-item.is-center-star::after {
-      inset: -24px;
-      border-radius: 28px;
-      filter: blur(22px);
+      inset: -14px;
+      border-radius: 22px;
+      filter: blur(14px);
       background: radial-gradient(
         circle,
-        rgba(253, 224, 71, 0.78) 0%,
-        rgba(255, 166, 87, 0.52) 48%,
-        rgba(255, 155, 206, 0.25) 75%,
+        rgba(227, 179, 65, 0.42) 0%,
+        rgba(255, 166, 87, 0.22) 62%,
         transparent 100%
       );
-      animation: auraBreath3 1.75s ease-in-out infinite;
+      animation: softAuraBreath 2.5s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv3,
     body.cafe-general-mode .bubble-item.is-center-star {
-      border-color: #ccfbf1;
-      background: rgba(13, 44, 40, 0.99);
-      animation: loudNeonPulseCafe3 1.75s ease-in-out infinite;
+      border-color: rgba(94, 234, 212, 0.94);
+      background: rgba(12, 35, 32, 0.98);
+      animation: softGlowPulseCafe3 2.5s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv3::after,
     body.cafe-general-mode .bubble-item.is-center-star::after {
-      inset: -24px;
-      border-radius: 28px;
-      filter: blur(22px);
+      inset: -14px;
+      border-radius: 22px;
+      filter: blur(14px);
       background: radial-gradient(
         circle,
-        rgba(153, 246, 228, 0.8) 0%,
-        rgba(45, 212, 191, 0.55) 50%,
-        rgba(52, 211, 153, 0.25) 76%,
+        rgba(94, 234, 212, 0.42) 0%,
+        rgba(45, 212, 191, 0.22) 62%,
         transparent 100%
       );
-      animation: auraBreath3 1.75s ease-in-out infinite;
+      animation: softAuraBreath 2.5s ease-in-out infinite;
     }
 
-    @keyframes loudNeonPulse1 {
+    @keyframes softGlowPulse1 {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(57, 197, 207, 0.26), 0 0 20px rgba(57, 197, 207, 0.12), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 16px rgba(57, 197, 207, 0.44), 0 0 30px rgba(57, 197, 207, 0.2), var(--shadow);
+      }
+    }
+
+    @keyframes softGlowPulse2 {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(188, 140, 255, 0.34), 0 0 28px rgba(188, 140, 255, 0.16), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(188, 140, 255, 0.56), 0 0 42px rgba(57, 197, 207, 0.22), var(--shadow);
+      }
+    }
+
+    @keyframes softGlowPulse3 {
       0%, 100% {
         box-shadow:
-          0 0 16px rgba(57, 197, 207, 0.55),
-          0 0 34px rgba(57, 197, 207, 0.28),
-          inset 0 0 10px rgba(103, 232, 249, 0.14),
-          var(--shadow);
+          0 0 0 1.5px rgba(227, 179, 65, 0.45),
+          0 0 18px rgba(227, 179, 65, 0.38),
+          0 0 36px rgba(255, 166, 87, 0.2),
+          5px 6px 0px rgba(227, 179, 65, 0.25);
       }
       50% {
         box-shadow:
-          0 0 28px rgba(103, 232, 249, 0.9),
-          0 0 56px rgba(57, 197, 207, 0.52),
-          inset 0 0 16px rgba(103, 232, 249, 0.26),
-          var(--shadow);
+          0 0 0 2px rgba(253, 224, 71, 0.72),
+          0 0 28px rgba(227, 179, 65, 0.62),
+          0 0 54px rgba(255, 166, 87, 0.34),
+          5px 6px 0px rgba(227, 179, 65, 0.38);
       }
     }
 
-    @keyframes loudNeonPulse2 {
+    @keyframes softGlowPulseCafe1 {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(45, 212, 191, 0.28), 0 0 20px rgba(45, 212, 191, 0.12), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 16px rgba(45, 212, 191, 0.46), 0 0 30px rgba(94, 234, 212, 0.2), var(--shadow);
+      }
+    }
+
+    @keyframes softGlowPulseCafe2 {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(94, 234, 212, 0.35), 0 0 28px rgba(45, 212, 191, 0.16), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(94, 234, 212, 0.56), 0 0 42px rgba(45, 212, 191, 0.24), var(--shadow);
+      }
+    }
+
+    @keyframes softGlowPulseCafe3 {
       0%, 100% {
         box-shadow:
-          0 0 22px rgba(188, 140, 255, 0.68),
-          0 0 46px rgba(188, 140, 255, 0.36),
-          inset 0 0 12px rgba(216, 180, 254, 0.18),
-          var(--shadow);
+          0 0 0 1.5px rgba(94, 234, 212, 0.48),
+          0 0 18px rgba(94, 234, 212, 0.4),
+          0 0 36px rgba(45, 212, 191, 0.2),
+          5px 6px 0px rgba(15, 118, 110, 0.35);
       }
       50% {
         box-shadow:
-          0 0 38px rgba(216, 180, 254, 0.95),
-          0 0 74px rgba(188, 140, 255, 0.65),
-          0 0 96px rgba(57, 197, 207, 0.32),
-          inset 0 0 20px rgba(216, 180, 254, 0.3),
-          var(--shadow);
+          0 0 0 2px rgba(153, 246, 228, 0.75),
+          0 0 28px rgba(94, 234, 212, 0.64),
+          0 0 54px rgba(45, 212, 191, 0.34),
+          5px 6px 0px rgba(20, 184, 166, 0.48);
       }
     }
 
-    @keyframes loudNeonPulse3 {
-      0%, 100% {
-        box-shadow:
-          0 0 0 2px rgba(253, 224, 71, 0.75),
-          0 0 32px rgba(253, 224, 71, 0.78),
-          0 0 64px rgba(255, 166, 87, 0.48),
-          inset 0 0 14px rgba(253, 224, 71, 0.22),
-          6px 7px 0px rgba(227, 179, 65, 0.45);
-      }
-      50% {
-        box-shadow:
-          0 0 0 3px #fef08a,
-          0 0 52px #fde047,
-          0 0 94px rgba(255, 166, 87, 0.78),
-          0 0 124px rgba(255, 155, 206, 0.38),
-          inset 0 0 24px rgba(254, 240, 138, 0.36),
-          6px 7px 0px rgba(253, 224, 71, 0.65);
-      }
-    }
-
-    @keyframes loudNeonPulseCafe1 {
-      0%, 100% {
-        box-shadow:
-          0 0 16px rgba(45, 212, 191, 0.58),
-          0 0 34px rgba(45, 212, 191, 0.3),
-          inset 0 0 10px rgba(94, 234, 212, 0.16),
-          var(--shadow);
-      }
-      50% {
-        box-shadow:
-          0 0 28px rgba(94, 234, 212, 0.92),
-          0 0 56px rgba(45, 212, 191, 0.54),
-          inset 0 0 16px rgba(94, 234, 212, 0.28),
-          var(--shadow);
-      }
-    }
-
-    @keyframes loudNeonPulseCafe2 {
-      0%, 100% {
-        box-shadow:
-          0 0 22px rgba(94, 234, 212, 0.7),
-          0 0 46px rgba(45, 212, 191, 0.38),
-          inset 0 0 12px rgba(153, 246, 228, 0.18),
-          var(--shadow);
-      }
-      50% {
-        box-shadow:
-          0 0 38px rgba(153, 246, 228, 0.96),
-          0 0 74px rgba(94, 234, 212, 0.66),
-          0 0 96px rgba(56, 189, 248, 0.32),
-          inset 0 0 20px rgba(153, 246, 228, 0.3),
-          var(--shadow);
-      }
-    }
-
-    @keyframes loudNeonPulseCafe3 {
-      0%, 100% {
-        box-shadow:
-          0 0 0 2px rgba(153, 246, 228, 0.78),
-          0 0 32px rgba(94, 234, 212, 0.8),
-          0 0 64px rgba(45, 212, 191, 0.5),
-          inset 0 0 14px rgba(153, 246, 228, 0.24),
-          6px 7px 0px rgba(20, 184, 166, 0.5);
-      }
-      50% {
-        box-shadow:
-          0 0 0 3px #ccfbf1,
-          0 0 52px #99f6e4,
-          0 0 94px rgba(94, 234, 212, 0.8),
-          0 0 124px rgba(45, 212, 191, 0.42),
-          inset 0 0 24px rgba(204, 251, 241, 0.38),
-          6px 7px 0px rgba(94, 234, 212, 0.7);
-      }
-    }
-
-    @keyframes auraBreath1 {
-      0%, 100% { opacity: 0.62; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.05); }
-    }
-
-    @keyframes auraBreath2 {
-      0%, 100% { opacity: 0.72; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.07); }
-    }
-
-    @keyframes auraBreath3 {
-      0%, 100% { opacity: 0.82; transform: scale(0.98); }
-      50% { opacity: 1; transform: scale(1.09); }
+    @keyframes softAuraBreath {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50% { opacity: 0.92; transform: scale(1.03); }
     }
 
     .bubble-item.slam-enter {
@@ -2461,22 +2404,25 @@
       "哲学カフェ（一般）_テーマ": "哲学カフェ（一般）"
     };
 
-    const VOTED_STORAGE_KEY = "popq_voted_post_ids_v1";
+    // 1人1票（1つの投稿のみ）を保存するキー
+    const SINGLE_VOTE_STORAGE_KEY = "popq_single_voted_post_id_v1";
 
-    function loadVotedIdsFromStorage() {
+    function loadSingleVotedIdFromStorage() {
       try {
-        const raw = window.localStorage.getItem(VOTED_STORAGE_KEY);
-        if (!raw) return new Set();
-        const arr = JSON.parse(raw);
-        return Array.isArray(arr) ? new Set(arr) : new Set();
+        const raw = window.localStorage.getItem(SINGLE_VOTE_STORAGE_KEY);
+        return typeof raw === "string" && raw.length > 0 ? raw : null;
       } catch (_err) {
-        return new Set();
+        return null;
       }
     }
 
-    function saveVotedIdsToStorage(setObj) {
+    function saveSingleVotedIdToStorage(postId) {
       try {
-        window.localStorage.setItem(VOTED_STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+        if (postId) {
+          window.localStorage.setItem(SINGLE_VOTE_STORAGE_KEY, postId);
+        } else {
+          window.localStorage.removeItem(SINGLE_VOTE_STORAGE_KEY);
+        }
       } catch (_err) {
       }
     }
@@ -2490,7 +2436,7 @@
     let currentRoom = null;
     let teacherMode = false;
     let activeOverlayView = "board"; // "board" | "ranking" | "pickup"
-    const votedIds = loadVotedIdsFromStorage();
+    let myVotedPostId = loadSingleVotedIdFromStorage();
     const votedDeepIds = new Set();
     const knownPostIds = new Set();
     const slamPlayedIds = new Set();
@@ -3610,7 +3556,7 @@
       const reactionGroup = document.createElement("div");
       reactionGroup.className = "reaction-group";
 
-      // メイン共感・投票ボタン（一人一票・取り消し可能）
+      // メイン共感・投票ボタン（1人につき1つの投稿だけに1票・取り消し＆移動可能）
       const wakaruBtn = document.createElement("button");
       wakaruBtn.type = "button";
       wakaruBtn.className = "wakaru-btn";
@@ -3712,27 +3658,55 @@
         e.stopPropagation();
         if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
-        const alreadyVoted = votedIds.has(currentPost.id);
-        const delta = alreadyVoted ? -1 : 1;
-        const nextCount = Math.max(0, currentPost.wakaru + delta);
+        const clickedSame = myVotedPostId === currentPost.id;
+        const prevVotedId = myVotedPostId;
+        const roomPosts = getLocalPosts(currentRoom);
 
-        if (alreadyVoted) {
-          votedIds.delete(currentPost.id);
-        } else {
-          votedIds.add(currentPost.id);
+        if (clickedSame) {
+          // 自分の1票を取り消し
+          myVotedPostId = null;
+          saveSingleVotedIdToStorage(null);
+          currentPost.wakaru = Math.max(0, currentPost.wakaru - 1);
+          render(currentPost.id, null);
+
+          if (firestoreEnabled && db) {
+            try {
+              await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
+                wakaru: increment(-1)
+              });
+            } catch (err) {
+              console.error("Failed to cancel vote:", err);
+            }
+          }
+          return;
         }
-        saveVotedIdsToStorage(votedIds);
 
-        currentPost.wakaru = nextCount;
+        // 別の投稿に投票済みなら、そちらの1票を先に減らして移動
+        let prevPostObj = null;
+        if (prevVotedId && prevVotedId !== currentPost.id) {
+          prevPostObj = roomPosts.find(function (p) { return p.id === prevVotedId; }) || null;
+          if (prevPostObj) {
+            prevPostObj.wakaru = Math.max(0, prevPostObj.wakaru - 1);
+          }
+        }
+
+        myVotedPostId = currentPost.id;
+        saveSingleVotedIdToStorage(currentPost.id);
+        currentPost.wakaru = (currentPost.wakaru || 0) + 1;
         render(currentPost.id, null);
 
         if (firestoreEnabled && db) {
           try {
+            if (prevVotedId && prevVotedId !== currentPost.id) {
+              await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", prevVotedId), {
+                wakaru: increment(-1)
+              });
+            }
             await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
-              wakaru: increment(delta)
+              wakaru: increment(1)
             });
           } catch (err) {
-            console.error("Failed to update vote:", err);
+            console.error("Failed to update single vote:", err);
           }
         }
       });
@@ -3847,8 +3821,10 @@
         customOffsetsStore.delete(currentPost.id);
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
-        votedIds.delete(currentPost.id);
-        saveVotedIdsToStorage(votedIds);
+        if (myVotedPostId === currentPost.id) {
+          myVotedPostId = null;
+          saveSingleVotedIdToStorage(null);
+        }
         render(null, null);
 
         if (firestoreEnabled && db) {
@@ -3981,11 +3957,13 @@
           refs.followUpList.appendChild(entry);
         });
 
-        const isVoted = votedIds.has(post.id);
+        const isVoted = myVotedPostId === post.id;
         refs.wakaruBtn.classList.toggle("theme-vote", themeMode);
         refs.wakaruBtn.classList.toggle("voted", isVoted);
         refs.wakaruBtn.disabled = closed;
-        refs.wakaruBtn.title = isVoted ? "クリックで1票を取り消します" : "1人1票まで投票できます";
+        refs.wakaruBtn.title = isVoted
+          ? "クリックで1票を取り消します（1人1票まで）"
+          : "1人1票まで投票できます（別へ投票すると移動します）";
         refs.labelSpan.textContent = themeMode
           ? (isVoted ? "投票済み（取消可）" : "投票する")
           : (isVoted ? "わかる！（済）" : "わかる！");
