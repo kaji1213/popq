@@ -1518,111 +1518,238 @@
       opacity: 0.72;
     }
 
-    /* 投票数に応じた永続的なぼんやり光り輝く演出 */
+    /* 派手にずっと光り輝く演出（カード本体＋外周オーラ ::after） */
+    .bubble-item.glow-lv1::after,
+    .bubble-item.glow-lv2::after,
+    .bubble-item.glow-lv3::after,
+    .bubble-item.is-center-star::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(14px);
+    }
+
     .bubble-item.glow-lv1 {
-      border-color: rgba(57, 197, 207, 0.78);
-      animation: ambientGlowPulse1 3.6s ease-in-out infinite;
+      border-width: 2px;
+      border-color: #67e8f9;
+      background: rgba(12, 26, 36, 0.97);
+      animation: loudNeonPulse1 2.4s ease-in-out infinite;
+    }
+
+    .bubble-item.glow-lv1::after {
+      background: radial-gradient(circle, rgba(57, 197, 207, 0.52) 0%, rgba(88, 166, 255, 0.18) 65%, transparent 100%);
+      animation: auraBreath1 2.4s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv1 {
-      border-color: rgba(45, 212, 191, 0.8);
-      animation: ambientGlowPulseCafe1 3.6s ease-in-out infinite;
+      border-color: #5eead4;
+      background: rgba(10, 34, 32, 0.97);
+      animation: loudNeonPulseCafe1 2.4s ease-in-out infinite;
+    }
+
+    body.cafe-general-mode .bubble-item.glow-lv1::after {
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.56) 0%, rgba(94, 234, 212, 0.2) 65%, transparent 100%);
+      animation: auraBreath1 2.4s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv2 {
-      border-color: rgba(188, 140, 255, 0.9);
-      background: rgba(19, 22, 34, 0.96);
-      animation: ambientGlowPulse2 3.1s ease-in-out infinite;
+      border-width: 2px;
+      border-color: #d8b4fe;
+      background: rgba(24, 18, 42, 0.98);
+      animation: loudNeonPulse2 2.0s ease-in-out infinite;
+    }
+
+    .bubble-item.glow-lv2::after {
+      inset: -18px;
+      filter: blur(18px);
+      background: radial-gradient(circle, rgba(188, 140, 255, 0.68) 0%, rgba(57, 197, 207, 0.32) 62%, transparent 100%);
+      animation: auraBreath2 2.0s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv2 {
-      border-color: rgba(45, 212, 191, 0.92);
-      background: rgba(11, 31, 29, 0.97);
-      animation: ambientGlowPulseCafe2 3.1s ease-in-out infinite;
+      border-color: #99f6e4;
+      background: rgba(11, 38, 35, 0.98);
+      animation: loudNeonPulseCafe2 2.0s ease-in-out infinite;
+    }
+
+    body.cafe-general-mode .bubble-item.glow-lv2::after {
+      inset: -18px;
+      filter: blur(18px);
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.7) 0%, rgba(56, 189, 248, 0.32) 62%, transparent 100%);
+      animation: auraBreath2 2.0s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv3,
     .bubble-item.is-center-star {
-      border-color: var(--accent-amber);
-      background: rgba(28, 23, 15, 0.98);
-      animation: ambientGlowPulse3 2.7s ease-in-out infinite;
+      border-width: 2.5px;
+      border-color: #fde047;
+      background: rgba(36, 25, 10, 0.99);
+      animation: loudNeonPulse3 1.75s ease-in-out infinite;
+    }
+
+    .bubble-item.glow-lv3::after,
+    .bubble-item.is-center-star::after {
+      inset: -24px;
+      border-radius: 28px;
+      filter: blur(22px);
+      background: radial-gradient(
+        circle,
+        rgba(253, 224, 71, 0.78) 0%,
+        rgba(255, 166, 87, 0.52) 48%,
+        rgba(255, 155, 206, 0.25) 75%,
+        transparent 100%
+      );
+      animation: auraBreath3 1.75s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv3,
     body.cafe-general-mode .bubble-item.is-center-star {
-      border-color: var(--accent-cafe-soft);
-      background: rgba(13, 35, 32, 0.98);
-      animation: ambientGlowPulseCafe3 2.7s ease-in-out infinite;
+      border-color: #ccfbf1;
+      background: rgba(13, 44, 40, 0.99);
+      animation: loudNeonPulseCafe3 1.75s ease-in-out infinite;
     }
 
-    @keyframes ambientGlowPulse1 {
-      0%, 100% {
-        box-shadow: 0 0 12px rgba(57, 197, 207, 0.24), 0 0 24px rgba(57, 197, 207, 0.1), var(--shadow);
-      }
-      50% {
-        box-shadow: 0 0 22px rgba(57, 197, 207, 0.48), 0 0 38px rgba(57, 197, 207, 0.24), var(--shadow);
-      }
+    body.cafe-general-mode .bubble-item.glow-lv3::after,
+    body.cafe-general-mode .bubble-item.is-center-star::after {
+      inset: -24px;
+      border-radius: 28px;
+      filter: blur(22px);
+      background: radial-gradient(
+        circle,
+        rgba(153, 246, 228, 0.8) 0%,
+        rgba(45, 212, 191, 0.55) 50%,
+        rgba(52, 211, 153, 0.25) 76%,
+        transparent 100%
+      );
+      animation: auraBreath3 1.75s ease-in-out infinite;
     }
 
-    @keyframes ambientGlowPulse2 {
-      0%, 100% {
-        box-shadow: 0 0 18px rgba(188, 140, 255, 0.34), 0 0 34px rgba(88, 166, 255, 0.18), var(--shadow);
-      }
-      50% {
-        box-shadow: 0 0 32px rgba(188, 140, 255, 0.65), 0 0 54px rgba(88, 166, 255, 0.34), var(--shadow);
-      }
-    }
-
-    @keyframes ambientGlowPulse3 {
+    @keyframes loudNeonPulse1 {
       0%, 100% {
         box-shadow:
-          0 0 0 1.5px rgba(227, 179, 65, 0.55),
-          0 0 26px rgba(227, 179, 65, 0.44),
-          0 0 48px rgba(255, 166, 87, 0.24),
-          5px 6px 0px rgba(227, 179, 65, 0.28);
+          0 0 16px rgba(57, 197, 207, 0.55),
+          0 0 34px rgba(57, 197, 207, 0.28),
+          inset 0 0 10px rgba(103, 232, 249, 0.14),
+          var(--shadow);
       }
       50% {
         box-shadow:
-          0 0 0 2px rgba(255, 224, 130, 0.85),
-          0 0 42px rgba(227, 179, 65, 0.78),
-          0 0 76px rgba(255, 166, 87, 0.44),
-          5px 6px 0px rgba(227, 179, 65, 0.4);
+          0 0 28px rgba(103, 232, 249, 0.9),
+          0 0 56px rgba(57, 197, 207, 0.52),
+          inset 0 0 16px rgba(103, 232, 249, 0.26),
+          var(--shadow);
       }
     }
 
-    @keyframes ambientGlowPulseCafe1 {
-      0%, 100% {
-        box-shadow: 0 0 12px rgba(45, 212, 191, 0.26), 0 0 24px rgba(45, 212, 191, 0.12), var(--shadow);
-      }
-      50% {
-        box-shadow: 0 0 22px rgba(45, 212, 191, 0.52), 0 0 38px rgba(94, 234, 212, 0.26), var(--shadow);
-      }
-    }
-
-    @keyframes ambientGlowPulseCafe2 {
-      0%, 100% {
-        box-shadow: 0 0 18px rgba(45, 212, 191, 0.36), 0 0 34px rgba(56, 189, 248, 0.2), var(--shadow);
-      }
-      50% {
-        box-shadow: 0 0 32px rgba(94, 234, 212, 0.66), 0 0 54px rgba(45, 212, 191, 0.36), var(--shadow);
-      }
-    }
-
-    @keyframes ambientGlowPulseCafe3 {
+    @keyframes loudNeonPulse2 {
       0%, 100% {
         box-shadow:
-          0 0 0 1.5px rgba(94, 234, 212, 0.55),
-          0 0 26px rgba(45, 212, 191, 0.46),
-          0 0 48px rgba(94, 234, 212, 0.24),
-          5px 6px 0px rgba(15, 118, 110, 0.45);
+          0 0 22px rgba(188, 140, 255, 0.68),
+          0 0 46px rgba(188, 140, 255, 0.36),
+          inset 0 0 12px rgba(216, 180, 254, 0.18),
+          var(--shadow);
       }
       50% {
         box-shadow:
-          0 0 0 2px rgba(153, 246, 228, 0.85),
-          0 0 44px rgba(94, 234, 212, 0.8),
-          0 0 76px rgba(45, 212, 191, 0.45),
-          5px 6px 0px rgba(20, 184, 166, 0.55);
+          0 0 38px rgba(216, 180, 254, 0.95),
+          0 0 74px rgba(188, 140, 255, 0.65),
+          0 0 96px rgba(57, 197, 207, 0.32),
+          inset 0 0 20px rgba(216, 180, 254, 0.3),
+          var(--shadow);
       }
+    }
+
+    @keyframes loudNeonPulse3 {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(253, 224, 71, 0.75),
+          0 0 32px rgba(253, 224, 71, 0.78),
+          0 0 64px rgba(255, 166, 87, 0.48),
+          inset 0 0 14px rgba(253, 224, 71, 0.22),
+          6px 7px 0px rgba(227, 179, 65, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 0 0 3px #fef08a,
+          0 0 52px #fde047,
+          0 0 94px rgba(255, 166, 87, 0.78),
+          0 0 124px rgba(255, 155, 206, 0.38),
+          inset 0 0 24px rgba(254, 240, 138, 0.36),
+          6px 7px 0px rgba(253, 224, 71, 0.65);
+      }
+    }
+
+    @keyframes loudNeonPulseCafe1 {
+      0%, 100% {
+        box-shadow:
+          0 0 16px rgba(45, 212, 191, 0.58),
+          0 0 34px rgba(45, 212, 191, 0.3),
+          inset 0 0 10px rgba(94, 234, 212, 0.16),
+          var(--shadow);
+      }
+      50% {
+        box-shadow:
+          0 0 28px rgba(94, 234, 212, 0.92),
+          0 0 56px rgba(45, 212, 191, 0.54),
+          inset 0 0 16px rgba(94, 234, 212, 0.28),
+          var(--shadow);
+      }
+    }
+
+    @keyframes loudNeonPulseCafe2 {
+      0%, 100% {
+        box-shadow:
+          0 0 22px rgba(94, 234, 212, 0.7),
+          0 0 46px rgba(45, 212, 191, 0.38),
+          inset 0 0 12px rgba(153, 246, 228, 0.18),
+          var(--shadow);
+      }
+      50% {
+        box-shadow:
+          0 0 38px rgba(153, 246, 228, 0.96),
+          0 0 74px rgba(94, 234, 212, 0.66),
+          0 0 96px rgba(56, 189, 248, 0.32),
+          inset 0 0 20px rgba(153, 246, 228, 0.3),
+          var(--shadow);
+      }
+    }
+
+    @keyframes loudNeonPulseCafe3 {
+      0%, 100% {
+        box-shadow:
+          0 0 0 2px rgba(153, 246, 228, 0.78),
+          0 0 32px rgba(94, 234, 212, 0.8),
+          0 0 64px rgba(45, 212, 191, 0.5),
+          inset 0 0 14px rgba(153, 246, 228, 0.24),
+          6px 7px 0px rgba(20, 184, 166, 0.5);
+      }
+      50% {
+        box-shadow:
+          0 0 0 3px #ccfbf1,
+          0 0 52px #99f6e4,
+          0 0 94px rgba(94, 234, 212, 0.8),
+          0 0 124px rgba(45, 212, 191, 0.42),
+          inset 0 0 24px rgba(204, 251, 241, 0.38),
+          6px 7px 0px rgba(94, 234, 212, 0.7);
+      }
+    }
+
+    @keyframes auraBreath1 {
+      0%, 100% { opacity: 0.62; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    @keyframes auraBreath2 {
+      0%, 100% { opacity: 0.72; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+
+    @keyframes auraBreath3 {
+      0%, 100% { opacity: 0.82; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.09); }
     }
 
     .bubble-item.slam-enter {
@@ -2300,13 +2427,13 @@
     // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
     // =========================================================================
     const firebaseConfig = {
-　　　apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
-  　　authDomain: "tetsu-bb810.firebaseapp.com",
-  　　projectId: "tetsu-bb810",
-     storageBucket: "tetsu-bb810.firebasestorage.app",
-     messagingSenderId: "651155902738",
-     appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
-     measurementId: "G-R7Z9PMM4CV"
+      apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
+      authDomain: "tetsu-bb810.firebaseapp.com",
+      projectId: "tetsu-bb810",
+      storageBucket: "tetsu-bb810.firebasestorage.app",
+      messagingSenderId: "651155902738",
+      appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
+      measurementId: "G-R7Z9PMM4CV"
     };
     // =========================================================================
 
