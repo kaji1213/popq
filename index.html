@@ -1518,40 +1518,111 @@
       opacity: 0.72;
     }
 
+    /* 投票数に応じた永続的なぼんやり光り輝く演出 */
     .bubble-item.glow-lv1 {
-      border-color: rgba(57, 197, 207, 0.75);
-      box-shadow: 0 0 12px rgba(57, 197, 207, 0.24), var(--shadow);
+      border-color: rgba(57, 197, 207, 0.78);
+      animation: ambientGlowPulse1 3.6s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv1 {
-      border-color: rgba(45, 212, 191, 0.78);
-      box-shadow: 0 0 12px rgba(45, 212, 191, 0.25), var(--shadow);
+      border-color: rgba(45, 212, 191, 0.8);
+      animation: ambientGlowPulseCafe1 3.6s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv2 {
-      border-color: rgba(188, 140, 255, 0.88);
+      border-color: rgba(188, 140, 255, 0.9);
       background: rgba(19, 22, 34, 0.96);
-      box-shadow: 0 0 20px rgba(188, 140, 255, 0.34), var(--shadow);
+      animation: ambientGlowPulse2 3.1s ease-in-out infinite;
+    }
+
+    body.cafe-general-mode .bubble-item.glow-lv2 {
+      border-color: rgba(45, 212, 191, 0.92);
+      background: rgba(11, 31, 29, 0.97);
+      animation: ambientGlowPulseCafe2 3.1s ease-in-out infinite;
     }
 
     .bubble-item.glow-lv3,
     .bubble-item.is-center-star {
       border-color: var(--accent-amber);
       background: rgba(28, 23, 15, 0.98);
-      box-shadow:
-        0 0 0 1.5px rgba(227, 179, 65, 0.55),
-        0 0 28px rgba(227, 179, 65, 0.42),
-        5px 6px 0px rgba(227, 179, 65, 0.28);
+      animation: ambientGlowPulse3 2.7s ease-in-out infinite;
     }
 
     body.cafe-general-mode .bubble-item.glow-lv3,
     body.cafe-general-mode .bubble-item.is-center-star {
       border-color: var(--accent-cafe-soft);
       background: rgba(13, 35, 32, 0.98);
-      box-shadow:
-        0 0 0 1.5px rgba(94, 234, 212, 0.5),
-        0 0 26px rgba(45, 212, 191, 0.38),
-        5px 6px 0px rgba(15, 118, 110, 0.45);
+      animation: ambientGlowPulseCafe3 2.7s ease-in-out infinite;
+    }
+
+    @keyframes ambientGlowPulse1 {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(57, 197, 207, 0.24), 0 0 24px rgba(57, 197, 207, 0.1), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(57, 197, 207, 0.48), 0 0 38px rgba(57, 197, 207, 0.24), var(--shadow);
+      }
+    }
+
+    @keyframes ambientGlowPulse2 {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(188, 140, 255, 0.34), 0 0 34px rgba(88, 166, 255, 0.18), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(188, 140, 255, 0.65), 0 0 54px rgba(88, 166, 255, 0.34), var(--shadow);
+      }
+    }
+
+    @keyframes ambientGlowPulse3 {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1.5px rgba(227, 179, 65, 0.55),
+          0 0 26px rgba(227, 179, 65, 0.44),
+          0 0 48px rgba(255, 166, 87, 0.24),
+          5px 6px 0px rgba(227, 179, 65, 0.28);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px rgba(255, 224, 130, 0.85),
+          0 0 42px rgba(227, 179, 65, 0.78),
+          0 0 76px rgba(255, 166, 87, 0.44),
+          5px 6px 0px rgba(227, 179, 65, 0.4);
+      }
+    }
+
+    @keyframes ambientGlowPulseCafe1 {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(45, 212, 191, 0.26), 0 0 24px rgba(45, 212, 191, 0.12), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(45, 212, 191, 0.52), 0 0 38px rgba(94, 234, 212, 0.26), var(--shadow);
+      }
+    }
+
+    @keyframes ambientGlowPulseCafe2 {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(45, 212, 191, 0.36), 0 0 34px rgba(56, 189, 248, 0.2), var(--shadow);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(94, 234, 212, 0.66), 0 0 54px rgba(45, 212, 191, 0.36), var(--shadow);
+      }
+    }
+
+    @keyframes ambientGlowPulseCafe3 {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1.5px rgba(94, 234, 212, 0.55),
+          0 0 26px rgba(45, 212, 191, 0.46),
+          0 0 48px rgba(94, 234, 212, 0.24),
+          5px 6px 0px rgba(15, 118, 110, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 0 0 2px rgba(153, 246, 228, 0.85),
+          0 0 44px rgba(94, 234, 212, 0.8),
+          0 0 76px rgba(45, 212, 191, 0.45),
+          5px 6px 0px rgba(20, 184, 166, 0.55);
+      }
     }
 
     .bubble-item.slam-enter {
@@ -2220,7 +2291,8 @@
       updateDoc,
       deleteDoc,
       onSnapshot,
-      getDocs
+      getDocs,
+      increment
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // =========================================================================
@@ -2228,13 +2300,13 @@
     // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
     // =========================================================================
     const firebaseConfig = {
-      apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
-      authDomain: "tetsu-bb810.firebaseapp.com",
-      projectId: "tetsu-bb810",
-      storageBucket: "tetsu-bb810.firebasestorage.app",
-      messagingSenderId: "651155902738",
-      appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
-      measurementId: "G-R7Z9PMM4CV"
+　　　apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
+  　　authDomain: "tetsu-bb810.firebaseapp.com",
+  　　projectId: "tetsu-bb810",
+     storageBucket: "tetsu-bb810.firebasestorage.app",
+     messagingSenderId: "651155902738",
+     appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
+     measurementId: "G-R7Z9PMM4CV"
     };
     // =========================================================================
 
@@ -2262,6 +2334,26 @@
       "哲学カフェ（一般）_テーマ": "哲学カフェ（一般）"
     };
 
+    const VOTED_STORAGE_KEY = "popq_voted_post_ids_v1";
+
+    function loadVotedIdsFromStorage() {
+      try {
+        const raw = window.localStorage.getItem(VOTED_STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? new Set(arr) : new Set();
+      } catch (_err) {
+        return new Set();
+      }
+    }
+
+    function saveVotedIdsToStorage(setObj) {
+      try {
+        window.localStorage.setItem(VOTED_STORAGE_KEY, JSON.stringify(Array.from(setObj)));
+      } catch (_err) {
+      }
+    }
+
     const clientId = "c_" + Math.random().toString(36).slice(2, 9);
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
@@ -2271,7 +2363,7 @@
     let currentRoom = null;
     let teacherMode = false;
     let activeOverlayView = "board"; // "board" | "ranking" | "pickup"
-    const votedIds = new Set();
+    const votedIds = loadVotedIdsFromStorage();
     const votedDeepIds = new Set();
     const knownPostIds = new Set();
     const slamPlayedIds = new Set();
@@ -2721,8 +2813,8 @@
               id: docSnap.id,
               nickname: data.nickname || "",
               body: data.body || "",
-              wakaru: Number(data.wakaru) || 0,
-              wantMore: Number(data.wantMore) || 0,
+              wakaru: Math.max(0, Number(data.wakaru) || 0),
+              wantMore: Math.max(0, Number(data.wantMore) || 0),
               followUps: Array.isArray(data.followUps) ? data.followUps : [],
               dialogues: Array.isArray(data.dialogues) ? data.dialogues : [],
               answered: Boolean(data.answered),
@@ -3391,7 +3483,7 @@
       const reactionGroup = document.createElement("div");
       reactionGroup.className = "reaction-group";
 
-      // メイン共感・投票ボタン
+      // メイン共感・投票ボタン（一人一票・取り消し可能）
       const wakaruBtn = document.createElement("button");
       wakaruBtn.type = "button";
       wakaruBtn.className = "wakaru-btn";
@@ -3493,21 +3585,24 @@
         e.stopPropagation();
         if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
-        const adding = !votedIds.has(currentPost.id);
-        const nextCount = adding ? currentPost.wakaru + 1 : Math.max(0, currentPost.wakaru - 1);
+        const alreadyVoted = votedIds.has(currentPost.id);
+        const delta = alreadyVoted ? -1 : 1;
+        const nextCount = Math.max(0, currentPost.wakaru + delta);
 
-        if (adding) {
-          votedIds.add(currentPost.id);
-        } else {
+        if (alreadyVoted) {
           votedIds.delete(currentPost.id);
+        } else {
+          votedIds.add(currentPost.id);
         }
+        saveVotedIdsToStorage(votedIds);
+
         currentPost.wakaru = nextCount;
         render(currentPost.id, null);
 
         if (firestoreEnabled && db) {
           try {
             await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
-              wakaru: nextCount
+              wakaru: increment(delta)
             });
           } catch (err) {
             console.error("Failed to update vote:", err);
@@ -3520,7 +3615,8 @@
         if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
         const adding = !votedDeepIds.has(currentPost.id);
-        const nextDeep = adding ? (currentPost.wantMore || 0) + 1 : Math.max(0, (currentPost.wantMore || 0) - 1);
+        const delta = adding ? 1 : -1;
+        const nextDeep = Math.max(0, (currentPost.wantMore || 0) + delta);
 
         if (adding) {
           votedDeepIds.add(currentPost.id);
@@ -3537,7 +3633,7 @@
         if (firestoreEnabled && db) {
           try {
             await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
-              wantMore: nextDeep
+              wantMore: increment(delta)
             });
           } catch (err) {
             console.error("Failed to update wantMore:", err);
@@ -3624,6 +3720,8 @@
         customOffsetsStore.delete(currentPost.id);
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
+        votedIds.delete(currentPost.id);
+        saveVotedIdsToStorage(votedIds);
         render(null, null);
 
         if (firestoreEnabled && db) {
@@ -3711,12 +3809,13 @@
         card.style.width = grownW + "px";
 
         const eng = getTotalEngagement(post);
+        const votes = post.wakaru || 0;
         card.classList.remove("glow-lv1", "glow-lv2", "glow-lv3", "is-center-star");
-        if (eng >= 8 || (idx === 0 && eng >= 4)) {
+        if (votes >= 6 || eng >= 10 || (idx === 0 && (votes >= 3 || eng >= 5))) {
           card.classList.add("glow-lv3", "is-center-star");
-        } else if (eng >= 4) {
+        } else if (votes >= 3 || eng >= 5) {
           card.classList.add("glow-lv2");
-        } else if (eng >= 1) {
+        } else if (votes >= 1 || eng >= 1) {
           card.classList.add("glow-lv1");
         }
 
@@ -3755,12 +3854,14 @@
           refs.followUpList.appendChild(entry);
         });
 
+        const isVoted = votedIds.has(post.id);
         refs.wakaruBtn.classList.toggle("theme-vote", themeMode);
-        refs.wakaruBtn.classList.toggle("voted", votedIds.has(post.id));
+        refs.wakaruBtn.classList.toggle("voted", isVoted);
         refs.wakaruBtn.disabled = closed;
+        refs.wakaruBtn.title = isVoted ? "クリックで1票を取り消します" : "1人1票まで投票できます";
         refs.labelSpan.textContent = themeMode
-          ? (votedIds.has(post.id) ? "投票済み" : "投票する")
-          : "わかる！";
+          ? (isVoted ? "投票済み（取消可）" : "投票する")
+          : (isVoted ? "わかる！（済）" : "わかる！");
         refs.countSpan.textContent = String(post.wakaru);
 
         const isBoxOpen = openFollowUpIds.has(post.id) && !closed;
