@@ -2003,7 +2003,7 @@
       color: var(--ink);
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
     }
 
     .wakaru-btn:hover:not(:disabled) {
@@ -2042,6 +2042,12 @@
       color: #ffffff;
     }
 
+    .wakaru-btn.vote-locked {
+      opacity: 0.36;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
     .sub-react-btn {
       display: inline-flex;
       align-items: center;
@@ -2073,7 +2079,7 @@
 
     .sub-react-btn:disabled,
     .wakaru-btn:disabled {
-      opacity: 0.55;
+      opacity: 0.38;
       cursor: not-allowed;
     }
 
@@ -3556,7 +3562,7 @@
       const reactionGroup = document.createElement("div");
       reactionGroup.className = "reaction-group";
 
-      // メイン共感・投票ボタン（1人につき1つの投稿だけに1票・取り消し＆移動可能）
+      // メイン共感・投票ボタン（1人につき1つの投稿だけに1票・取り消しのみ可能）
       const wakaruBtn = document.createElement("button");
       wakaruBtn.type = "button";
       wakaruBtn.className = "wakaru-btn";
@@ -3658,15 +3664,19 @@
         e.stopPropagation();
         if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
-        const clickedSame = myVotedPostId === currentPost.id;
-        const prevVotedId = myVotedPostId;
-        const roomPosts = getLocalPosts(currentRoom);
 
-        if (clickedSame) {
-          // 自分の1票を取り消し
+        // すでに別の投稿に1票入れている場合は、他の投稿には投票できない
+        if (myVotedPostId && myVotedPostId !== currentPost.id) {
+          statusLine.textContent = "投票は1人1票（1つのコメントだけ）です。別のコメントに投票したい場合は今の投票を取り消してください。";
+          return;
+        }
+
+        // 自分が投票した投稿を押した場合のみ、1票を取り消せる
+        if (myVotedPostId === currentPost.id) {
           myVotedPostId = null;
           saveSingleVotedIdToStorage(null);
           currentPost.wakaru = Math.max(0, currentPost.wakaru - 1);
+          statusLine.textContent = "";
           render(currentPost.id, null);
 
           if (firestoreEnabled && db) {
@@ -3681,32 +3691,20 @@
           return;
         }
 
-        // 別の投稿に投票済みなら、そちらの1票を先に減らして移動
-        let prevPostObj = null;
-        if (prevVotedId && prevVotedId !== currentPost.id) {
-          prevPostObj = roomPosts.find(function (p) { return p.id === prevVotedId; }) || null;
-          if (prevPostObj) {
-            prevPostObj.wakaru = Math.max(0, prevPostObj.wakaru - 1);
-          }
-        }
-
+        // まだどこにも投票していないので1票を入れる
         myVotedPostId = currentPost.id;
         saveSingleVotedIdToStorage(currentPost.id);
         currentPost.wakaru = (currentPost.wakaru || 0) + 1;
+        statusLine.textContent = "";
         render(currentPost.id, null);
 
         if (firestoreEnabled && db) {
           try {
-            if (prevVotedId && prevVotedId !== currentPost.id) {
-              await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", prevVotedId), {
-                wakaru: increment(-1)
-              });
-            }
             await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", currentPost.id), {
               wakaru: increment(1)
             });
           } catch (err) {
-            console.error("Failed to update single vote:", err);
+            console.error("Failed to cast single vote:", err);
           }
         }
       });
@@ -3958,12 +3956,16 @@
         });
 
         const isVoted = myVotedPostId === post.id;
+        const isLockedByOtherVote = Boolean(myVotedPostId && myVotedPostId !== post.id);
         refs.wakaruBtn.classList.toggle("theme-vote", themeMode);
         refs.wakaruBtn.classList.toggle("voted", isVoted);
-        refs.wakaruBtn.disabled = closed;
+        refs.wakaruBtn.classList.toggle("vote-locked", isLockedByOtherVote);
+        refs.wakaruBtn.disabled = closed || isLockedByOtherVote;
         refs.wakaruBtn.title = isVoted
-          ? "クリックで1票を取り消します（1人1票まで）"
-          : "1人1票まで投票できます（別へ投票すると移動します）";
+          ? "クリックで1票を取り消します"
+          : (isLockedByOtherVote
+            ? "すでに他のコメントに1票投票済みです（1人1票まで）"
+            : "1人1票まで投票できます");
         refs.labelSpan.textContent = themeMode
           ? (isVoted ? "投票済み（取消可）" : "投票する")
           : (isVoted ? "わかる！（済）" : "わかる！");
