@@ -94,14 +94,15 @@
 
     .tok-com { color: var(--ink-muted); }
 
+    /* 最初のルーム選択画面：枠内にすっきり収まる設計 */
     .lobby-view {
-      max-width: 920px;
-      margin: 34px auto 0;
+      max-width: 860px;
+      margin: 18px auto 0;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
       border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 28px 24px 32px;
+      padding: 18px 20px 20px;
       text-align: center;
     }
 
@@ -114,10 +115,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--line);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--ink-muted);
     }
 
@@ -138,25 +139,25 @@
     .dot-g { background: var(--accent-green); }
 
     .lobby-title {
-      margin: 0 0 8px;
-      font-size: 2.05rem;
+      margin: 0 0 4px;
+      font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--accent-cyan);
     }
 
     .lobby-sub {
-      margin: 0 0 24px;
-      font-size: 0.94rem;
+      margin: 0 0 14px;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--ink-muted);
     }
 
     .room-cards {
       display: grid;
-      grid-template-columns: repeat(3, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
     .room-card-btn {
@@ -164,8 +165,8 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 8px;
-      padding: 20px 18px;
+      gap: 5px;
+      padding: 14px 14px;
       background: var(--bg-card);
       color: var(--ink);
       border: 1.5px solid var(--line);
@@ -180,18 +181,18 @@
     .room-card-btn:hover {
       background: var(--bg-subtle);
       border-color: var(--accent-cyan);
-      transform: translate(-2px, -3px);
-      box-shadow: 6px 7px 0px #010409;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 6px 0px #010409;
     }
 
     .room-card-tag {
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--ink-muted);
     }
 
     .room-card-name {
-      font-size: 1.16rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--accent-green);
     }
@@ -205,16 +206,33 @@
     }
 
     .room-card-desc {
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 500;
       color: var(--ink-muted);
+      line-height: 1.4;
     }
 
     .lobby-status {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 500;
       color: var(--accent-amber);
-      min-height: 22px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .lobby-view {
+        margin: 10px auto 0;
+        padding: 14px 14px 16px;
+      }
+      .room-cards {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin-bottom: 10px;
+      }
+      .room-card-btn {
+        padding: 11px 13px;
+        gap: 3px;
+      }
     }
 
     .workspace-view {
@@ -1380,6 +1398,7 @@
       display: none;
     }
 
+    /* 通常時はブラウザの自然なスクロールを優先する */
     .board-stage {
       position: relative;
       width: 1200px;
@@ -1387,10 +1406,11 @@
       min-height: 460px;
       border-radius: 0;
       overflow: visible;
-      touch-action: pan-x pan-y;
+      touch-action: auto;
       transition: min-height 0.35s ease;
     }
 
+    /* 2秒長押し中（移動モード発動中）のみタッチドラッグをロックしてカード移動に専念 */
     .bubble-item {
       position: absolute;
       background: rgba(13, 17, 23, 0.94);
@@ -1398,10 +1418,11 @@
       border-radius: 14px;
       box-shadow: var(--shadow);
       padding: 11px 13px 13px;
-      cursor: grab;
+      cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: none;
+      -webkit-touch-callout: none;
+      touch-action: auto;
       will-change: left, top, transform;
       transition: left 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
                   top 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
@@ -1409,6 +1430,35 @@
                   box-shadow 0.25s ease,
                   border-color 0.25s ease,
                   background-color 0.25s ease;
+    }
+
+    .bubble-item.longpress-armed {
+      cursor: grab;
+      touch-action: none;
+      z-index: 95 !important;
+      transition: none !important;
+      transform: scale(1.04) rotate(-1deg);
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 24px rgba(227, 179, 65, 0.45), 8px 10px 0px rgba(1, 4, 9, 0.92);
+    }
+
+    .longpress-badge {
+      display: none;
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-amber);
+      color: #07090d;
+      font-size: 0.66rem;
+      font-weight: 700;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .bubble-item.longpress-armed .longpress-badge {
+      display: inline-block;
     }
 
     .bubble-item.position-locked {
@@ -1439,9 +1489,10 @@
 
     .bubble-item.dragging-local {
       cursor: grabbing;
+      touch-action: none;
       z-index: 95 !important;
       transition: none !important;
-      transform: scale(1.03) rotate(-1deg);
+      transform: scale(1.04) rotate(-1deg);
       border-color: var(--accent-cyan);
       box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.92);
     }
@@ -2221,7 +2272,7 @@
             <span id="closedPill" class="closed-pill">締め切り中</span>
             <span id="syncBadge" class="sync-badge">接続準備中</span>
           </h1>
-          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ</p>
+          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ（2秒長押しでコメント移動・隙間に停止）</p>
         </div>
 
         <div class="controls-row">
@@ -2264,7 +2315,7 @@
           </div>
 
           <div id="teacherBar" class="teacher-bar">
-            <span id="teacherBarLabel">先生モード：コメント固定＋縦横整列（先生のみ移動可）・締め切り・上位ピックアップ・ランキング・削除ができます</span>
+            <span id="teacherBarLabel">先生モード：2秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます</span>
             <div class="teacher-controls">
               <button id="toggleLockBtn" class="btn btn-sm btn-lock" type="button">コメントを固定する</button>
               <button id="toggleCloseBtn" class="btn btn-sm btn-warn" type="button">締め切る</button>
@@ -2368,6 +2419,9 @@
 
     const SHARED_STAGE_WIDTH = 1200;
     const SHARED_BASE_CARD_WIDTH = 250;
+    const LONG_PRESS_MS = 2000;
+    const MIN_GAP_X = 20;
+    const MIN_GAP_Y = 20;
 
     const SINGLE_VOTE_STORAGE_KEY = "popq_single_voted_post_id_v1";
 
@@ -2408,6 +2462,7 @@
     const slamPlayedIds = new Set();
     const freshPostUntilMap = new Map();
     const activeLocalDrags = new Map();
+    const pendingLongPressMap = new Map();
     const cardElements = new Map();
     let lastDragPushAt = 0;
 
@@ -2640,7 +2695,7 @@
       const locked = isPositionsLocked();
       lockPill.classList.toggle("visible", locked);
       lockPill.textContent = locked
-        ? (teacherMode ? "縦横整列・固定中（先生のみ移動可）" : "縦横整列・固定中")
+        ? (teacherMode ? "縦横整列・固定中（先生のみ2秒長押し移動可）" : "縦横整列・固定中")
         : "";
       toggleLockBtn.classList.toggle("active", locked);
       toggleLockBtn.textContent = locked ? "固定を解除する" : "コメントを固定する";
@@ -2679,7 +2734,6 @@
       togglePickupBtn.textContent = isPickup ? "掲示板に戻る" : "上位ピックアップ（対話モード）";
     }
 
-    // 先生モードで画面切り替えしたとき、共有されている全端末（スマホ等）も同期して移動する
     async function setRoomActiveView(nextView, syncToRemote) {
       if (!currentRoom) return;
       const validView = (nextView === "ranking" || nextView === "pickup") ? nextView : "board";
@@ -2748,7 +2802,7 @@
       feedHeading.classList.toggle("theme-mode", themeMode);
 
       teacherToggleBtn.textContent = modModeLabel;
-      teacherBarLabel.textContent = modModeLabel + "：コメント固定＋縦横整列（先生のみ移動可）・締め切り・上位ピックアップ・ランキング・削除ができます";
+      teacherBarLabel.textContent = modModeLabel + "：2秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます";
 
       modeIndicator.classList.toggle("cafe-general", cafeGeneral);
       modeIndicator.classList.toggle("theme-mode", themeMode);
@@ -2778,7 +2832,7 @@
       }
 
       if (roomName === "哲学カフェ（一般）_テーマ") {
-        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマや、対話で話したいテーマを投稿して投票してください";
+        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマを投稿・投票（コメントは2秒長押しで移動）";
         panelTitle.textContent = "哲学テーマを投稿する";
         bodyLabel.textContent = "哲学テーマ";
         bodyInput.placeholder = "【テーマ投稿欄】例：なぜ人はみんなでご飯を食べるのか？／正義って誰が決めるの？";
@@ -2786,7 +2840,7 @@
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (subTheme) {
-        brandSub.textContent = "【テーマ投稿・投票ボード】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
+        brandSub.textContent = "【テーマ投稿・投票ボード】話したいテーマを投稿・投票（コメントは2秒長押しで移動）";
         panelTitle.textContent = "テーマを投稿する";
         bodyLabel.textContent = "哲学対話のテーマ";
         bodyInput.placeholder = "【テーマ投稿欄】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
@@ -2794,7 +2848,7 @@
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (roomName === "哲学カフェ（一般）") {
-        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ";
+        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ（コメントは2秒長押しで移動・隙間に停止）";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "考えたこと・疑問に思ったこと";
         bodyInput.placeholder = "【考えたこと・疑問欄】考えたこと、疑問に思ったことを書いてください（例：なぜ人はみんなでご飯を食べるのか？）";
@@ -2802,7 +2856,7 @@
         rankingBannerTitle.textContent = displayName + " ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 注目ピックアップ（上位3件）";
       } else {
-        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ";
+        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ（2秒長押しで移動・隙間に停止）";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "コメント・質問内容";
         bodyInput.placeholder = "【コメント・質問欄】コメント、質問があったらどうぞ";
@@ -3338,8 +3392,8 @@
 
     function computeGridAlignedLayout(items, sizesMap, dims) {
       const stageW = dims.stageW;
-      const gapX = 16;
-      const gapY = 16;
+      const gapX = MIN_GAP_X;
+      const gapY = MIN_GAP_Y;
       const padX = 16;
       const padY = 14;
 
@@ -3376,12 +3430,13 @@
       return { layoutMap: resultMap, stageMinHeight: maxBottom + 24 };
     }
 
-    function computeNonOverlappingFreeLayout(items, sizesMap, widthsMap, dims, priorityId) {
+    // 自由配置時もコメント同士が重ならず、隙間に沿って止まるレイアウト計算
+    function computeGapRestingLayout(items, sizesMap, widthsMap, dims, priorityId) {
       const stageW = dims.stageW;
       const padX = 16;
       const padY = 16;
-      const gapX = 16;
-      const gapY = 16;
+      const gapX = MIN_GAP_X;
+      const gapY = MIN_GAP_Y;
 
       const usableW = stageW - padX * 2;
       const avgW = dims.cardW;
@@ -3400,11 +3455,8 @@
         }
         const colStep = (usableW + gapX) / cols;
         const slotLeft = padX + col * colStep;
-        const jitterX = (hashStringToUnit(post.id + "_jx") - 0.5) * 20;
-        const jitterY = (hashStringToUnit(post.id + "_jy") - 0.5) * 10;
-
-        const baseX = slotLeft + jitterX;
-        const baseY = colBottoms[col] + jitterY;
+        const baseX = Math.max(padX, Math.min(stageW - padX - w, slotLeft));
+        const baseY = colBottoms[col];
         colBottoms[col] = baseY + h + gapY;
 
         const saved = pinnedCoordsStore.get(post.id);
@@ -3417,8 +3469,8 @@
           initY = saved.y;
           isUserPinned = true;
         } else if ((post.pinnedOffsetX || 0) !== 0 || (post.pinnedOffsetY || 0) !== 0) {
-          initX = baseX + (post.pinnedOffsetX || 0);
-          initY = baseY + (post.pinnedOffsetY || 0);
+          initX = post.pinnedOffsetX;
+          initY = post.pinnedOffsetY;
           isUserPinned = true;
         }
 
@@ -3445,7 +3497,7 @@
         return orderRank(b) - orderRank(a);
       });
 
-      for (let pass = 0; pass < 80; pass++) {
+      for (let pass = 0; pass < 120; pass++) {
         let movedAny = false;
         for (let i = 0; i < sortedNodes.length; i++) {
           const cur = sortedNodes[i];
@@ -3466,18 +3518,23 @@
             const pushDown = (anchor.y + anchor.h + gapY) - mover.y;
             const pushUp = (anchor.y - mover.h - gapY) - mover.y;
 
-            const candidates = [
-              { dx: pushRight, dy: 0, dist: Math.abs(pushRight) },
-              { dx: pushLeft, dy: 0, dist: Math.abs(pushLeft) },
-              { dx: 0, dy: pushDown, dist: Math.abs(pushDown) },
-              { dx: 0, dy: pushUp, dist: Math.abs(pushUp) }
-            ];
-            candidates.sort(function (a, b) { return a.dist - b.dist; });
+            const candidates = [];
+            if (mover.x + pushRight + mover.w <= stageW - padX) {
+              candidates.push({ dx: pushRight, dy: 0, dist: Math.abs(pushRight) });
+            }
+            if (mover.x + pushLeft >= padX) {
+              candidates.push({ dx: pushLeft, dy: 0, dist: Math.abs(pushLeft) });
+            }
+            candidates.push({ dx: 0, dy: pushDown, dist: Math.abs(pushDown) });
+            if (mover.y + pushUp >= padY) {
+              candidates.push({ dx: 0, dy: pushUp, dist: Math.abs(pushUp) });
+            }
 
+            candidates.sort(function (a, b) { return a.dist - b.dist; });
             const best = candidates[0];
             if (best && (best.dx !== 0 || best.dy !== 0)) {
-              mover.x += best.dx;
-              mover.y += best.dy;
+              mover.x = Math.max(padX, Math.min(stageW - padX - mover.w, mover.x + best.dx));
+              mover.y = Math.max(padY, mover.y + best.dy);
               movedAny = true;
             }
           }
@@ -3508,7 +3565,7 @@
       if (isPositionsLocked()) {
         return computeGridAlignedLayout(items, sizesMap, dims);
       }
-      return computeNonOverlappingFreeLayout(items, sizesMap, widthsMap, dims, priorityId);
+      return computeGapRestingLayout(items, sizesMap, widthsMap, dims, priorityId);
     }
 
     async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
@@ -3524,39 +3581,83 @@
       }
     }
 
-    function attachPointerDrag(card, post) {
+    function clearPendingLongPress(postId) {
+      const pending = pendingLongPressMap.get(postId);
+      if (pending) {
+        if (pending.timerId) {
+          window.clearTimeout(pending.timerId);
+        }
+        pendingLongPressMap.delete(postId);
+      }
+    }
+
+    // 2秒長押しで移動モードになり、指を離すと隙間に収まるインタラクション
+    function attachLongPressDrag(card, post) {
       card.addEventListener("pointerdown", function (e) {
         if (isPositionsLocked() && !teacherMode) return;
         if (e.target.closest("button") || e.target.closest("input") || e.target.closest("textarea")) {
           return;
         }
-        e.preventDefault();
-        card.setPointerCapture(e.pointerId);
 
-        const startLeft = parseFloat(card.style.left) || 0;
-        const startTop = parseFloat(card.style.top) || 0;
+        clearPendingLongPress(post.id);
 
-        activeLocalDrags.set(post.id, {
-          pointerId: e.pointerId,
-          startX: e.clientX,
-          startY: e.clientY,
-          origLeft: startLeft,
-          origTop: startTop,
-          currLeft: startLeft,
-          currTop: startTop
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const pointerId = e.pointerId;
+
+        const timerId = window.setTimeout(function () {
+          pendingLongPressMap.delete(post.id);
+          const startLeft = parseFloat(card.style.left) || 0;
+          const startTop = parseFloat(card.style.top) || 0;
+
+          activeLocalDrags.set(post.id, {
+            pointerId: pointerId,
+            startX: startX,
+            startY: startY,
+            origLeft: startLeft,
+            origTop: startTop,
+            currLeft: startLeft,
+            currTop: startTop
+          });
+
+          card.classList.remove("longpress-armed");
+          card.classList.add("dragging-local");
+          try {
+            card.setPointerCapture(pointerId);
+          } catch (_err) {
+          }
+          if (navigator.vibrate) {
+            try { navigator.vibrate(25); } catch (_err) {}
+          }
+
+          const stageH = Math.max(boardStage.offsetHeight, 1);
+          syncDragStateToFirestore(post.id, startLeft / SHARED_STAGE_WIDTH, startTop / stageH, true);
+        }, LONG_PRESS_MS);
+
+        pendingLongPressMap.set(post.id, {
+          pointerId: pointerId,
+          startX: startX,
+          startY: startY,
+          timerId: timerId
         });
-
-        card.classList.add("dragging-local");
-
-        const stageH = Math.max(boardStage.offsetHeight, 1);
-        syncDragStateToFirestore(post.id, startLeft / SHARED_STAGE_WIDTH, startTop / stageH, true);
       });
 
       card.addEventListener("pointermove", function (e) {
-        if (isPositionsLocked() && !teacherMode) return;
+        const pending = pendingLongPressMap.get(post.id);
+        if (pending && pending.pointerId === e.pointerId) {
+          const movedDist = Math.hypot(e.clientX - pending.startX, e.clientY - pending.startY);
+          // 2秒経つ前に大きく動かした場合はスクロール操作とみなして長押しをキャンセル
+          if (movedDist > 10) {
+            clearPendingLongPress(post.id);
+            card.classList.remove("longpress-armed");
+          }
+          return;
+        }
+
         const drag = activeLocalDrags.get(post.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
 
+        e.preventDefault();
         const nextX = drag.origLeft + (e.clientX - drag.startX);
         const nextY = drag.origTop + (e.clientY - drag.startY);
 
@@ -3573,24 +3674,37 @@
         }
       });
 
-      async function endLocalDrag(e) {
+      async function endPointerInteraction(e) {
+        const pending = pendingLongPressMap.get(post.id);
+        if (pending && pending.pointerId === e.pointerId) {
+          clearPendingLongPress(post.id);
+          card.classList.remove("longpress-armed");
+        }
+
         const drag = activeLocalDrags.get(post.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
 
-        const finalX = drag.currLeft;
-        const finalY = drag.currTop;
+        const droppedX = drag.currLeft;
+        const droppedY = drag.currTop;
         const currentPost = card._refs.postData;
-        pinnedCoordsStore.set(currentPost.id, { x: finalX, y: finalY });
 
         activeLocalDrags.delete(currentPost.id);
-        card.classList.remove("dragging-local");
+        card.classList.remove("dragging-local", "longpress-armed");
         if (card.hasPointerCapture(e.pointerId)) {
-          card.releasePointerCapture(e.pointerId);
+          try { card.releasePointerCapture(e.pointerId); } catch (_err) {}
         }
 
+        // 指を離した位置を候補として記録し、他コメントと重ならない隙間に着地させる
+        pinnedCoordsStore.set(currentPost.id, { x: droppedX, y: droppedY });
         currentPost.dragRatioX = null;
         currentPost.dragRatioY = null;
         currentPost.dragBy = null;
+
+        render(null, null, currentPost.id);
+
+        const settledLeft = parseFloat(card.style.left) || droppedX;
+        const settledTop = parseFloat(card.style.top) || droppedY;
+        pinnedCoordsStore.set(currentPost.id, { x: settledLeft, y: settledTop });
 
         if (firestoreEnabled && db && currentRoom) {
           try {
@@ -3598,30 +3712,31 @@
             const payload = {
               dragRatioX: null,
               dragRatioY: null,
-              dragBy: null
+              dragBy: null,
+              pinnedOffsetX: settledLeft,
+              pinnedOffsetY: settledTop
             };
-            if (teacherMode) {
-              currentPost.pinnedOffsetX = finalX;
-              currentPost.pinnedOffsetY = finalY;
-              payload.pinnedOffsetX = finalX;
-              payload.pinnedOffsetY = finalY;
-            }
+            currentPost.pinnedOffsetX = settledLeft;
+            currentPost.pinnedOffsetY = settledTop;
             await updateDoc(docRef, payload);
           } catch (_err) {
           }
         }
-
-        render(null, null, currentPost.id);
       }
 
-      card.addEventListener("pointerup", endLocalDrag);
-      card.addEventListener("pointercancel", endLocalDrag);
+      card.addEventListener("pointerup", endPointerInteraction);
+      card.addEventListener("pointercancel", endPointerInteraction);
     }
 
     function createCardElement(post) {
       const card = document.createElement("article");
       card.className = "bubble-item";
       card.dataset.postId = post.id;
+
+      const longPressBadge = document.createElement("span");
+      longPressBadge.className = "longpress-badge";
+      longPressBadge.textContent = "移動中（離すと隙間に停止）";
+      card.appendChild(longPressBadge);
 
       const top = document.createElement("div");
       top.className = "bubble-top";
@@ -3930,7 +4045,7 @@
         }
       });
 
-      attachPointerDrag(card, post);
+      attachLongPressDrag(card, post);
       return card;
     }
 
@@ -3953,6 +4068,7 @@
       const visibleIds = new Set(items.map(function (it) { return it.id; }));
       for (const [id, el] of cardElements.entries()) {
         if (!visibleIds.has(id)) {
+          clearPendingLongPress(id);
           el.remove();
           cardElements.delete(id);
           activeLocalDrags.delete(id);
@@ -3991,7 +4107,7 @@
       const sizesMap = new Map();
       const widthsMap = new Map();
 
-      const gridCellW = Math.floor((SHARED_STAGE_WIDTH - 32 - 16 * 3) / 4);
+      const gridCellW = Math.floor((SHARED_STAGE_WIDTH - 32 - MIN_GAP_X * 3) / 4);
 
       items.forEach(function (post, idx) {
         let card = cardElements.get(post.id);
@@ -4012,7 +4128,7 @@
         refs.newBadge.style.display = fresh ? "inline-block" : "none";
         card.classList.toggle("fresh-highlight", fresh);
         card.classList.toggle("position-locked", locked && !teacherMode);
-        card.style.cursor = canDragThisView ? "" : "default";
+        card.style.cursor = canDragThisView ? "pointer" : "default";
 
         const eng = getTotalEngagement(post);
         const votes = post.wakaru || 0;
@@ -4269,8 +4385,8 @@
       }
       applyLockStateUI();
       statusLine.textContent = nextLocked
-        ? "縦横に整列して固定しました（全端末に共有・先生のみ移動可）"
-        : "固定を解除しました（全端末に共有・重ならない配置で自由に動かせます）";
+        ? "縦横に整列して固定しました（全端末に共有・先生のみ2秒長押し移動可）"
+        : "固定を解除しました（2秒長押しで移動・隙間に停止します）";
       render(null, null);
 
       if (firestoreEnabled && db) {
