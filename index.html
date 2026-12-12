@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.35, maximum-scale=5.0, user-scalable=yes" />
   <title>PopQ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,6 +51,8 @@
       font-family: var(--code-font);
       line-height: 1.65;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
       -webkit-text-size-adjust: 100%;
       text-align: left;
       transition: background-color 0.35s ease, background-image 0.35s ease;
@@ -384,21 +386,6 @@
       display: inline-block;
     }
 
-    .lock-pill {
-      display: none;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(188, 140, 255, 0.16);
-      color: var(--accent-purple);
-      border: 1.5px solid var(--accent-purple);
-      border-radius: 6px;
-      padding: 2px 10px;
-    }
-
-    .lock-pill.visible {
-      display: inline-block;
-    }
-
     .sync-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -521,12 +508,6 @@
     .btn-teacher.active {
       background: rgba(188, 140, 255, 0.2);
       color: var(--accent-purple);
-      border-color: var(--accent-purple);
-    }
-
-    .btn-lock.active {
-      background: rgba(188, 140, 255, 0.24);
-      color: #ffffff;
       border-color: var(--accent-purple);
     }
 
@@ -1384,18 +1365,11 @@
       white-space: nowrap;
     }
 
-    /* スマホ幅では順位と票数を上段に並べ、本文の横幅を最大限広く確保 */
     @media (max-width: 640px) {
       .rank-card {
         grid-template-columns: 1fr;
         gap: 8px;
         padding: 12px;
-      }
-      .rank-header-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
       }
       .rank-card .rank-badge,
       .rank-card .rank-score-box {
@@ -1474,6 +1448,8 @@
       width: 100%;
       overflow-x: auto;
       overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
       border-radius: 0;
       text-align: left;
     }
@@ -1489,7 +1465,7 @@
       min-height: 460px;
       border-radius: 0;
       overflow: visible;
-      touch-action: auto;
+      touch-action: pan-x pan-y pinch-zoom;
       text-align: left;
       transition: min-height 0.35s ease;
     }
@@ -1501,65 +1477,18 @@
       border-radius: 14px;
       box-shadow: var(--shadow);
       padding: 11px 13px 13px;
-      cursor: pointer;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      touch-action: auto;
+      cursor: default;
+      touch-action: pan-x pan-y pinch-zoom;
       text-align: left;
-      will-change: left, top, transform;
-      transition: left 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
-                  top 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
-                  width 0.35s ease,
+      transition: width 0.35s ease,
                   box-shadow 0.25s ease,
                   border-color 0.25s ease,
                   background-color 0.25s ease;
     }
 
-    .bubble-item.longpress-armed {
-      cursor: grab;
-      touch-action: none;
-      z-index: 95 !important;
-      transition: none !important;
-      transform: scale(1.04) rotate(-1deg);
-      border-color: var(--accent-amber);
-      box-shadow: 0 0 24px rgba(227, 179, 65, 0.45), 8px 10px 0px rgba(1, 4, 9, 0.92);
-    }
-
-    .longpress-badge {
-      display: none;
-      position: absolute;
-      top: -10px;
-      right: 10px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: var(--accent-amber);
-      color: #07090d;
-      font-size: 0.66rem;
-      font-weight: 700;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .bubble-item.longpress-armed .longpress-badge,
-    .bubble-item.dragging-local .longpress-badge {
-      display: inline-block;
-    }
-
-    .bubble-item.position-locked {
-      cursor: default;
-      border-style: dashed;
-      border-color: rgba(188, 140, 255, 0.65);
-    }
-
     body.cafe-general-mode .bubble-item {
       background: rgba(10, 26, 25, 0.95);
       border-color: rgba(45, 212, 191, 0.36);
-    }
-
-    body.cafe-general-mode .bubble-item.position-locked {
-      border-style: dashed;
-      border-color: rgba(94, 234, 212, 0.72);
     }
 
     body.theme-bg-mode:not(.cafe-general-mode) .bubble-item {
@@ -1570,27 +1499,6 @@
     body.cafe-general-mode.theme-bg-mode .bubble-item {
       background: rgba(12, 30, 27, 0.96);
       border-color: rgba(94, 234, 212, 0.42);
-    }
-
-    .bubble-item.dragging-local {
-      cursor: grabbing;
-      touch-action: none;
-      z-index: 95 !important;
-      transition: none !important;
-      transform: scale(1.04) rotate(-1deg);
-      border-color: var(--accent-cyan);
-      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.92);
-    }
-
-    body.cafe-general-mode .bubble-item.dragging-local {
-      border-color: var(--accent-cafe);
-    }
-
-    .bubble-item.dragging-remote {
-      z-index: 85 !important;
-      transition: left 0.08s linear, top 0.08s linear !important;
-      transform: scale(1.02) rotate(0.8deg);
-      border-color: var(--accent-purple);
     }
 
     .bubble-item.answered {
@@ -2357,11 +2265,10 @@
             PopQ
             <span id="currentRoomPill" class="room-pill">おうりん（だいがく）</span>
             <span id="modeIndicator" class="mode-indicator">コメント・質問ボード</span>
-            <span id="lockPill" class="lock-pill">縦横整列・固定中</span>
             <span id="closedPill" class="closed-pill">締め切り中</span>
             <span id="syncBadge" class="sync-badge">接続準備中</span>
           </h1>
-          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ（1秒長押しでコメント移動・隙間に停止）</p>
+          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ（ピンチでズームイン・アウト可能）</p>
         </div>
 
         <div class="controls-row">
@@ -2404,9 +2311,8 @@
           </div>
 
           <div id="teacherBar" class="teacher-bar">
-            <span id="teacherBarLabel">先生モード：1秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます</span>
+            <span id="teacherBarLabel">先生モード：締め切り・上位ピックアップ・ランキング・削除ができます</span>
             <div class="teacher-controls">
-              <button id="toggleLockBtn" class="btn btn-sm btn-lock" type="button">コメントを固定する</button>
               <button id="toggleCloseBtn" class="btn btn-sm btn-warn" type="button">締め切る</button>
               <button id="togglePickupBtn" class="btn btn-sm btn-pickup" type="button">上位ピックアップ（対話モード）</button>
               <button id="toggleRankingBtn" class="btn btn-sm btn-rank" type="button">ランキング表示</button>
@@ -2508,7 +2414,6 @@
 
     const SHARED_STAGE_WIDTH = 1200;
     const SHARED_BASE_CARD_WIDTH = 250;
-    const LONG_PRESS_MS = 1000;
     const MIN_GAP_X = 20;
     const MIN_GAP_Y = 20;
 
@@ -2537,9 +2442,7 @@
     const clientId = "c_" + Math.random().toString(36).slice(2, 9);
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
-    const roomLockedStore = new Map();
     const roomViewStore = new Map();
-    const pinnedCoordsStore = new Map();
     const openFollowUpIds = new Set();
     const pickupDraftStore = new Map();
     let currentRoom = null;
@@ -2550,10 +2453,7 @@
     const knownPostIds = new Set();
     const slamPlayedIds = new Set();
     const freshPostUntilMap = new Map();
-    const activeLocalDrags = new Map();
-    const pendingLongPressMap = new Map();
     const cardElements = new Map();
-    let lastDragPushAt = 0;
 
     let db = null;
     let firestoreEnabled = false;
@@ -2572,7 +2472,6 @@
     const backToLobbyBtn = document.getElementById("backToLobbyBtn");
     const currentRoomPill = document.getElementById("currentRoomPill");
     const modeIndicator = document.getElementById("modeIndicator");
-    const lockPill = document.getElementById("lockPill");
     const closedPill = document.getElementById("closedPill");
     const closedNotice = document.getElementById("closedNotice");
     const brandSub = document.getElementById("brandSub");
@@ -2600,7 +2499,6 @@
     const teacherToggleBtn = document.getElementById("teacherToggleBtn");
     const teacherBar = document.getElementById("teacherBar");
     const teacherBarLabel = document.getElementById("teacherBarLabel");
-    const toggleLockBtn = document.getElementById("toggleLockBtn");
     const toggleCloseBtn = document.getElementById("toggleCloseBtn");
     const togglePickupBtn = document.getElementById("togglePickupBtn");
     const toggleRankingBtn = document.getElementById("toggleRankingBtn");
@@ -2642,11 +2540,6 @@
     function isRoomClosed() {
       if (!currentRoom) return false;
       return Boolean(roomClosedStore.get(currentRoom));
-    }
-
-    function isPositionsLocked() {
-      if (!currentRoom) return false;
-      return Boolean(roomLockedStore.get(currentRoom));
     }
 
     function isConfigReady(cfg) {
@@ -2780,16 +2673,6 @@
       }
     }
 
-    function applyLockStateUI() {
-      const locked = isPositionsLocked();
-      lockPill.classList.toggle("visible", locked);
-      lockPill.textContent = locked
-        ? (teacherMode ? "縦横整列・固定中（先生のみ1秒長押し移動可）" : "縦横整列・固定中")
-        : "";
-      toggleLockBtn.classList.toggle("active", locked);
-      toggleLockBtn.textContent = locked ? "固定を解除する" : "コメントを固定する";
-    }
-
     function applyClosedStateUI() {
       const closed = isRoomClosed();
       closedPill.classList.toggle("visible", closed);
@@ -2891,7 +2774,7 @@
       feedHeading.classList.toggle("theme-mode", themeMode);
 
       teacherToggleBtn.textContent = modModeLabel;
-      teacherBarLabel.textContent = modModeLabel + "：1秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます";
+      teacherBarLabel.textContent = modModeLabel + "：締め切り・上位ピックアップ・ランキング・削除ができます";
 
       modeIndicator.classList.toggle("cafe-general", cafeGeneral);
       modeIndicator.classList.toggle("theme-mode", themeMode);
@@ -2921,7 +2804,7 @@
       }
 
       if (roomName === "哲学カフェ（一般）_テーマ") {
-        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマを投稿・投票（1秒長押しで移動）";
+        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマを投稿・投票（ピンチでズームイン・アウト）";
         panelTitle.textContent = "哲学テーマを投稿する";
         bodyLabel.textContent = "哲学テーマ";
         bodyInput.placeholder = "【テーマ投稿欄】例：なぜ人はみんなでご飯を食べるのか？／正義って誰が決めるの？";
@@ -2929,7 +2812,7 @@
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (subTheme) {
-        brandSub.textContent = "【テーマ投稿・投票ボード】話したいテーマを投稿・投票（1秒長押しで移動）";
+        brandSub.textContent = "【テーマ投稿・投票ボード】話したいテーマを投稿・投票（ピンチでズームイン・アウト）";
         panelTitle.textContent = "テーマを投稿する";
         bodyLabel.textContent = "哲学対話のテーマ";
         bodyInput.placeholder = "【テーマ投稿欄】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
@@ -2937,7 +2820,7 @@
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (roomName === "哲学カフェ（一般）") {
-        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ（1秒長押しで移動・隙間に停止）";
+        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ（ピンチでズームイン・アウトして全体を確認）";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "考えたこと・疑問に思ったこと";
         bodyInput.placeholder = "【考えたこと・疑問欄】考えたこと、疑問に思ったことを書いてください（例：なぜ人はみんなでご飯を食べるのか？）";
@@ -2945,7 +2828,7 @@
         rankingBannerTitle.textContent = displayName + " ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 注目ピックアップ（上位3件）";
       } else {
-        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ（1秒長押しで移動・隙間に停止）";
+        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ（ピンチでズームイン・アウトして全体を確認）";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "コメント・質問内容";
         bodyInput.placeholder = "【コメント・質問欄】コメント、質問があったらどうぞ";
@@ -2954,7 +2837,6 @@
         pickupBannerTitle.textContent = "★ " + displayName + " 注目ピックアップ（上位3件）";
       }
 
-      applyLockStateUI();
       applyClosedStateUI();
       applyOverlayViewUI();
       statusLine.textContent = "";
@@ -3013,13 +2895,7 @@
         function (docSnap) {
           if (currentRoom !== roomName) return;
           const metaData = docSnap.exists() ? (docSnap.data() || {}) : {};
-          const prevLocked = Boolean(roomLockedStore.get(roomName));
-          const nextLocked = Boolean(metaData.positionsLocked);
           roomClosedStore.set(roomName, Boolean(metaData.closed));
-          roomLockedStore.set(roomName, nextLocked);
-          if (prevLocked !== nextLocked) {
-            pinnedCoordsStore.clear();
-          }
 
           if (metaData.activeView && ["board", "ranking", "pickup"].includes(metaData.activeView)) {
             roomViewStore.set(roomName, metaData.activeView);
@@ -3028,7 +2904,6 @@
             }
           }
 
-          applyLockStateUI();
           applyClosedStateUI();
           applyOverlayViewUI();
           render(null, null);
@@ -3058,12 +2933,7 @@
               followUps: Array.isArray(data.followUps) ? data.followUps : [],
               dialogues: Array.isArray(data.dialogues) ? data.dialogues : [],
               answered: Boolean(data.answered),
-              createdAt: Number(data.createdAt) || Date.now(),
-              dragRatioX: typeof data.dragRatioX === "number" ? data.dragRatioX : null,
-              dragRatioY: typeof data.dragRatioY === "number" ? data.dragRatioY : null,
-              dragBy: data.dragBy || null,
-              pinnedOffsetX: typeof data.pinnedOffsetX === "number" ? data.pinnedOffsetX : 0,
-              pinnedOffsetY: typeof data.pinnedOffsetY === "number" ? data.pinnedOffsetY : 0
+              createdAt: Number(data.createdAt) || Date.now()
             };
             nextPosts.push(post);
 
@@ -3491,47 +3361,7 @@
       );
     }
 
-    function computeGridAlignedLayout(items, sizesMap, dims) {
-      const stageW = dims.stageW;
-      const gapX = MIN_GAP_X;
-      const gapY = MIN_GAP_Y;
-      const padX = 16;
-      const padY = 14;
-
-      const usableW = stageW - padX * 2;
-      const cols = 4;
-      const cellW = Math.floor((usableW - gapX * (cols - 1)) / cols);
-
-      const colHeights = new Array(cols).fill(padY);
-      const resultMap = new Map();
-
-      items.forEach(function (post, idx) {
-        const h = sizesMap.get(post.id) || 136;
-        let targetCol = 0;
-        for (let c = 1; c < cols; c++) {
-          if (colHeights[c] < colHeights[targetCol]) {
-            targetCol = c;
-          }
-        }
-        const x = padX + targetCol * (cellW + gapX);
-        const y = colHeights[targetCol];
-
-        resultMap.set(post.id, {
-          x: x,
-          y: y,
-          w: cellW,
-          h: h,
-          z: Math.max(10, 40 - idx)
-        });
-
-        colHeights[targetCol] = y + h + gapY;
-      });
-
-      const maxBottom = Math.max.apply(null, colHeights.concat([460]));
-      return { layoutMap: resultMap, stageMinHeight: maxBottom + 24 };
-    }
-
-    function computeGapRestingLayout(items, sizesMap, widthsMap, dims, priorityId) {
+    function computeNonOverlappingLayout(items, sizesMap, widthsMap, dims) {
       const stageW = dims.stageW;
       const padX = 16;
       const padY = 16;
@@ -3559,82 +3389,26 @@
         const baseY = colBottoms[col];
         colBottoms[col] = baseY + h + gapY;
 
-        const saved = pinnedCoordsStore.get(post.id);
-        let initX = baseX;
-        let initY = baseY;
-        let isUserPinned = false;
-
-        if (saved && typeof saved.x === "number" && typeof saved.y === "number") {
-          initX = Math.max(padX, Math.min(stageW - padX - w, saved.x));
-          initY = Math.max(padY, saved.y);
-          isUserPinned = true;
-        } else if ((post.pinnedOffsetX || 0) !== 0 || (post.pinnedOffsetY || 0) !== 0) {
-          initX = Math.max(padX, Math.min(stageW - padX - w, post.pinnedOffsetX));
-          initY = Math.max(padY, post.pinnedOffsetY);
-          isUserPinned = true;
-        }
-
         return {
           id: post.id,
           idx: idx,
           w: w,
           h: h,
-          x: initX,
-          y: initY,
-          isUserPinned: isUserPinned
+          x: baseX,
+          y: baseY
         };
       });
 
-      const orderRank = function (n) {
-        let score = 0;
-        if (priorityId && n.id === priorityId) score += 100000;
-        if (n.isUserPinned) score += 10000;
-        score -= n.y * 2 + n.x * 0.1;
-        return score;
-      };
-
-      const sortedNodes = nodes.slice().sort(function (a, b) {
-        return orderRank(b) - orderRank(a);
-      });
-
-      for (let pass = 0; pass < 120; pass++) {
+      for (let pass = 0; pass < 80; pass++) {
         let movedAny = false;
-        for (let i = 0; i < sortedNodes.length; i++) {
-          const cur = sortedNodes[i];
-
-          for (let j = 0; j < sortedNodes.length; j++) {
-            if (i === j) continue;
-            const other = sortedNodes[j];
-            if (!rectsOverlap(cur, other, gapX, gapY)) continue;
-
-            const curIsPriority = priorityId && cur.id === priorityId;
-            const otherIsPriority = priorityId && other.id === priorityId;
-
-            const mover = otherIsPriority ? cur : (curIsPriority ? other : (orderRank(cur) >= orderRank(other) ? other : cur));
-            const anchor = mover === cur ? other : cur;
-
-            const pushRight = (anchor.x + anchor.w + gapX) - mover.x;
-            const pushLeft = (anchor.x - mover.w - gapX) - mover.x;
-            const pushDown = (anchor.y + anchor.h + gapY) - mover.y;
-            const pushUp = (anchor.y - mover.h - gapY) - mover.y;
-
-            const candidates = [];
-            if (mover.x + pushRight + mover.w <= stageW - padX) {
-              candidates.push({ dx: pushRight, dy: 0, dist: Math.abs(pushRight) });
-            }
-            if (mover.x + pushLeft >= padX) {
-              candidates.push({ dx: pushLeft, dy: 0, dist: Math.abs(pushLeft) });
-            }
-            candidates.push({ dx: 0, dy: pushDown, dist: Math.abs(pushDown) });
-            if (mover.y + pushUp >= padY) {
-              candidates.push({ dx: 0, dy: pushUp, dist: Math.abs(pushUp) });
-            }
-
-            candidates.sort(function (a, b) { return a.dist - b.dist; });
-            const best = candidates[0];
-            if (best && (best.dx !== 0 || best.dy !== 0)) {
-              mover.x = Math.max(padX, Math.min(stageW - padX - mover.w, mover.x + best.dx));
-              mover.y = Math.max(padY, mover.y + best.dy);
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i];
+            const b = nodes[j];
+            if (!rectsOverlap(a, b, gapX, gapY)) continue;
+            const pushDown = (a.y + a.h + gapY) - b.y;
+            if (pushDown > 0) {
+              b.y += pushDown;
               movedAny = true;
             }
           }
@@ -3660,182 +3434,10 @@
       return { layoutMap: resultMap, stageMinHeight: maxBottom };
     }
 
-    function computeBoardLayout(items, sizesMap, widthsMap, priorityId) {
-      const dims = getStageDimensions();
-      if (isPositionsLocked()) {
-        return computeGridAlignedLayout(items, sizesMap, dims);
-      }
-      return computeGapRestingLayout(items, sizesMap, widthsMap, dims, priorityId);
-    }
-
-    async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
-      if (!firestoreEnabled || !db || !currentRoom) return;
-      try {
-        const docRef = doc(db, "popq_rooms", currentRoom, "posts", postId);
-        await updateDoc(docRef, {
-          dragRatioX: isDragging ? ratioX : null,
-          dragRatioY: isDragging ? ratioY : null,
-          dragBy: isDragging ? clientId : null
-        });
-      } catch (_err) {
-      }
-    }
-
-    function clearPendingLongPress(postId) {
-      const pending = pendingLongPressMap.get(postId);
-      if (pending) {
-        if (pending.timerId) {
-          window.clearTimeout(pending.timerId);
-        }
-        pendingLongPressMap.delete(postId);
-      }
-    }
-
-    function attachLongPressDrag(card, post) {
-      card.addEventListener("pointerdown", function (e) {
-        if (isPositionsLocked() && !teacherMode) return;
-        if (e.target.closest("button") || e.target.closest("input") || e.target.closest("textarea")) {
-          return;
-        }
-
-        const currentPost = card._refs.postData;
-        clearPendingLongPress(currentPost.id);
-
-        const startX = e.clientX;
-        const startY = e.clientY;
-        const pointerId = e.pointerId;
-
-        const timerId = window.setTimeout(function () {
-          pendingLongPressMap.delete(currentPost.id);
-          const startLeft = parseFloat(card.style.left) || 0;
-          const startTop = parseFloat(card.style.top) || 0;
-
-          activeLocalDrags.set(currentPost.id, {
-            pointerId: pointerId,
-            startX: startX,
-            startY: startY,
-            origLeft: startLeft,
-            origTop: startTop,
-            currLeft: startLeft,
-            currTop: startTop
-          });
-
-          card.classList.remove("longpress-armed");
-          card.classList.add("dragging-local");
-          try {
-            card.setPointerCapture(pointerId);
-          } catch (_err) {
-          }
-          if (navigator.vibrate) {
-            try { navigator.vibrate(25); } catch (_err) {}
-          }
-
-          const stageH = Math.max(boardStage.offsetHeight, 1);
-          syncDragStateToFirestore(currentPost.id, startLeft / SHARED_STAGE_WIDTH, startTop / stageH, true);
-        }, LONG_PRESS_MS);
-
-        pendingLongPressMap.set(currentPost.id, {
-          pointerId: pointerId,
-          startX: startX,
-          startY: startY,
-          timerId: timerId
-        });
-      });
-
-      card.addEventListener("pointermove", function (e) {
-        const currentPost = card._refs.postData;
-        const pending = pendingLongPressMap.get(currentPost.id);
-        if (pending && pending.pointerId === e.pointerId) {
-          const movedDist = Math.hypot(e.clientX - pending.startX, e.clientY - pending.startY);
-          if (movedDist > 12) {
-            clearPendingLongPress(currentPost.id);
-            card.classList.remove("longpress-armed");
-          }
-          return;
-        }
-
-        const drag = activeLocalDrags.get(currentPost.id);
-        if (!drag || drag.pointerId !== e.pointerId) return;
-
-        e.preventDefault();
-        const nextX = drag.origLeft + (e.clientX - drag.startX);
-        const nextY = drag.origTop + (e.clientY - drag.startY);
-
-        drag.currLeft = nextX;
-        drag.currTop = nextY;
-        card.style.left = nextX + "px";
-        card.style.top = nextY + "px";
-
-        const stageH = Math.max(boardStage.offsetHeight, 1);
-        const now = Date.now();
-        if (now - lastDragPushAt >= 75) {
-          lastDragPushAt = now;
-          syncDragStateToFirestore(currentPost.id, nextX / SHARED_STAGE_WIDTH, nextY / stageH, true);
-        }
-      });
-
-      async function endPointerInteraction(e) {
-        const currentPost = card._refs.postData;
-        const pending = pendingLongPressMap.get(currentPost.id);
-        if (pending && pending.pointerId === e.pointerId) {
-          clearPendingLongPress(currentPost.id);
-          card.classList.remove("longpress-armed");
-        }
-
-        const drag = activeLocalDrags.get(currentPost.id);
-        if (!drag || drag.pointerId !== e.pointerId) return;
-
-        const droppedX = drag.currLeft;
-        const droppedY = drag.currTop;
-
-        activeLocalDrags.delete(currentPost.id);
-        card.classList.remove("dragging-local", "longpress-armed");
-        if (card.hasPointerCapture(e.pointerId)) {
-          try { card.releasePointerCapture(e.pointerId); } catch (_err) {}
-        }
-
-        pinnedCoordsStore.set(currentPost.id, { x: droppedX, y: droppedY });
-        currentPost.dragRatioX = null;
-        currentPost.dragRatioY = null;
-        currentPost.dragBy = null;
-
-        render(null, null, currentPost.id);
-
-        const settledLeft = parseFloat(card.style.left) || droppedX;
-        const settledTop = parseFloat(card.style.top) || droppedY;
-        pinnedCoordsStore.set(currentPost.id, { x: settledLeft, y: settledTop });
-
-        if (firestoreEnabled && db && currentRoom) {
-          try {
-            const docRef = doc(db, "popq_rooms", currentRoom, "posts", currentPost.id);
-            const payload = {
-              dragRatioX: null,
-              dragRatioY: null,
-              dragBy: null,
-              pinnedOffsetX: settledLeft,
-              pinnedOffsetY: settledTop
-            };
-            currentPost.pinnedOffsetX = settledLeft;
-            currentPost.pinnedOffsetY = settledTop;
-            await updateDoc(docRef, payload);
-          } catch (_err) {
-          }
-        }
-      }
-
-      card.addEventListener("pointerup", endPointerInteraction);
-      card.addEventListener("pointercancel", endPointerInteraction);
-    }
-
     function createCardElement(post) {
       const card = document.createElement("article");
       card.className = "bubble-item";
       card.dataset.postId = post.id;
-
-      const longPressBadge = document.createElement("span");
-      longPressBadge.className = "longpress-badge";
-      longPressBadge.textContent = "移動中（離すと隙間に停止）";
-      card.appendChild(longPressBadge);
 
       const top = document.createElement("div");
       top.className = "bubble-top";
@@ -4125,7 +3727,6 @@
         const list = getLocalPosts(currentRoom);
         const idx = list.findIndex(function (x) { return x.id === currentPost.id; });
         if (idx !== -1) list.splice(idx, 1);
-        pinnedCoordsStore.delete(currentPost.id);
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
         freshPostUntilMap.delete(currentPost.id);
@@ -4144,17 +3745,14 @@
         }
       });
 
-      attachLongPressDrag(card, post);
       return card;
     }
 
-    function render(floatingId, slamId, priorityId) {
+    function render(floatingId, slamId) {
       if (!currentRoom) return;
       const items = getSortedPosts();
       const themeMode = isThemeRoom();
       const closed = isRoomClosed();
-      const locked = isPositionsLocked();
-      const canDragThisView = !locked || teacherMode;
       const displayName = getDisplayRoomName(currentRoom);
       feedMeta.textContent = items.length + "件";
 
@@ -4167,10 +3765,8 @@
       const visibleIds = new Set(items.map(function (it) { return it.id; }));
       for (const [id, el] of cardElements.entries()) {
         if (!visibleIds.has(id)) {
-          clearPendingLongPress(id);
           el.remove();
           cardElements.delete(id);
-          activeLocalDrags.delete(id);
         }
       }
 
@@ -4206,8 +3802,6 @@
       const sizesMap = new Map();
       const widthsMap = new Map();
 
-      const gridCellW = Math.floor((SHARED_STAGE_WIDTH - 32 - MIN_GAP_X * 3) / 4);
-
       items.forEach(function (post, idx) {
         let card = cardElements.get(post.id);
         if (!card) {
@@ -4219,15 +3813,13 @@
         const refs = card._refs;
         refs.postData = post;
 
-        const cardW = locked ? gridCellW : getGrownCardWidth(dims.cardW, post, maxEng);
+        const cardW = getGrownCardWidth(dims.cardW, post, maxEng);
         widthsMap.set(post.id, cardW);
         card.style.width = cardW + "px";
 
         const fresh = isFreshPost(post.id);
         refs.newBadge.style.display = fresh ? "inline-block" : "none";
         card.classList.toggle("fresh-highlight", fresh);
-        card.classList.toggle("position-locked", locked && !teacherMode);
-        card.style.cursor = canDragThisView ? "pointer" : "default";
 
         const eng = getTotalEngagement(post);
         const votes = post.wakaru || 0;
@@ -4307,11 +3899,9 @@
         sizesMap.set(post.id, card.offsetHeight || 136);
       });
 
-      const layoutInfo = computeBoardLayout(items, sizesMap, widthsMap, priorityId);
+      const layoutInfo = computeNonOverlappingLayout(items, sizesMap, widthsMap, dims);
       const layoutMap = layoutInfo.layoutMap;
       boardStage.style.minHeight = layoutInfo.stageMinHeight + "px";
-
-      const stageH = Math.max(boardStage.clientHeight || 1, 1);
 
       items.forEach(function (post) {
         const card = cardElements.get(post.id);
@@ -4333,30 +3923,8 @@
 
         card.style.width = pos.w + "px";
         card.style.zIndex = String(pos.z);
-
-        const localDrag = activeLocalDrags.get(post.id);
-        const isRemoteDragging =
-          canDragThisView &&
-          !localDrag &&
-          post.dragBy &&
-          post.dragBy !== clientId &&
-          typeof post.dragRatioX === "number" &&
-          typeof post.dragRatioY === "number";
-
-        card.classList.toggle("dragging-remote", Boolean(isRemoteDragging));
-
-        if (localDrag && canDragThisView) {
-          card.style.left = localDrag.currLeft + "px";
-          card.style.top = localDrag.currTop + "px";
-        } else if (isRemoteDragging) {
-          const rx = post.dragRatioX * SHARED_STAGE_WIDTH;
-          const ry = post.dragRatioY * stageH;
-          card.style.left = rx + "px";
-          card.style.top = ry + "px";
-        } else {
-          card.style.left = pos.x + "px";
-          card.style.top = pos.y + "px";
-        }
+        card.style.left = pos.x + "px";
+        card.style.top = pos.y + "px";
       });
     }
 
@@ -4418,12 +3986,7 @@
         followUps: [],
         dialogues: [],
         answered: false,
-        createdAt: Date.now(),
-        dragRatioX: null,
-        dragRatioY: null,
-        dragBy: null,
-        pinnedOffsetX: 0,
-        pinnedOffsetY: 0
+        createdAt: Date.now()
       };
 
       knownPostIds.add(postId);
@@ -4446,12 +4009,7 @@
             followUps: [],
             dialogues: [],
             answered: false,
-            createdAt: newPost.createdAt,
-            dragRatioX: null,
-            dragRatioY: null,
-            dragBy: null,
-            pinnedOffsetX: 0,
-            pinnedOffsetY: 0
+            createdAt: newPost.createdAt
           });
         } catch (err) {
           console.error("Failed to save post to Firestore:", err);
@@ -4465,50 +4023,11 @@
       teacherToggleBtn.classList.toggle("active", teacherMode);
       teacherBar.classList.toggle("visible", teacherMode);
       if (!teacherMode) {
-        activeLocalDrags.clear();
         const remoteView = currentRoom ? (roomViewStore.get(currentRoom) || "board") : "board";
         setRoomActiveView(remoteView, false);
         return;
       }
-      applyLockStateUI();
       render(null, null);
-    });
-
-    toggleLockBtn.addEventListener("click", async function () {
-      if (!currentRoom) return;
-      const nextLocked = !isPositionsLocked();
-      roomLockedStore.set(currentRoom, nextLocked);
-      pinnedCoordsStore.clear();
-      if (!nextLocked) {
-        activeLocalDrags.clear();
-      }
-      applyLockStateUI();
-      statusLine.textContent = nextLocked
-        ? "縦横に整列して固定しました（全端末に共有・先生のみ1秒長押し移動可）"
-        : "固定を解除しました（1秒長押しで移動・隙間に停止します）";
-      render(null, null);
-
-      if (firestoreEnabled && db) {
-        try {
-          await setDoc(getRoomMetaDocRef(currentRoom), { positionsLocked: nextLocked }, { merge: true });
-          if (nextLocked) {
-            const snap = await getDocs(getPostsCollectionRef(currentRoom));
-            const resets = [];
-            snap.forEach(function (docSnap) {
-              resets.push(updateDoc(docSnap.ref, {
-                pinnedOffsetX: 0,
-                pinnedOffsetY: 0,
-                dragRatioX: null,
-                dragRatioY: null,
-                dragBy: null
-              }));
-            });
-            await Promise.all(resets);
-          }
-        } catch (err) {
-          console.error("Failed to update positionsLocked:", err);
-        }
-      }
     });
 
     toggleCloseBtn.addEventListener("click", async function () {
@@ -4555,7 +4074,6 @@
     resetRoomBtn.addEventListener("click", async function () {
       if (!currentRoom) return;
       localRoomStore.set(currentRoom, []);
-      pinnedCoordsStore.clear();
       openFollowUpIds.clear();
       pickupDraftStore.clear();
       freshPostUntilMap.clear();
