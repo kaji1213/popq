@@ -1380,7 +1380,6 @@
       display: none;
     }
 
-    /* PC・スマホ共通のステージ幅基準を保ち、スマホでも同じレイアウト感覚にする */
     .board-stage {
       position: relative;
       width: 1200px;
@@ -2367,7 +2366,6 @@
       "哲学カフェ（一般）_テーマ": "哲学カフェ（一般）"
     };
 
-    // PC・スマホで同一のステージ空間とカード幅を使うための共通基準値
     const SHARED_STAGE_WIDTH = 1200;
     const SHARED_BASE_CARD_WIDTH = 250;
 
@@ -2397,6 +2395,7 @@
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
     const roomLockedStore = new Map();
+    const roomViewStore = new Map();
     const pinnedCoordsStore = new Map();
     const openFollowUpIds = new Set();
     const pickupDraftStore = new Map();
@@ -2680,6 +2679,32 @@
       togglePickupBtn.textContent = isPickup ? "掲示板に戻る" : "上位ピックアップ（対話モード）";
     }
 
+    // 先生モードで画面切り替えしたとき、共有されている全端末（スマホ等）も同期して移動する
+    async function setRoomActiveView(nextView, syncToRemote) {
+      if (!currentRoom) return;
+      const validView = (nextView === "ranking" || nextView === "pickup") ? nextView : "board";
+      activeOverlayView = validView;
+      roomViewStore.set(currentRoom, validView);
+      applyOverlayViewUI();
+      render(null, null);
+
+      if (syncToRemote && teacherMode && firestoreEnabled && db) {
+        try {
+          await setDoc(
+            getRoomMetaDocRef(currentRoom),
+            {
+              activeView: validView,
+              viewUpdatedBy: clientId,
+              viewUpdatedAt: Date.now()
+            },
+            { merge: true }
+          );
+        } catch (err) {
+          console.error("Failed to sync activeView:", err);
+        }
+      }
+    }
+
     function showLobby() {
       currentRoom = null;
       activeOverlayView = "board";
@@ -2701,7 +2726,7 @@
     function enterRoom(roomName) {
       if (!VALID_ROOMS.includes(roomName)) return;
       currentRoom = roomName;
-      activeOverlayView = "board";
+      activeOverlayView = roomViewStore.get(roomName) || "board";
 
       const displayName = getDisplayRoomName(roomName);
       const subTheme = isSubThemeRoom();
@@ -2852,8 +2877,17 @@
           if (prevLocked !== nextLocked) {
             pinnedCoordsStore.clear();
           }
+
+          if (metaData.activeView && ["board", "ranking", "pickup"].includes(metaData.activeView)) {
+            roomViewStore.set(roomName, metaData.activeView);
+            if (metaData.viewUpdatedBy !== clientId) {
+              activeOverlayView = metaData.activeView;
+            }
+          }
+
           applyLockStateUI();
           applyClosedStateUI();
+          applyOverlayViewUI();
           render(null, null);
         },
         function (err) {
@@ -3278,7 +3312,6 @@
       });
     }
 
-    // PC・スマホで全く同じ基準寸法を使う
     function getStageDimensions() {
       return {
         stageW: SHARED_STAGE_WIDTH,
@@ -3303,7 +3336,6 @@
       );
     }
 
-    // 固定中：PCでもスマホでも同じ縦横整列グリッドでキュッと固定
     function computeGridAlignedLayout(items, sizesMap, dims) {
       const stageW = dims.stageW;
       const gapX = 16;
@@ -3344,7 +3376,6 @@
       return { layoutMap: resultMap, stageMinHeight: maxBottom + 24 };
     }
 
-    // 固定解除時：画面内に収める整形は行わず、自由に動かせつつコメント同士だけは重ならないよう押し出す
     function computeNonOverlappingFreeLayout(items, sizesMap, widthsMap, dims, priorityId) {
       const stageW = dims.stageW;
       const padX = 16;
@@ -4220,10 +4251,9 @@
       teacherBar.classList.toggle("visible", teacherMode);
       if (!teacherMode) {
         activeLocalDrags.clear();
-        if (activeOverlayView !== "board") {
-          activeOverlayView = "board";
-          applyOverlayViewUI();
-        }
+        const remoteView = currentRoom ? (roomViewStore.get(currentRoom) || "board") : "board";
+        setRoomActiveView(remoteView, false);
+        return;
       }
       applyLockStateUI();
       render(null, null);
@@ -4287,28 +4317,24 @@
 
     togglePickupBtn.addEventListener("click", function () {
       if (!currentRoom) return;
-      activeOverlayView = activeOverlayView === "pickup" ? "board" : "pickup";
-      applyOverlayViewUI();
-      render(null, null);
+      const nextView = activeOverlayView === "pickup" ? "board" : "pickup";
+      setRoomActiveView(nextView, teacherMode);
     });
 
     closePickupBtn.addEventListener("click", function () {
-      activeOverlayView = "board";
-      applyOverlayViewUI();
-      render(null, null);
+      if (!currentRoom) return;
+      setRoomActiveView("board", teacherMode);
     });
 
     toggleRankingBtn.addEventListener("click", function () {
       if (!currentRoom) return;
-      activeOverlayView = activeOverlayView === "ranking" ? "board" : "ranking";
-      applyOverlayViewUI();
-      render(null, null);
+      const nextView = activeOverlayView === "ranking" ? "board" : "ranking";
+      setRoomActiveView(nextView, teacherMode);
     });
 
     closeRankingBtn.addEventListener("click", function () {
-      activeOverlayView = "board";
-      applyOverlayViewUI();
-      render(null, null);
+      if (!currentRoom) return;
+      setRoomActiveView("board", teacherMode);
     });
 
     resetRoomBtn.addEventListener("click", async function () {
