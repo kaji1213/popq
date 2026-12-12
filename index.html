@@ -98,7 +98,7 @@
 
     .tok-com { color: var(--ink-muted); }
 
-    /* 最初のルーム選択画面：枠内にすっきり収まる設計 */
+    /* 最初のルーム選択画面 */
     .lobby-view {
       max-width: 860px;
       margin: 18px auto 0;
@@ -1195,7 +1195,7 @@
       white-space: nowrap;
     }
 
-    /* ランキング表示：左揃え・上揃え・横幅フル活用で読みやすく */
+    /* ランキング表示：左揃え・上揃え・横幅フル活用 */
     .ranking-view {
       position: relative;
       z-index: 2;
@@ -1484,6 +1484,57 @@
                   box-shadow 0.25s ease,
                   border-color 0.25s ease,
                   background-color 0.25s ease;
+    }
+
+    /* テーマ投稿ボードの移動モード（2回タップで有効） */
+    body.theme-bg-mode .bubble-item {
+      cursor: grab;
+    }
+
+    .bubble-item.move-armed {
+      border-color: var(--accent-amber) !important;
+      box-shadow:
+        0 0 0 2.5px rgba(227, 179, 65, 0.75),
+        0 10px 26px rgba(0, 0, 0, 0.75) !important;
+      touch-action: none !important;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      z-index: 95 !important;
+    }
+
+    body.cafe-general-mode .bubble-item.move-armed {
+      border-color: var(--accent-cafe-soft) !important;
+      box-shadow:
+        0 0 0 2.5px rgba(94, 234, 212, 0.78),
+        0 10px 26px rgba(0, 0, 0, 0.75) !important;
+    }
+
+    .bubble-item.dragging-now {
+      cursor: grabbing !important;
+      transform: scale(1.03);
+      z-index: 100 !important;
+    }
+
+    .move-mode-badge {
+      display: none;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(227, 179, 65, 0.22);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+
+    body.cafe-general-mode .move-mode-badge {
+      background: rgba(94, 234, 212, 0.2);
+      color: var(--accent-cafe-soft);
+      border-color: var(--accent-cafe-soft);
+    }
+
+    .bubble-item.move-armed .move-mode-badge {
+      display: inline-block;
     }
 
     body.cafe-general-mode .bubble-item {
@@ -2316,6 +2367,7 @@
               <button id="toggleCloseBtn" class="btn btn-sm btn-warn" type="button">締め切る</button>
               <button id="togglePickupBtn" class="btn btn-sm btn-pickup" type="button">上位ピックアップ（対話モード）</button>
               <button id="toggleRankingBtn" class="btn btn-sm btn-rank" type="button">ランキング表示</button>
+              <button id="resetPositionsBtn" class="btn btn-sm" type="button" style="display:none;">位置を自動整列に戻す</button>
               <button id="resetRoomBtn" class="btn btn-sm btn-danger" type="button">ルーム内を全消去</button>
             </div>
           </div>
@@ -2379,7 +2431,7 @@
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
-      authDomain: "tetsu-bb810.firebaseapp.com",
+  　  authDomain: "tetsu-bb810.firebaseapp.com",
       projectId: "tetsu-bb810",
       storageBucket: "tetsu-bb810.firebasestorage.app",
       messagingSenderId: "651155902738",
@@ -2455,6 +2507,10 @@
     const freshPostUntilMap = new Map();
     const cardElements = new Map();
 
+    // テーマ投稿ボード限定：ダブルタップで移動モードにする状態管理
+    let armedMovePostId = null;
+    let activeDragState = null;
+
     let db = null;
     let firestoreEnabled = false;
     let unsubscribeRoom = null;
@@ -2502,6 +2558,7 @@
     const toggleCloseBtn = document.getElementById("toggleCloseBtn");
     const togglePickupBtn = document.getElementById("togglePickupBtn");
     const toggleRankingBtn = document.getElementById("toggleRankingBtn");
+    const resetPositionsBtn = document.getElementById("resetPositionsBtn");
     const resetRoomBtn = document.getElementById("resetRoomBtn");
     const qrOpenBtn = document.getElementById("qrOpenBtn");
     const qrModal = document.getElementById("qrModal");
@@ -2731,7 +2788,17 @@
       }
     }
 
+    function clearArmedMoveMode(shouldRender) {
+      const hadArmed = Boolean(armedMovePostId);
+      armedMovePostId = null;
+      activeDragState = null;
+      if (hadArmed && shouldRender && currentRoom) {
+        render(null, null);
+      }
+    }
+
     function showLobby() {
+      clearArmedMoveMode(false);
       currentRoom = null;
       activeOverlayView = "board";
       document.body.classList.remove("theme-bg-mode", "cafe-general-mode");
@@ -2751,6 +2818,7 @@
 
     function enterRoom(roomName) {
       if (!VALID_ROOMS.includes(roomName)) return;
+      clearArmedMoveMode(false);
       currentRoom = roomName;
       activeOverlayView = roomViewStore.get(roomName) || "board";
 
@@ -2775,6 +2843,7 @@
 
       teacherToggleBtn.textContent = modModeLabel;
       teacherBarLabel.textContent = modModeLabel + "：締め切り・上位ピックアップ・ランキング・削除ができます";
+      resetPositionsBtn.style.display = themeMode ? "inline-block" : "none";
 
       modeIndicator.classList.toggle("cafe-general", cafeGeneral);
       modeIndicator.classList.toggle("theme-mode", themeMode);
@@ -2804,19 +2873,19 @@
       }
 
       if (roomName === "哲学カフェ（一般）_テーマ") {
-        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマを投稿・投票（ピンチでズームイン・アウト）";
+        brandSub.textContent = "【テーマ投稿・投票ボード】ピンチでズーム可／カードを2回タップすると移動できます";
         panelTitle.textContent = "哲学テーマを投稿する";
         bodyLabel.textContent = "哲学テーマ";
         bodyInput.placeholder = "【テーマ投稿欄】例：なぜ人はみんなでご飯を食べるのか？／正義って誰が決めるの？";
-        feedHeading.textContent = "◆ " + displayName + "（投票ボード）";
+        feedHeading.textContent = "◆ " + displayName + "（投票ボード・2回タップで移動可）";
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (subTheme) {
-        brandSub.textContent = "【テーマ投稿・投票ボード】話したいテーマを投稿・投票（ピンチでズームイン・アウト）";
+        brandSub.textContent = "【テーマ投稿・投票ボード】ピンチでズーム可／カードを2回タップすると移動できます";
         panelTitle.textContent = "テーマを投稿する";
         bodyLabel.textContent = "哲学対話のテーマ";
         bodyInput.placeholder = "【テーマ投稿欄】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
-        feedHeading.textContent = "◆ " + displayName + "（投票ボード）";
+        feedHeading.textContent = "◆ " + displayName + "（投票ボード・2回タップで移動可）";
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (roomName === "哲学カフェ（一般）") {
@@ -2924,6 +2993,7 @@
 
           snapshot.forEach(function (docSnap) {
             const data = docSnap.data() || {};
+            const hasCustomPos = typeof data.posX === "number" && typeof data.posY === "number";
             const post = {
               id: docSnap.id,
               nickname: data.nickname || "",
@@ -2933,7 +3003,9 @@
               followUps: Array.isArray(data.followUps) ? data.followUps : [],
               dialogues: Array.isArray(data.dialogues) ? data.dialogues : [],
               answered: Boolean(data.answered),
-              createdAt: Number(data.createdAt) || Date.now()
+              createdAt: Number(data.createdAt) || Date.now(),
+              posX: hasCustomPos ? data.posX : null,
+              posY: hasCustomPos ? data.posY : null
             };
             nextPosts.push(post);
 
@@ -3361,7 +3433,8 @@
       );
     }
 
-    function computeNonOverlappingLayout(items, sizesMap, widthsMap, dims) {
+    function computeLayoutWithThemePositions(items, sizesMap, widthsMap, dims) {
+      const themeMode = isThemeRoom();
       const stageW = dims.stageW;
       const padX = 16;
       const padY = 16;
@@ -3376,6 +3449,19 @@
       const nodes = items.map(function (post, idx) {
         const w = widthsMap.get(post.id) || dims.cardW;
         const h = sizesMap.get(post.id) || 136;
+        const hasManualPos = themeMode && typeof post.posX === "number" && typeof post.posY === "number";
+
+        if (hasManualPos) {
+          return {
+            id: post.id,
+            idx: idx,
+            w: w,
+            h: h,
+            x: Math.max(8, Math.min(stageW - w - 8, post.posX)),
+            y: Math.max(8, post.posY),
+            manual: true
+          };
+        }
 
         let col = 0;
         for (let c = 1; c < cols; c++) {
@@ -3395,16 +3481,19 @@
           w: w,
           h: h,
           x: baseX,
-          y: baseY
+          y: baseY,
+          manual: false
         };
       });
 
+      // 自動配置カード同士のみ重なりを解消（手動移動したカードは位置を尊重）
       for (let pass = 0; pass < 80; pass++) {
         let movedAny = false;
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             const a = nodes[i];
             const b = nodes[j];
+            if (b.manual) continue;
             if (!rectsOverlap(a, b, gapX, gapY)) continue;
             const pushDown = (a.y + a.h + gapY) - b.y;
             if (pushDown > 0) {
@@ -3424,14 +3513,33 @@
           y: n.y,
           w: n.w,
           h: n.h,
-          z: Math.max(10, 42 - n.idx)
+          z: n.manual ? 45 : Math.max(10, 42 - n.idx)
         });
-        if (n.y + n.h + 28 > maxBottom) {
-          maxBottom = n.y + n.h + 28;
+        if (n.y + n.h + 40 > maxBottom) {
+          maxBottom = n.y + n.h + 40;
         }
       });
 
       return { layoutMap: resultMap, stageMinHeight: maxBottom };
+    }
+
+    async function persistThemeCardPosition(post, x, y) {
+      if (!currentRoom || !isThemeRoom()) return;
+      const roundedX = Math.round(x);
+      const roundedY = Math.round(y);
+      post.posX = roundedX;
+      post.posY = roundedY;
+
+      if (firestoreEnabled && db) {
+        try {
+          await updateDoc(doc(db, "popq_rooms", currentRoom, "posts", post.id), {
+            posX: roundedX,
+            posY: roundedY
+          });
+        } catch (err) {
+          console.error("Failed to save card position:", err);
+        }
+      }
     }
 
     function createCardElement(post) {
@@ -3448,6 +3556,10 @@
       const lineTag = document.createElement("span");
       lineTag.className = "code-line-tag";
 
+      const moveBadge = document.createElement("span");
+      moveBadge.className = "move-mode-badge";
+      moveBadge.textContent = "移動中（ドラッグ可）";
+
       const newBadge = document.createElement("span");
       newBadge.className = "new-tag-badge";
       newBadge.textContent = "NEW";
@@ -3457,6 +3569,7 @@
       ansBadge.textContent = "回答済み";
 
       badges.appendChild(lineTag);
+      badges.appendChild(moveBadge);
       badges.appendChild(newBadge);
       badges.appendChild(ansBadge);
 
@@ -3554,6 +3667,7 @@
 
       card._refs = {
         lineTag,
+        moveBadge,
         newBadge,
         ansBadge,
         meta,
@@ -3573,6 +3687,117 @@
         followUpCancelBtn,
         postData: post
       };
+
+      // =========================================================================
+      // テーマ投稿ボード限定：ダブルタップ（2回タップ）で移動モード＆ドラッグ移動
+      // =========================================================================
+      let lastTapTime = 0;
+      let lastTapX = 0;
+      let lastTapY = 0;
+
+      function isInteractiveChild(target) {
+        return Boolean(target && target.closest("button, input, textarea, a"));
+      }
+
+      card.addEventListener("pointerdown", function (e) {
+        if (!isThemeRoom()) return;
+        if (isInteractiveChild(e.target)) return;
+
+        const currentPost = card._refs.postData;
+        const now = Date.now();
+        const dt = now - lastTapTime;
+        const dist = Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY);
+
+        // 400ms以内・近い位置の2回目タップで移動モードを切り替え
+        if (dt > 0 && dt < 400 && dist < 36) {
+          lastTapTime = 0;
+          if (armedMovePostId === currentPost.id) {
+            armedMovePostId = null;
+            activeDragState = null;
+            statusLine.textContent = "";
+          } else {
+            armedMovePostId = currentPost.id;
+            statusLine.textContent = "移動モードON：指やマウスで好きな場所へ動かせます（枠外タップで解除）";
+          }
+          render(null, null);
+        } else {
+          lastTapTime = now;
+          lastTapX = e.clientX;
+          lastTapY = e.clientY;
+        }
+
+        // すでにこのカードが移動モードONならドラッグ開始
+        if (armedMovePostId === currentPost.id && e.isPrimary !== false) {
+          e.preventDefault();
+          const startLeft = parseFloat(card.style.left) || 16;
+          const startTop = parseFloat(card.style.top) || 16;
+          activeDragState = {
+            post: currentPost,
+            card: card,
+            pointerId: e.pointerId,
+            startClientX: e.clientX,
+            startClientY: e.clientY,
+            startLeft: startLeft,
+            startTop: startTop,
+            moved: false
+          };
+          card.classList.add("dragging-now");
+          if (card.setPointerCapture) {
+            try {
+              card.setPointerCapture(e.pointerId);
+            } catch (_err) {
+            }
+          }
+        }
+      });
+
+      card.addEventListener("pointermove", function (e) {
+        if (!activeDragState || activeDragState.card !== card) return;
+        if (e.pointerId !== activeDragState.pointerId) return;
+        e.preventDefault();
+
+        const stageRect = boardStage.getBoundingClientRect();
+        const scaleX = stageRect.width > 0 ? (SHARED_STAGE_WIDTH / stageRect.width) : 1;
+        const stageLogicalH = parseFloat(boardStage.style.minHeight) || boardStage.offsetHeight || 460;
+        const scaleY = stageRect.height > 0 ? (stageLogicalH / stageRect.height) : 1;
+
+        const dx = (e.clientX - activeDragState.startClientX) * scaleX;
+        const dy = (e.clientY - activeDragState.startClientY) * scaleY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+          activeDragState.moved = true;
+        }
+
+        const cardW = card.offsetWidth || SHARED_BASE_CARD_WIDTH;
+        const nextX = Math.max(8, Math.min(SHARED_STAGE_WIDTH - cardW - 8, activeDragState.startLeft + dx));
+        const nextY = Math.max(8, activeDragState.startTop + dy);
+
+        card.style.left = Math.round(nextX) + "px";
+        card.style.top = Math.round(nextY) + "px";
+
+        const neededBottom = nextY + (card.offsetHeight || 140) + 60;
+        if (neededBottom > stageLogicalH) {
+          boardStage.style.minHeight = Math.round(neededBottom) + "px";
+        }
+      });
+
+      function finishCardDrag(e) {
+        if (!activeDragState || activeDragState.card !== card) return;
+        if (e && e.pointerId !== undefined && e.pointerId !== activeDragState.pointerId) return;
+
+        const finished = activeDragState;
+        activeDragState = null;
+        card.classList.remove("dragging-now");
+
+        if (finished.moved) {
+          const finalX = parseFloat(card.style.left) || finished.startLeft;
+          const finalY = parseFloat(card.style.top) || finished.startTop;
+          persistThemeCardPosition(finished.post, finalX, finalY);
+        }
+      }
+
+      card.addEventListener("pointerup", finishCardDrag);
+      card.addEventListener("pointercancel", finishCardDrag);
+      // =========================================================================
 
       wakaruBtn.addEventListener("click", async function (e) {
         e.stopPropagation();
@@ -3730,6 +3955,9 @@
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
         freshPostUntilMap.delete(currentPost.id);
+        if (armedMovePostId === currentPost.id) {
+          armedMovePostId = null;
+        }
         if (myVotedPostId === currentPost.id) {
           myVotedPostId = null;
           saveSingleVotedIdToStorage(null);
@@ -3817,9 +4045,12 @@
         widthsMap.set(post.id, cardW);
         card.style.width = cardW + "px";
 
+        const isArmed = themeMode && armedMovePostId === post.id;
+        card.classList.toggle("move-armed", isArmed);
+
         const fresh = isFreshPost(post.id);
         refs.newBadge.style.display = fresh ? "inline-block" : "none";
-        card.classList.toggle("fresh-highlight", fresh);
+        card.classList.toggle("fresh-highlight", fresh && !isArmed);
 
         const eng = getTotalEngagement(post);
         const votes = post.wakaru || 0;
@@ -3899,7 +4130,7 @@
         sizesMap.set(post.id, card.offsetHeight || 136);
       });
 
-      const layoutInfo = computeNonOverlappingLayout(items, sizesMap, widthsMap, dims);
+      const layoutInfo = computeLayoutWithThemePositions(items, sizesMap, widthsMap, dims);
       const layoutMap = layoutInfo.layoutMap;
       boardStage.style.minHeight = layoutInfo.stageMinHeight + "px";
 
@@ -3907,6 +4138,7 @@
         const card = cardElements.get(post.id);
         if (!card) return;
         const pos = layoutMap.get(post.id);
+        const isArmed = themeMode && armedMovePostId === post.id;
 
         if (floatingId && post.id === floatingId) {
           card.classList.remove("floating-wake");
@@ -3922,11 +4154,31 @@
         }
 
         card.style.width = pos.w + "px";
-        card.style.zIndex = String(pos.z);
-        card.style.left = pos.x + "px";
-        card.style.top = pos.y + "px";
+        if (!isArmed) {
+          card.style.zIndex = String(pos.z);
+        }
+        if (!activeDragState || activeDragState.card !== card) {
+          card.style.left = pos.x + "px";
+          card.style.top = pos.y + "px";
+        }
       });
     }
+
+    // カード以外の余白をタップしたら移動モードを解除
+    document.addEventListener("pointerdown", function (e) {
+      if (!armedMovePostId) return;
+      const clickedCard = e.target && e.target.closest ? e.target.closest(".bubble-item") : null;
+      if (!clickedCard || clickedCard.dataset.postId !== armedMovePostId) {
+        armedMovePostId = null;
+        activeDragState = null;
+        if (statusLine.textContent.startsWith("移動モードON")) {
+          statusLine.textContent = "";
+        }
+        if (currentRoom) {
+          render(null, null);
+        }
+      }
+    });
 
     window.addEventListener("resize", function () {
       if (currentRoom) {
@@ -3986,7 +4238,9 @@
         followUps: [],
         dialogues: [],
         answered: false,
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        posX: null,
+        posY: null
       };
 
       knownPostIds.add(postId);
@@ -4071,8 +4325,35 @@
       setRoomActiveView("board", teacherMode);
     });
 
+    resetPositionsBtn.addEventListener("click", async function () {
+      if (!currentRoom || !isThemeRoom()) return;
+      clearArmedMoveMode(false);
+      const list = getLocalPosts(currentRoom);
+      list.forEach(function (post) {
+        post.posX = null;
+        post.posY = null;
+      });
+      statusLine.textContent = "テーマカードの位置を自動整列に戻しました";
+      render(null, null);
+
+      if (firestoreEnabled && db) {
+        try {
+          const updates = list.map(function (post) {
+            return updateDoc(doc(db, "popq_rooms", currentRoom, "posts", post.id), {
+              posX: null,
+              posY: null
+            });
+          });
+          await Promise.all(updates);
+        } catch (err) {
+          console.error("Failed to reset card positions:", err);
+        }
+      }
+    });
+
     resetRoomBtn.addEventListener("click", async function () {
       if (!currentRoom) return;
+      clearArmedMoveMode(false);
       localRoomStore.set(currentRoom, []);
       openFollowUpIds.clear();
       pickupDraftStore.clear();
