@@ -52,10 +52,10 @@
       line-height: 1.65;
       overflow-x: hidden;
       -webkit-text-size-adjust: 100%;
-      text-align: left;
       transition: background-color 0.35s ease, background-image 0.35s ease;
     }
 
+    /* 哲学カフェ（一般）専用カラー（エメラルド／ティール系） */
     body.cafe-general-mode {
       background-color: #071211;
       background-image:
@@ -66,6 +66,7 @@
       background-size: 24px 24px, 100% 100%, 30px 30px, 30px 30px;
     }
 
+    /* テーマ投稿・投票ボードの背景切り替え（他ルーム） */
     body.theme-bg-mode:not(.cafe-general-mode) {
       background-color: #120e09;
       background-image:
@@ -76,6 +77,7 @@
       background-size: 24px 24px, 100% 100%, 30px 30px, 30px 30px;
     }
 
+    /* 哲学カフェ（一般）のテーマ投稿ボード背景 */
     body.cafe-general-mode.theme-bg-mode {
       background-color: #091512;
       background-image:
@@ -91,20 +93,19 @@
       max-width: none;
       margin: 0;
       padding: 16px 16px 144px;
-      text-align: left;
     }
 
     .tok-com { color: var(--ink-muted); }
 
-    /* 最初のルーム選択画面 */
+    /* ルーム選択画面 */
     .lobby-view {
-      max-width: 860px;
-      margin: 18px auto 0;
+      max-width: 920px;
+      margin: 34px auto 0;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
       border-radius: 12px;
       box-shadow: var(--shadow);
-      padding: 18px 20px 20px;
+      padding: 28px 24px 32px;
       text-align: center;
     }
 
@@ -117,10 +118,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--line);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
@@ -141,25 +142,31 @@
     .dot-g { background: var(--accent-green); }
 
     .lobby-title {
-      margin: 0 0 4px;
-      font-size: 1.65rem;
+      margin: 0 0 8px;
+      font-size: 2.05rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--accent-cyan);
     }
 
     .lobby-sub {
-      margin: 0 0 14px;
-      font-size: 0.84rem;
+      margin: 0 0 24px;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--ink-muted);
     }
 
     .room-cards {
       display: grid;
-      grid-template-columns: repeat(3, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .room-cards {
+        grid-template-columns: 1fr;
+      }
     }
 
     .room-card-btn {
@@ -167,8 +174,8 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 5px;
-      padding: 14px 14px;
+      gap: 8px;
+      padding: 20px 18px;
       background: var(--bg-card);
       color: var(--ink);
       border: 1.5px solid var(--line);
@@ -183,18 +190,18 @@
     .room-card-btn:hover {
       background: var(--bg-subtle);
       border-color: var(--accent-cyan);
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 6px 0px #010409;
+      transform: translate(-2px, -3px);
+      box-shadow: 6px 7px 0px #010409;
     }
 
     .room-card-tag {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink-muted);
     }
 
     .room-card-name {
-      font-size: 1.02rem;
+      font-size: 1.16rem;
       font-weight: 700;
       color: var(--accent-green);
     }
@@ -208,45 +215,29 @@
     }
 
     .room-card-desc {
-      font-size: 0.74rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--ink-muted);
-      line-height: 1.4;
     }
 
     .lobby-status {
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--accent-amber);
-      min-height: 18px;
+      min-height: 22px;
     }
 
-    @media (max-width: 720px) {
-      .lobby-view {
-        margin: 10px auto 0;
-        padding: 14px 14px 16px;
-      }
-      .room-cards {
-        grid-template-columns: 1fr;
-        gap: 9px;
-        margin-bottom: 10px;
-      }
-      .room-card-btn {
-        padding: 11px 13px;
-        gap: 3px;
-      }
-    }
-
+    /* ルーム内ワークスペース */
     .workspace-view {
       display: block;
       width: 100%;
-      text-align: left;
     }
 
     .workspace-view.hidden {
       display: none;
     }
 
+    /* ヘッダー */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -260,7 +251,6 @@
       padding: 12px 16px;
       margin-bottom: 12px;
       backdrop-filter: blur(6px);
-      text-align: left;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -283,7 +273,6 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      text-align: left;
     }
 
     .brand-title {
@@ -296,7 +285,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      text-align: left;
     }
 
     .topbar.cafe-general .brand-title {
@@ -384,6 +372,21 @@
       display: inline-block;
     }
 
+    .lock-pill {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(188, 140, 255, 0.16);
+      color: var(--accent-purple);
+      border: 1.5px solid var(--accent-purple);
+      border-radius: 6px;
+      padding: 2px 10px;
+    }
+
+    .lock-pill.visible {
+      display: inline-block;
+    }
+
     .sync-badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -412,7 +415,6 @@
       font-size: 0.84rem;
       font-weight: 500;
       color: var(--ink-muted);
-      text-align: left;
     }
 
     .controls-row {
@@ -489,14 +491,24 @@
       color: #ffffff;
     }
 
-    .btn-theme-room,
+    .btn-theme-room {
+      background: var(--bg-card);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-theme-room:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--ink-muted);
+      color: #ffffff;
+    }
+
     .btn-back-comment {
       background: var(--bg-card);
       color: var(--ink);
       border-color: var(--line);
     }
 
-    .btn-theme-room:hover:not(:disabled),
     .btn-back-comment:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: var(--ink-muted);
@@ -506,6 +518,12 @@
     .btn-teacher.active {
       background: rgba(188, 140, 255, 0.2);
       color: var(--accent-purple);
+      border-color: var(--accent-purple);
+    }
+
+    .btn-lock.active {
+      background: rgba(188, 140, 255, 0.24);
+      color: #ffffff;
       border-color: var(--accent-purple);
     }
 
@@ -539,10 +557,10 @@
       border-radius: 6px;
     }
 
+    /* 全ルーム共通：画面いっぱいキャンバス＋下部固定入力バー */
     .main-grid {
       display: block;
       width: 100%;
-      text-align: left;
     }
 
     .form-panel {
@@ -559,7 +577,6 @@
       background: rgba(13, 17, 23, 0.96);
       box-shadow: 0 -8px 24px rgba(1, 4, 9, 0.75);
       backdrop-filter: blur(8px);
-      text-align: left;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -593,7 +610,6 @@
       background: rgba(255, 123, 114, 0.12);
       color: var(--accent-rose);
       font-weight: 700;
-      text-align: left;
     }
 
     .form-panel .closed-notice.visible {
@@ -607,7 +623,6 @@
       grid-template-columns: 290px 1fr auto;
       gap: 8px;
       align-items: center;
-      text-align: left;
     }
 
     #postForm .field {
@@ -628,7 +643,6 @@
       font-weight: 500;
       color: var(--ink);
       background: var(--bg-card);
-      text-align: left;
     }
 
     body.cafe-general-mode .text-input,
@@ -698,13 +712,55 @@
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--accent-amber);
-      text-align: left;
     }
 
     #postForm .status-line:empty {
       display: none;
     }
 
+    @media (max-width: 780px) {
+      .app-shell {
+        padding: 12px 10px 154px;
+      }
+
+      .form-panel {
+        padding: 8px 10px;
+      }
+
+      #postForm {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 6px;
+      }
+
+      #postForm .field-nick {
+        grid-column: 1 / -1;
+      }
+
+      #postForm .text-input {
+        height: 40px;
+        padding: 6px 10px;
+      }
+
+      #postForm .field-body {
+        grid-column: 1 / 2;
+      }
+
+      #postForm .textarea-input {
+        height: 44px;
+        min-height: 44px;
+        padding: 9px 10px;
+      }
+
+      #postForm .submit-btn {
+        grid-column: 2 / 3;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 0.86rem;
+      }
+    }
+
+    /* 投稿画面：枠なしの画面いっぱいフルスクリーンキャンバス */
     .board-panel {
       position: relative;
       width: 100%;
@@ -714,7 +770,6 @@
       box-shadow: none;
       padding: 4px 0 16px;
       overflow: visible;
-      text-align: left;
     }
 
     .board-panel.framed-mode {
@@ -762,6 +817,7 @@
       100% { opacity: 0; }
     }
 
+    /* ニューポスト：かわいい星＆きらめきしゃぼん玉カプセル */
     .float-announce-layer {
       position: fixed;
       left: 50%;
@@ -878,7 +934,6 @@
       border: 0;
       border-radius: 0;
       padding: 2px 6px;
-      text-align: left;
     }
 
     .board-panel.framed-mode .feed-header {
@@ -898,7 +953,6 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent-blue);
-      text-align: left;
     }
 
     .feed-heading.cafe-general {
@@ -911,56 +965,6 @@
 
     .feed-heading.cafe-general.theme-mode {
       color: var(--accent-cafe-soft);
-    }
-
-    .feed-header-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .board-zoom-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 2px 6px;
-    }
-
-    .board-zoom-bar.hidden {
-      display: none;
-    }
-
-    .zoom-btn {
-      font-family: var(--code-font);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .zoom-btn:hover {
-      background: var(--bg-subtle);
-      border-color: var(--accent-cyan);
-    }
-
-    .zoom-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      min-width: 42px;
-      text-align: center;
-    }
-
-    body.cafe-general-mode .zoom-label {
-      color: var(--accent-cafe);
     }
 
     .feed-meta {
@@ -989,7 +993,6 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent-purple);
-      text-align: left;
     }
 
     .teacher-bar.visible {
@@ -1003,6 +1006,7 @@
       gap: 8px;
     }
 
+    /* 上位ピックアップ（対話モード） */
     .pickup-view {
       position: relative;
       z-index: 2;
@@ -1010,7 +1014,6 @@
       flex-direction: column;
       gap: 16px;
       min-height: 380px;
-      text-align: left;
     }
 
     .pickup-view.visible {
@@ -1027,7 +1030,6 @@
       border: 1.5px solid var(--accent-pink);
       border-radius: 10px;
       padding: 12px 16px;
-      text-align: left;
     }
 
     .pickup-banner-title {
@@ -1048,7 +1050,7 @@
       align-items: start;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 920px) {
       .pickup-grid {
         grid-template-columns: 1fr;
       }
@@ -1064,7 +1066,6 @@
       border-radius: 16px;
       padding: 18px 16px;
       box-shadow: var(--shadow);
-      text-align: left;
     }
 
     body.cafe-general-mode .pickup-card {
@@ -1119,13 +1120,12 @@
 
     .pickup-body {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 700;
       line-height: 1.58;
       color: #ffffff;
       white-space: pre-wrap;
       word-break: break-word;
-      text-align: left;
     }
 
     .pickup-stats {
@@ -1137,7 +1137,6 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink-muted);
-      text-align: left;
     }
 
     .pickup-dialogue-box {
@@ -1146,7 +1145,6 @@
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--line);
-      text-align: left;
     }
 
     .pickup-dialogue-head {
@@ -1174,7 +1172,6 @@
       font-size: 0.74rem;
       color: var(--ink-muted);
       padding: 4px 2px;
-      text-align: left;
     }
 
     .pickup-msg {
@@ -1187,7 +1184,6 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      text-align: left;
     }
 
     .pickup-msg.is-question {
@@ -1207,7 +1203,6 @@
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
-      text-align: left;
     }
 
     .pickup-chat-form {
@@ -1227,7 +1222,6 @@
       font-size: 14px;
       color: var(--ink);
       background: var(--bg-page);
-      text-align: left;
     }
 
     .pickup-chat-input:focus {
@@ -1243,15 +1237,14 @@
       white-space: nowrap;
     }
 
-    /* ランキング表示 */
+    /* ランキングビュー */
     .ranking-view {
       position: relative;
       z-index: 2;
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       min-height: 360px;
-      text-align: left;
     }
 
     .ranking-view.visible {
@@ -1267,8 +1260,7 @@
       background: var(--bg-card);
       border: 1.5px solid var(--accent-amber);
       border-radius: 10px;
-      padding: 10px 14px;
-      text-align: left;
+      padding: 12px 16px;
     }
 
     body.cafe-general-mode .ranking-banner {
@@ -1277,10 +1269,9 @@
     }
 
     .ranking-banner-title {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--accent-amber);
-      text-align: left;
     }
 
     body.cafe-general-mode .ranking-banner-title {
@@ -1290,26 +1281,34 @@
     .ranking-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      text-align: left;
+      gap: 12px;
     }
 
     .rank-card {
       display: grid;
-      grid-template-columns: 68px minmax(0, 1fr) auto;
-      align-items: start;
-      gap: 12px;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 14px;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       box-shadow: var(--shadow-sm);
-      text-align: left;
     }
 
     body.cafe-general-mode .rank-card {
       background: #0b1c1b;
       border-color: rgba(45, 212, 191, 0.3);
+    }
+
+    @media (max-width: 640px) {
+      .rank-card {
+        grid-template-columns: 62px 1fr;
+      }
+      .rank-score-box {
+        grid-column: 1 / -1;
+        justify-self: end;
+      }
     }
 
     .rank-card.rank-1 {
@@ -1336,14 +1335,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       border: 1.5px solid var(--line);
       background: var(--bg-card);
       color: var(--ink);
-      white-space: nowrap;
     }
 
     .rank-1 .rank-badge {
@@ -1372,76 +1370,42 @@
 
     .rank-main {
       min-width: 0;
-      text-align: left;
     }
 
     .rank-meta {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: var(--ink-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-start;
       gap: 6px;
-      text-align: left;
     }
 
     .rank-body {
       margin: 0;
       font-size: 0.92rem;
       font-weight: 500;
-      line-height: 1.62;
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
-      overflow-wrap: anywhere;
-      text-align: left;
     }
 
     .rank-score-box {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--accent-orange);
       background: rgba(255, 166, 87, 0.14);
       color: var(--accent-orange);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    @media (max-width: 640px) {
-      .rank-card {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 12px;
-      }
-      .rank-card .rank-badge,
-      .rank-card .rank-score-box {
-        display: none;
-      }
-      .rank-mobile-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        width: 100%;
-      }
-      .rank-mobile-top .rank-badge,
-      .rank-mobile-top .rank-score-box {
-        display: inline-flex;
-      }
-    }
-
-    @media (min-width: 641px) {
-      .rank-mobile-top {
-        display: none;
-      }
-    }
-
+    /* ニックネーム色付けバッジ */
     .nick-badge {
       display: inline-block;
       padding: 1px 7px;
@@ -1450,7 +1414,6 @@
       font-weight: 700;
       border: 1px solid currentColor;
       line-height: 1.45;
-      white-space: nowrap;
     }
 
     .nick-badge.nick-anon {
@@ -1490,49 +1453,29 @@
       background: rgba(63, 185, 80, 0.14);
     }
 
-    /* ボード専用ビューポート（ボード全体のみを拡大・縮小し、画面外の要素もスクロールで全体確認） */
+    /* ステージ外枠：画面内に収めつつ、多い場合ははみ出しも許容 */
     .board-viewport {
       position: relative;
       z-index: 2;
       width: 100%;
-      height: 68vh;
-      min-height: 440px;
-      max-height: 820px;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      background: rgba(8, 12, 18, 0.68);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
-      text-align: left;
-    }
-
-    body.cafe-general-mode .board-viewport {
-      border-color: rgba(45, 212, 191, 0.35);
-      background: rgba(6, 18, 17, 0.72);
+      overflow: visible;
+      border-radius: 0;
     }
 
     .board-viewport.hidden {
       display: none;
     }
 
-    /* スクロール領域サイズを作るラッパー（ズーム倍率に応じて幅・高さを拡張） */
-    .board-canvas-sizer {
-      position: relative;
-      min-width: 100%;
-      min-height: 100%;
-      text-align: left;
-    }
-
-    /* ズーム対象となるボード本体 */
+    /* 画面内に集まるステージ */
     .board-stage {
       position: relative;
-      width: 1200px;
-      min-height: 460px;
-      transform-origin: 0 0;
+      width: 100%;
+      height: 62vh;
+      min-height: 440px;
+      max-height: 760px;
       border-radius: 0;
       overflow: visible;
-      text-align: left;
+      touch-action: pan-x pan-y;
     }
 
     .bubble-item {
@@ -1542,17 +1485,34 @@
       border-radius: 14px;
       box-shadow: var(--shadow);
       padding: 11px 13px 13px;
-      cursor: default;
-      text-align: left;
-      transition: width 0.25s ease,
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      will-change: left, top, transform;
+      transition: left 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
+                  top 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
+                  width 0.35s ease,
                   box-shadow 0.25s ease,
                   border-color 0.25s ease,
                   background-color 0.25s ease;
     }
 
+    /* 先生モード以外で固定されている状態（動かせない） */
+    .bubble-item.position-locked {
+      cursor: default;
+      border-style: dashed;
+      border-color: rgba(188, 140, 255, 0.65);
+    }
+
     body.cafe-general-mode .bubble-item {
       background: rgba(10, 26, 25, 0.95);
       border-color: rgba(45, 212, 191, 0.36);
+    }
+
+    body.cafe-general-mode .bubble-item.position-locked {
+      border-style: dashed;
+      border-color: rgba(94, 234, 212, 0.72);
     }
 
     body.theme-bg-mode:not(.cafe-general-mode) .bubble-item {
@@ -1565,12 +1525,33 @@
       border-color: rgba(94, 234, 212, 0.42);
     }
 
+    .bubble-item.dragging-local {
+      cursor: grabbing;
+      z-index: 95 !important;
+      transition: none !important;
+      transform: scale(1.03) rotate(-1deg);
+      border-color: var(--accent-cyan);
+      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.92);
+    }
+
+    body.cafe-general-mode .bubble-item.dragging-local {
+      border-color: var(--accent-cafe);
+    }
+
+    .bubble-item.dragging-remote {
+      z-index: 85 !important;
+      transition: left 0.08s linear, top 0.08s linear !important;
+      transform: scale(1.02) rotate(0.8deg);
+      border-color: var(--accent-purple);
+    }
+
     .bubble-item.answered {
       background: rgba(11, 14, 20, 0.85);
       border-color: #1f2631;
       opacity: 0.72;
     }
 
+    /* 新着コメントの注目バッジ＆枠強調 */
     .bubble-item.fresh-highlight {
       border-color: var(--accent-pink) !important;
       box-shadow: 0 0 24px rgba(255, 155, 206, 0.55), var(--shadow) !important;
@@ -1594,6 +1575,7 @@
       50% { transform: scale(1.08); }
     }
 
+    /* 控えめで上品にずっと光り続ける演出 */
     .bubble-item.glow-lv1::after,
     .bubble-item.glow-lv2::after,
     .bubble-item.glow-lv3::after,
@@ -1964,7 +1946,6 @@
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
-      text-align: left;
     }
 
     .bubble-item.glow-lv3 .bubble-body,
@@ -1974,6 +1955,7 @@
       color: #ffffff;
     }
 
+    /* 届いた質問一覧 */
     .followup-list {
       margin: 0 0 8px;
       padding: 6px 8px;
@@ -1983,7 +1965,6 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      text-align: left;
     }
 
     .followup-list.empty {
@@ -1998,7 +1979,6 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 4px;
-      text-align: left;
     }
 
     .followup-label {
@@ -2011,6 +1991,7 @@
       word-break: break-word;
     }
 
+    /* 追加質問入力ボックス */
     .followup-box {
       display: none;
       margin-top: 8px;
@@ -2033,7 +2014,6 @@
       font-size: 14px;
       color: var(--ink);
       background: var(--bg-page);
-      text-align: left;
     }
 
     .followup-input:focus {
@@ -2204,6 +2184,7 @@
       font-size: 0.86rem;
     }
 
+    /* モーダル */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2288,6 +2269,7 @@
   <div id="floatAnnounceLayer" class="float-announce-layer" aria-live="polite"></div>
 
   <div id="appShell" class="app-shell">
+    <!-- ルーム選択画面 -->
     <section id="lobbyView" class="lobby-view" aria-label="ルーム選択">
       <div class="terminal-bar">
         <span class="terminal-dots" aria-hidden="true">
@@ -2322,6 +2304,7 @@
       <div id="lobbyStatus" class="lobby-status" role="status" aria-live="polite"></div>
     </section>
 
+    <!-- ルーム内画面 -->
     <div id="workspaceView" class="workspace-view hidden">
       <header id="topbar" class="topbar">
         <div class="brand-block">
@@ -2329,10 +2312,11 @@
             PopQ
             <span id="currentRoomPill" class="room-pill">おうりん（だいがく）</span>
             <span id="modeIndicator" class="mode-indicator">コメント・質問ボード</span>
+            <span id="lockPill" class="lock-pill">位置固定中</span>
             <span id="closedPill" class="closed-pill">締め切り中</span>
             <span id="syncBadge" class="sync-badge">接続準備中</span>
           </h1>
-          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ（ボードのズーム＆全体確認対応）</p>
+          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ</p>
         </div>
 
         <div class="controls-row">
@@ -2371,20 +2355,13 @@
         <section id="boardPanel" class="board-panel" aria-label="掲示板">
           <div class="feed-header">
             <h2 id="feedHeading" class="feed-heading">掲示板</h2>
-            <div class="feed-header-right">
-              <div id="boardZoomBar" class="board-zoom-bar" aria-label="ボードズーム操作">
-                <button id="zoomOutBtn" class="zoom-btn" type="button" title="ボードを縮小">−</button>
-                <span id="zoomLabel" class="zoom-label">100%</span>
-                <button id="zoomInBtn" class="zoom-btn" type="button" title="ボードを拡大">＋</button>
-                <button id="zoomFitBtn" class="zoom-btn" type="button" title="ボード全体を表示">全体</button>
-              </div>
-              <div id="feedMeta" class="feed-meta">0件</div>
-            </div>
+            <div id="feedMeta" class="feed-meta">0件</div>
           </div>
 
           <div id="teacherBar" class="teacher-bar">
-            <span id="teacherBarLabel">先生モード：締め切り・上位ピックアップ・ランキング・削除ができます</span>
+            <span id="teacherBarLabel">先生モード：コメント固定（先生のみ移動可）・締め切り・上位ピックアップ・ランキング・削除ができます</span>
             <div class="teacher-controls">
+              <button id="toggleLockBtn" class="btn btn-sm btn-lock" type="button">コメントを固定する</button>
               <button id="toggleCloseBtn" class="btn btn-sm btn-warn" type="button">締め切る</button>
               <button id="togglePickupBtn" class="btn btn-sm btn-pickup" type="button">上位ピックアップ（対話モード）</button>
               <button id="toggleRankingBtn" class="btn btn-sm btn-rank" type="button">ランキング表示</button>
@@ -2392,6 +2369,7 @@
             </div>
           </div>
 
+          <!-- 上位ピックアップ（対話モード） -->
           <div id="pickupView" class="pickup-view" aria-label="上位ピックアップ">
             <div class="pickup-banner">
               <div>
@@ -2403,6 +2381,7 @@
             <div id="pickupGrid" class="pickup-grid"></div>
           </div>
 
+          <!-- ランキング表示 -->
           <div id="rankingView" class="ranking-view" aria-label="ランキング">
             <div class="ranking-banner">
               <span id="rankingBannerTitle" class="ranking-banner-title">投票数ランキング</span>
@@ -2412,15 +2391,14 @@
           </div>
 
           <div id="boardViewport" class="board-viewport">
-            <div id="boardCanvasSizer" class="board-canvas-sizer">
-              <div id="boardStage" class="board-stage"></div>
-            </div>
+            <div id="boardStage" class="board-stage"></div>
           </div>
         </section>
       </main>
     </div>
   </div>
 
+  <!-- QRコード表示モーダル -->
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-card">
       <h2 id="qrModalTitle" class="modal-title">アクセス用QRコード</h2>
@@ -2450,6 +2428,7 @@
 
     // =========================================================================
     // 【ここにご自身の firebaseConfig を貼り付けてください】
+    // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
@@ -2486,13 +2465,6 @@
       "哲学カフェ（一般）_テーマ": "哲学カフェ（一般）"
     };
 
-    const SHARED_STAGE_WIDTH = 1200;
-    const SHARED_BASE_CARD_WIDTH = 250;
-    const MIN_GAP_X = 20;
-    const MIN_GAP_Y = 20;
-    const MIN_BOARD_ZOOM = 0.25;
-    const MAX_BOARD_ZOOM = 2.5;
-
     const SINGLE_VOTE_STORAGE_KEY = "popq_single_voted_post_id_v1";
 
     function loadSingleVotedIdFromStorage() {
@@ -2518,7 +2490,8 @@
     const clientId = "c_" + Math.random().toString(36).slice(2, 9);
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
-    const roomViewStore = new Map();
+    const roomLockedStore = new Map();
+    const customOffsetsStore = new Map();
     const openFollowUpIds = new Set();
     const pickupDraftStore = new Map();
     let currentRoom = null;
@@ -2529,13 +2502,9 @@
     const knownPostIds = new Set();
     const slamPlayedIds = new Set();
     const freshPostUntilMap = new Map();
+    const activeLocalDrags = new Map();
     const cardElements = new Map();
-
-    // ボード専用ズーム＆パン状態
-    let boardZoom = 1.0;
-    let boardLogicalHeight = 460;
-    let activeBoardPan = null;
-    let activePinchState = null;
+    let lastDragPushAt = 0;
 
     let db = null;
     let firestoreEnabled = false;
@@ -2554,6 +2523,7 @@
     const backToLobbyBtn = document.getElementById("backToLobbyBtn");
     const currentRoomPill = document.getElementById("currentRoomPill");
     const modeIndicator = document.getElementById("modeIndicator");
+    const lockPill = document.getElementById("lockPill");
     const closedPill = document.getElementById("closedPill");
     const closedNotice = document.getElementById("closedNotice");
     const brandSub = document.getElementById("brandSub");
@@ -2566,13 +2536,7 @@
     const bodyInput = document.getElementById("bodyInput");
     const statusLine = document.getElementById("statusLine");
     const boardPanel = document.getElementById("boardPanel");
-    const boardZoomBar = document.getElementById("boardZoomBar");
-    const zoomOutBtn = document.getElementById("zoomOutBtn");
-    const zoomLabel = document.getElementById("zoomLabel");
-    const zoomInBtn = document.getElementById("zoomInBtn");
-    const zoomFitBtn = document.getElementById("zoomFitBtn");
     const boardViewport = document.getElementById("boardViewport");
-    const boardCanvasSizer = document.getElementById("boardCanvasSizer");
     const boardStage = document.getElementById("boardStage");
     const pickupView = document.getElementById("pickupView");
     const pickupBannerTitle = document.getElementById("pickupBannerTitle");
@@ -2587,6 +2551,7 @@
     const teacherToggleBtn = document.getElementById("teacherToggleBtn");
     const teacherBar = document.getElementById("teacherBar");
     const teacherBarLabel = document.getElementById("teacherBarLabel");
+    const toggleLockBtn = document.getElementById("toggleLockBtn");
     const toggleCloseBtn = document.getElementById("toggleCloseBtn");
     const togglePickupBtn = document.getElementById("togglePickupBtn");
     const toggleRankingBtn = document.getElementById("toggleRankingBtn");
@@ -2628,6 +2593,11 @@
     function isRoomClosed() {
       if (!currentRoom) return false;
       return Boolean(roomClosedStore.get(currentRoom));
+    }
+
+    function isPositionsLocked() {
+      if (!currentRoom) return false;
+      return Boolean(roomLockedStore.get(currentRoom));
     }
 
     function isConfigReady(cfg) {
@@ -2710,47 +2680,6 @@
       return typeof until === "number" && until > Date.now();
     }
 
-    // ボード全体のスケールとスクロール領域を更新
-    function applyBoardZoom(nextZoom, anchorClientX, anchorClientY) {
-      const clamped = Math.max(MIN_BOARD_ZOOM, Math.min(MAX_BOARD_ZOOM, Number(nextZoom.toFixed(2))));
-      const prevZoom = boardZoom;
-      const vpRect = boardViewport.getBoundingClientRect();
-      const focusX = typeof anchorClientX === "number" ? (anchorClientX - vpRect.left + boardViewport.scrollLeft) : (boardViewport.scrollLeft + vpRect.width / 2);
-      const focusY = typeof anchorClientY === "number" ? (anchorClientY - vpRect.top + boardViewport.scrollTop) : (boardViewport.scrollTop + vpRect.height / 2);
-
-      boardZoom = clamped;
-      boardStage.style.transform = "scale(" + boardZoom + ")";
-
-      const scaledW = Math.ceil(SHARED_STAGE_WIDTH * boardZoom);
-      const scaledH = Math.ceil(boardLogicalHeight * boardZoom);
-      boardCanvasSizer.style.width = Math.max(scaledW, boardViewport.clientWidth) + "px";
-      boardCanvasSizer.style.height = Math.max(scaledH, boardViewport.clientHeight) + "px";
-      zoomLabel.textContent = Math.round(boardZoom * 100) + "%";
-
-      if (prevZoom > 0 && typeof anchorClientX === "number" && typeof anchorClientY === "number") {
-        const ratio = boardZoom / prevZoom;
-        boardViewport.scrollLeft = Math.max(0, focusX * ratio - (anchorClientX - vpRect.left));
-        boardViewport.scrollTop = Math.max(0, focusY * ratio - (anchorClientY - vpRect.top));
-      }
-    }
-
-    function fitWholeBoardToViewport() {
-      const vpW = Math.max(240, boardViewport.clientWidth - 12);
-      const vpH = Math.max(240, boardViewport.clientHeight - 12);
-      const fitW = vpW / SHARED_STAGE_WIDTH;
-      const fitH = vpH / Math.max(460, boardLogicalHeight);
-      const target = Math.max(MIN_BOARD_ZOOM, Math.min(1.0, Math.min(fitW, fitH)));
-      boardZoom = Number(target.toFixed(2));
-      boardStage.style.transform = "scale(" + boardZoom + ")";
-      const scaledW = Math.ceil(SHARED_STAGE_WIDTH * boardZoom);
-      const scaledH = Math.ceil(boardLogicalHeight * boardZoom);
-      boardCanvasSizer.style.width = Math.max(scaledW, boardViewport.clientWidth) + "px";
-      boardCanvasSizer.style.height = Math.max(scaledH, boardViewport.clientHeight) + "px";
-      zoomLabel.textContent = Math.round(boardZoom * 100) + "%";
-      boardViewport.scrollLeft = 0;
-      boardViewport.scrollTop = 0;
-    }
-
     function updateSyncBadgeText() {
       if (!isConfigReady(firebaseConfig)) {
         syncBadge.textContent = "ローカル動作（未接続）";
@@ -2802,6 +2731,14 @@
       }
     }
 
+    function applyLockStateUI() {
+      const locked = isPositionsLocked();
+      lockPill.classList.toggle("visible", locked);
+      lockPill.textContent = locked ? (teacherMode ? "位置固定中（先生のみ移動可）" : "位置固定中") : "";
+      toggleLockBtn.classList.toggle("active", locked);
+      toggleLockBtn.textContent = locked ? "固定を解除する" : "コメントを固定する";
+    }
+
     function applyClosedStateUI() {
       const closed = isRoomClosed();
       closedPill.classList.toggle("visible", closed);
@@ -2826,7 +2763,6 @@
       rankingView.classList.toggle("visible", isRanking);
       pickupView.classList.toggle("visible", isPickup);
       boardViewport.classList.toggle("hidden", isFramed);
-      boardZoomBar.classList.toggle("hidden", isFramed);
       boardPanel.classList.toggle("framed-mode", isFramed);
 
       toggleRankingBtn.classList.toggle("active", isRanking);
@@ -2836,36 +2772,9 @@
       togglePickupBtn.textContent = isPickup ? "掲示板に戻る" : "上位ピックアップ（対話モード）";
     }
 
-    async function setRoomActiveView(nextView, syncToRemote) {
-      if (!currentRoom) return;
-      const validView = (nextView === "ranking" || nextView === "pickup") ? nextView : "board";
-      activeOverlayView = validView;
-      roomViewStore.set(currentRoom, validView);
-      applyOverlayViewUI();
-      render(null, null);
-
-      if (syncToRemote && teacherMode && firestoreEnabled && db) {
-        try {
-          await setDoc(
-            getRoomMetaDocRef(currentRoom),
-            {
-              activeView: validView,
-              viewUpdatedBy: clientId,
-              viewUpdatedAt: Date.now()
-            },
-            { merge: true }
-          );
-        } catch (err) {
-          console.error("Failed to sync activeView:", err);
-        }
-      }
-    }
-
     function showLobby() {
       currentRoom = null;
       activeOverlayView = "board";
-      activeBoardPan = null;
-      activePinchState = null;
       document.body.classList.remove("theme-bg-mode", "cafe-general-mode");
       boardPanel.classList.remove("framed-mode");
       if (unsubscribeRoom) {
@@ -2884,9 +2793,7 @@
     function enterRoom(roomName) {
       if (!VALID_ROOMS.includes(roomName)) return;
       currentRoom = roomName;
-      activeOverlayView = roomViewStore.get(roomName) || "board";
-      activeBoardPan = null;
-      activePinchState = null;
+      activeOverlayView = "board";
 
       const displayName = getDisplayRoomName(roomName);
       const subTheme = isSubThemeRoom();
@@ -2908,7 +2815,7 @@
       feedHeading.classList.toggle("theme-mode", themeMode);
 
       teacherToggleBtn.textContent = modModeLabel;
-      teacherBarLabel.textContent = modModeLabel + "：締め切り・上位ピックアップ・ランキング・削除ができます";
+      teacherBarLabel.textContent = modModeLabel + "：コメント固定（先生のみ移動可）・締め切り・上位ピックアップ・ランキング・削除ができます";
 
       modeIndicator.classList.toggle("cafe-general", cafeGeneral);
       modeIndicator.classList.toggle("theme-mode", themeMode);
@@ -2938,23 +2845,23 @@
       }
 
       if (roomName === "哲学カフェ（一般）_テーマ") {
-        brandSub.textContent = "【テーマ投稿・投票ボード】ボード全体をズーム・スクロールして画面外も確認できます";
+        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマや、対話で話したいテーマを投稿して投票してください";
         panelTitle.textContent = "哲学テーマを投稿する";
         bodyLabel.textContent = "哲学テーマ";
         bodyInput.placeholder = "【テーマ投稿欄】例：なぜ人はみんなでご飯を食べるのか？／正義って誰が決めるの？";
-        feedHeading.textContent = "◆ " + displayName + "（ボードズーム可）";
+        feedHeading.textContent = "◆ " + displayName + "（投票ボード）";
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (subTheme) {
-        brandSub.textContent = "【テーマ投稿・投票ボード】ボード全体をズーム・スクロールして画面外も確認できます";
+        brandSub.textContent = "【テーマ投稿・投票ボード】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
         panelTitle.textContent = "テーマを投稿する";
         bodyLabel.textContent = "哲学対話のテーマ";
         bodyInput.placeholder = "【テーマ投稿欄】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
-        feedHeading.textContent = "◆ " + displayName + "（ボードズーム可）";
+        feedHeading.textContent = "◆ " + displayName + "（投票ボード）";
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (roomName === "哲学カフェ（一般）") {
-        brandSub.textContent = "【考えたこと・疑問ボード】ボード全体をズーム・スクロールして画面外のコメントも確認できます";
+        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "考えたこと・疑問に思ったこと";
         bodyInput.placeholder = "【考えたこと・疑問欄】考えたこと、疑問に思ったことを書いてください（例：なぜ人はみんなでご飯を食べるのか？）";
@@ -2962,7 +2869,7 @@
         rankingBannerTitle.textContent = displayName + " ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 注目ピックアップ（上位3件）";
       } else {
-        brandSub.textContent = "【コメント・質問ボード】ボード全体をズーム・スクロールして画面外のコメントも確認できます";
+        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "コメント・質問内容";
         bodyInput.placeholder = "【コメント・質問欄】コメント、質問があったらどうぞ";
@@ -2971,6 +2878,7 @@
         pickupBannerTitle.textContent = "★ " + displayName + " 注目ピックアップ（上位3件）";
       }
 
+      applyLockStateUI();
       applyClosedStateUI();
       applyOverlayViewUI();
       statusLine.textContent = "";
@@ -2982,9 +2890,6 @@
       } else {
         render(null, null);
       }
-      requestAnimationFrame(function () {
-        applyBoardZoom(1.0);
-      });
     }
 
     function getShareUrl() {
@@ -3033,16 +2938,9 @@
           if (currentRoom !== roomName) return;
           const metaData = docSnap.exists() ? (docSnap.data() || {}) : {};
           roomClosedStore.set(roomName, Boolean(metaData.closed));
-
-          if (metaData.activeView && ["board", "ranking", "pickup"].includes(metaData.activeView)) {
-            roomViewStore.set(roomName, metaData.activeView);
-            if (metaData.viewUpdatedBy !== clientId) {
-              activeOverlayView = metaData.activeView;
-            }
-          }
-
+          roomLockedStore.set(roomName, Boolean(metaData.positionsLocked));
+          applyLockStateUI();
           applyClosedStateUI();
-          applyOverlayViewUI();
           render(null, null);
         },
         function (err) {
@@ -3070,7 +2968,12 @@
               followUps: Array.isArray(data.followUps) ? data.followUps : [],
               dialogues: Array.isArray(data.dialogues) ? data.dialogues : [],
               answered: Boolean(data.answered),
-              createdAt: Number(data.createdAt) || Date.now()
+              createdAt: Number(data.createdAt) || Date.now(),
+              dragRatioX: typeof data.dragRatioX === "number" ? data.dragRatioX : null,
+              dragRatioY: typeof data.dragRatioY === "number" ? data.dragRatioY : null,
+              dragBy: data.dragBy || null,
+              pinnedOffsetX: typeof data.pinnedOffsetX === "number" ? data.pinnedOffsetX : 0,
+              pinnedOffsetY: typeof data.pinnedOffsetY === "number" ? data.pinnedOffsetY : 0
             };
             nextPosts.push(post);
 
@@ -3426,17 +3329,6 @@
         else if (rankNum === 2) row.classList.add("rank-2");
         else if (rankNum === 3) row.classList.add("rank-3");
 
-        const mobileTop = document.createElement("div");
-        mobileTop.className = "rank-mobile-top";
-        const mBadge = document.createElement("div");
-        mBadge.className = "rank-badge";
-        mBadge.textContent = rankNum + "位";
-        const mScore = document.createElement("div");
-        mScore.className = "rank-score-box";
-        mScore.textContent = post.wakaru + " " + unitLabel;
-        mobileTop.appendChild(mBadge);
-        mobileTop.appendChild(mScore);
-
         const badge = document.createElement("div");
         badge.className = "rank-badge";
         badge.textContent = rankNum + "位";
@@ -3466,7 +3358,6 @@
         scoreBox.className = "rank-score-box";
         scoreBox.textContent = post.wakaru + " " + unitLabel;
 
-        row.appendChild(mobileTop);
         row.appendChild(badge);
         row.appendChild(main);
         row.appendChild(scoreBox);
@@ -3475,100 +3366,214 @@
     }
 
     function getStageDimensions() {
-      return {
-        stageW: SHARED_STAGE_WIDTH,
-        stageH: Math.max(boardLogicalHeight || 460, 460),
-        cardW: SHARED_BASE_CARD_WIDTH
-      };
+      const stageW = Math.max(boardStage.clientWidth || boardViewport.clientWidth || 320, 280);
+      const stageH = Math.max(boardStage.clientHeight || 480, 420);
+      const cardW = stageW < 540
+        ? Math.max(180, stageW - 36)
+        : Math.max(210, Math.min(265, Math.floor((stageW - 48) / 3)));
+      return { stageW: stageW, stageH: stageH, cardW: cardW };
     }
 
     function getGrownCardWidth(baseW, post, maxEng) {
       const eng = getTotalEngagement(post);
       if (eng <= 0 || maxEng <= 0) return baseW;
       const ratio = Math.min(1, eng / Math.max(4, maxEng));
-      return Math.round(baseW + ratio * 28);
+      return Math.round(baseW + ratio * 36);
     }
 
-    function rectsOverlap(a, b, gapX, gapY) {
-      return (
-        a.x < b.x + b.w + gapX &&
-        a.x + a.w + gapX > b.x &&
-        a.y < b.y + b.h + gapY &&
-        a.y + a.h + gapY > b.y
-      );
-    }
-
-    function computeAutoLayout(items, sizesMap, widthsMap, dims) {
+    function computeCenterGatheredLayout(items, sizesMap, widthsMap, newPostId) {
+      const dims = getStageDimensions();
       const stageW = dims.stageW;
-      const padX = 16;
-      const padY = 16;
-      const gapX = MIN_GAP_X;
-      const gapY = MIN_GAP_Y;
+      const stageH = dims.stageH;
 
-      const usableW = stageW - padX * 2;
-      const avgW = dims.cardW;
-      const cols = Math.max(1, Math.floor((usableW + gapX) / (avgW + gapX)));
-      const colBottoms = new Array(cols).fill(padY);
+      const maxEng = items.reduce(function (m, it) {
+        return Math.max(m, getTotalEngagement(it));
+      }, 0);
 
-      const nodes = items.map(function (post, idx) {
+      const cx = stageW / 2;
+      const cy = stageH * 0.45;
+      const resultMap = new Map();
+
+      let spotlightId = newPostId || null;
+      if (!spotlightId && items.length > 0) {
+        let newest = items[0];
+        items.forEach(function (it) {
+          if ((it.createdAt || 0) > (newest.createdAt || 0)) {
+            newest = it;
+          }
+        });
+        if (Date.now() - (newest.createdAt || 0) < 15000) {
+          spotlightId = newest.id;
+        }
+      }
+
+      const total = items.length;
+      items.forEach(function (post, idx) {
         const w = widthsMap.get(post.id) || dims.cardW;
         const h = sizesMap.get(post.id) || 136;
 
-        let col = 0;
-        for (let c = 1; c < cols; c++) {
-          if (colBottoms[c] < colBottoms[col]) {
-            col = c;
-          }
-        }
-        const colStep = (usableW + gapX) / cols;
-        const slotLeft = padX + col * colStep;
-        const baseX = Math.max(padX, Math.min(stageW - padX - w, slotLeft));
-        const baseY = colBottoms[col];
-        colBottoms[col] = baseY + h + gapY;
+        // 先生が動かした同期オフセットとローカルオフセットを合算
+        const localOff = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
+        const offX = (post.pinnedOffsetX || 0) + localOff.dx;
+        const offY = (post.pinnedOffsetY || 0) + localOff.dy;
 
-        return {
-          id: post.id,
-          idx: idx,
+        if (post.id === spotlightId) {
+          const spotCx = cx + offX;
+          const spotCy = Math.max(h * 0.55 + 8, stageH * 0.34 + offY);
+          resultMap.set(post.id, {
+            x: spotCx - w / 2,
+            y: spotCy - h / 2,
+            w: w,
+            h: h,
+            z: 82
+          });
+          return;
+        }
+
+        const eng = getTotalEngagement(post);
+        const voteRatio = maxEng > 0 ? Math.max(0, Math.min(1, eng / maxEng)) : 0;
+        const rankFactor = total > 1 ? 1 - idx / (total - 1) : 1;
+        const pullToCenter = Math.min(1, voteRatio * 0.72 + rankFactor * 0.28);
+
+        const angle = idx * 2.39996323 + (hashStringToUnit(post.id + "_a") - 0.5) * 0.35;
+        const spreadScale = Math.min(1.55, 0.72 + Math.sqrt(Math.max(1, total)) * 0.16);
+        const radiusScale = Math.max(0.14, (1 - pullToCenter * 0.72) * spreadScale * (0.82 + hashStringToUnit(post.id + "_r") * 0.34));
+
+        const baseRx = Math.max(70, (stageW - w) * 0.36);
+        const baseRy = Math.max(65, (stageH - h) * 0.34);
+
+        const targetCx = cx + Math.cos(angle) * baseRx * radiusScale + offX;
+        const targetCy = cy + Math.sin(angle) * baseRy * radiusScale + offY;
+
+        resultMap.set(post.id, {
+          x: targetCx - w / 2,
+          y: targetCy - h / 2,
           w: w,
           h: h,
-          x: baseX,
-          y: baseY
-        };
+          z: idx === 0 && eng > 0 ? 45 : Math.max(8, 35 - idx)
+        });
       });
 
-      for (let pass = 0; pass < 80; pass++) {
-        let movedAny = false;
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const a = nodes[i];
-            const b = nodes[j];
-            if (!rectsOverlap(a, b, gapX, gapY)) continue;
-            const pushDown = (a.y + a.h + gapY) - b.y;
-            if (pushDown > 0) {
-              b.y += pushDown;
-              movedAny = true;
+      return resultMap;
+    }
+
+    async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
+      if (!firestoreEnabled || !db || !currentRoom) return;
+      try {
+        const docRef = doc(db, "popq_rooms", currentRoom, "posts", postId);
+        await updateDoc(docRef, {
+          dragRatioX: isDragging ? ratioX : null,
+          dragRatioY: isDragging ? ratioY : null,
+          dragBy: isDragging ? clientId : null
+        });
+      } catch (_err) {
+      }
+    }
+
+    function attachPointerDrag(card, post) {
+      card.addEventListener("pointerdown", function (e) {
+        // 固定ONのときは、先生モードONの人だけが動かせる
+        if (isPositionsLocked() && !teacherMode) return;
+        if (e.target.closest("button") || e.target.closest("input") || e.target.closest("textarea")) {
+          return;
+        }
+        e.preventDefault();
+        card.setPointerCapture(e.pointerId);
+
+        const startLeft = parseFloat(card.style.left) || 0;
+        const startTop = parseFloat(card.style.top) || 0;
+
+        activeLocalDrags.set(post.id, {
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          origLeft: startLeft,
+          origTop: startTop,
+          currLeft: startLeft,
+          currTop: startTop
+        });
+
+        card.classList.add("dragging-local");
+
+        const stageW = Math.max(boardStage.offsetWidth, 1);
+        const stageH = Math.max(boardStage.offsetHeight, 1);
+        syncDragStateToFirestore(post.id, startLeft / stageW, startTop / stageH, true);
+      });
+
+      card.addEventListener("pointermove", function (e) {
+        if (isPositionsLocked() && !teacherMode) return;
+        const drag = activeLocalDrags.get(post.id);
+        if (!drag || drag.pointerId !== e.pointerId) return;
+
+        const nextLeft = drag.origLeft + (e.clientX - drag.startX);
+        const nextTop = drag.origTop + (e.clientY - drag.startY);
+
+        drag.currLeft = nextLeft;
+        drag.currTop = nextTop;
+        card.style.left = nextLeft + "px";
+        card.style.top = nextTop + "px";
+
+        const stageW = Math.max(boardStage.offsetWidth, 1);
+        const stageH = Math.max(boardStage.offsetHeight, 1);
+        const now = Date.now();
+        if (now - lastDragPushAt >= 75) {
+          lastDragPushAt = now;
+          syncDragStateToFirestore(post.id, nextLeft / stageW, nextTop / stageH, true);
+        }
+      });
+
+      async function endLocalDrag(e) {
+        const drag = activeLocalDrags.get(post.id);
+        if (!drag || drag.pointerId !== e.pointerId) return;
+
+        const deltaX = drag.currLeft - drag.origLeft;
+        const deltaY = drag.currTop - drag.origTop;
+        const currentPost = card._refs.postData;
+        const prevLocal = customOffsetsStore.get(currentPost.id) || { dx: 0, dy: 0 };
+        const nextLocal = {
+          dx: prevLocal.dx + deltaX,
+          dy: prevLocal.dy + deltaY
+        };
+        customOffsetsStore.set(currentPost.id, nextLocal);
+
+        activeLocalDrags.delete(currentPost.id);
+        card.classList.remove("dragging-local");
+        if (card.hasPointerCapture(e.pointerId)) {
+          card.releasePointerCapture(e.pointerId);
+        }
+
+        currentPost.dragRatioX = null;
+        currentPost.dragRatioY = null;
+        currentPost.dragBy = null;
+
+        if (firestoreEnabled && db && currentRoom) {
+          try {
+            const docRef = doc(db, "popq_rooms", currentRoom, "posts", currentPost.id);
+            const payload = {
+              dragRatioX: null,
+              dragRatioY: null,
+              dragBy: null
+            };
+            // 先生モードで動かした位置は、みんなの画面にも反映させる
+            if (teacherMode) {
+              const syncedX = (currentPost.pinnedOffsetX || 0) + nextLocal.dx;
+              const syncedY = (currentPost.pinnedOffsetY || 0) + nextLocal.dy;
+              currentPost.pinnedOffsetX = syncedX;
+              currentPost.pinnedOffsetY = syncedY;
+              customOffsetsStore.set(currentPost.id, { dx: 0, dy: 0 });
+              payload.pinnedOffsetX = syncedX;
+              payload.pinnedOffsetY = syncedY;
             }
+            await updateDoc(docRef, payload);
+          } catch (_err) {
           }
         }
-        if (!movedAny) break;
+
+        render(null, null);
       }
 
-      const resultMap = new Map();
-      let maxBottom = 460;
-      nodes.forEach(function (n) {
-        resultMap.set(n.id, {
-          x: n.x,
-          y: n.y,
-          w: n.w,
-          h: n.h,
-          z: Math.max(10, 42 - n.idx)
-        });
-        if (n.y + n.h + 48 > maxBottom) {
-          maxBottom = n.y + n.h + 48;
-        }
-      });
-
-      return { layoutMap: resultMap, stageMinHeight: maxBottom };
+      card.addEventListener("pointerup", endLocalDrag);
+      card.addEventListener("pointercancel", endLocalDrag);
     }
 
     function createCardElement(post) {
@@ -3864,6 +3869,7 @@
         const list = getLocalPosts(currentRoom);
         const idx = list.findIndex(function (x) { return x.id === currentPost.id; });
         if (idx !== -1) list.splice(idx, 1);
+        customOffsetsStore.delete(currentPost.id);
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
         freshPostUntilMap.delete(currentPost.id);
@@ -3882,101 +3888,17 @@
         }
       });
 
+      attachPointerDrag(card, post);
       return card;
     }
-
-    // =========================================================================
-    // ボード専用ズーム（2本指ピンチ＆ホイール）＆ボード内パン移動
-    // =========================================================================
-    function getTouchDistance(t1, t2) {
-      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-    }
-
-    boardViewport.addEventListener("touchstart", function (e) {
-      if (e.touches.length === 2) {
-        e.preventDefault();
-        activeBoardPan = null;
-        const t1 = e.touches[0];
-        const t2 = e.touches[1];
-        activePinchState = {
-          startDist: Math.max(10, getTouchDistance(t1, t2)),
-          startZoom: boardZoom,
-          midX: (t1.clientX + t2.clientX) / 2,
-          midY: (t1.clientY + t2.clientY) / 2
-        };
-      }
-    }, { passive: false });
-
-    boardViewport.addEventListener("touchmove", function (e) {
-      if (e.touches.length === 2 && activePinchState) {
-        e.preventDefault();
-        const t1 = e.touches[0];
-        const t2 = e.touches[1];
-        const dist = getTouchDistance(t1, t2);
-        const midX = (t1.clientX + t2.clientX) / 2;
-        const midY = (t1.clientY + t2.clientY) / 2;
-        const nextZoom = activePinchState.startZoom * (dist / activePinchState.startDist);
-        applyBoardZoom(nextZoom, midX, midY);
-      }
-    }, { passive: false });
-
-    boardViewport.addEventListener("touchend", function (e) {
-      if (e.touches.length < 2) {
-        activePinchState = null;
-      }
-    });
-
-    boardViewport.addEventListener("wheel", function (e) {
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        const step = e.deltaY < 0 ? 0.1 : -0.1;
-        applyBoardZoom(boardZoom + step, e.clientX, e.clientY);
-      }
-    }, { passive: false });
-
-    boardViewport.addEventListener("pointerdown", function (e) {
-      if (activePinchState) return;
-      if (e.button !== 0 || e.isPrimary === false) return;
-      if (e.target.closest(".bubble-item, button, input, textarea")) return;
-
-      activeBoardPan = {
-        pointerId: e.pointerId,
-        startX: e.clientX,
-        startY: e.clientY,
-        startScrollLeft: boardViewport.scrollLeft,
-        startScrollTop: boardViewport.scrollTop
-      };
-    });
-
-    boardViewport.addEventListener("pointermove", function (e) {
-      if (!activeBoardPan || e.pointerId !== activeBoardPan.pointerId) return;
-      const dx = e.clientX - activeBoardPan.startX;
-      const dy = e.clientY - activeBoardPan.startY;
-      boardViewport.scrollLeft = activeBoardPan.startScrollLeft - dx;
-      boardViewport.scrollTop = activeBoardPan.startScrollTop - dy;
-    });
-
-    function clearBoardPan() {
-      activeBoardPan = null;
-    }
-    boardViewport.addEventListener("pointerup", clearBoardPan);
-    boardViewport.addEventListener("pointercancel", clearBoardPan);
-
-    zoomOutBtn.addEventListener("click", function () {
-      applyBoardZoom(boardZoom - 0.15);
-    });
-    zoomInBtn.addEventListener("click", function () {
-      applyBoardZoom(boardZoom + 0.15);
-    });
-    zoomFitBtn.addEventListener("click", function () {
-      fitWholeBoardToViewport();
-    });
 
     function render(floatingId, slamId) {
       if (!currentRoom) return;
       const items = getSortedPosts();
       const themeMode = isThemeRoom();
       const closed = isRoomClosed();
+      const locked = isPositionsLocked();
+      const canDragThisView = !locked || teacherMode;
       const displayName = getDisplayRoomName(currentRoom);
       feedMeta.textContent = items.length + "件";
 
@@ -3991,15 +3913,12 @@
         if (!visibleIds.has(id)) {
           el.remove();
           cardElements.delete(id);
+          activeLocalDrags.delete(id);
         }
       }
 
       const existingEmpty = boardStage.querySelector(".empty-state");
       if (items.length === 0) {
-        boardLogicalHeight = 460;
-        boardStage.style.minHeight = "460px";
-        boardCanvasSizer.style.width = Math.max(Math.ceil(SHARED_STAGE_WIDTH * boardZoom), boardViewport.clientWidth) + "px";
-        boardCanvasSizer.style.height = Math.max(Math.ceil(460 * boardZoom), boardViewport.clientHeight) + "px";
         const emptyText = currentRoom === "哲学カフェ（一般）_テーマ"
           ? "【テーマ投稿・投票ボード】まだテーマが投稿されていません。「なぜ人はみんなでご飯を食べるのか？」など、普段疑問に思っている哲学テーマを投稿して投票してください。"
           : (isSubThemeRoom()
@@ -4040,13 +3959,15 @@
         const refs = card._refs;
         refs.postData = post;
 
-        const cardW = getGrownCardWidth(dims.cardW, post, maxEng);
-        widthsMap.set(post.id, cardW);
-        card.style.width = cardW + "px";
+        const grownW = getGrownCardWidth(dims.cardW, post, maxEng);
+        widthsMap.set(post.id, grownW);
+        card.style.width = grownW + "px";
 
         const fresh = isFreshPost(post.id);
         refs.newBadge.style.display = fresh ? "inline-block" : "none";
         card.classList.toggle("fresh-highlight", fresh);
+        card.classList.toggle("position-locked", locked && !teacherMode);
+        card.style.cursor = canDragThisView ? "" : "default";
 
         const eng = getTotalEngagement(post);
         const votes = post.wakaru || 0;
@@ -4126,12 +4047,9 @@
         sizesMap.set(post.id, card.offsetHeight || 136);
       });
 
-      const layoutInfo = computeAutoLayout(items, sizesMap, widthsMap, dims);
-      const layoutMap = layoutInfo.layoutMap;
-      boardLogicalHeight = layoutInfo.stageMinHeight;
-      boardStage.style.minHeight = boardLogicalHeight + "px";
-      boardCanvasSizer.style.width = Math.max(Math.ceil(SHARED_STAGE_WIDTH * boardZoom), boardViewport.clientWidth) + "px";
-      boardCanvasSizer.style.height = Math.max(Math.ceil(boardLogicalHeight * boardZoom), boardViewport.clientHeight) + "px";
+      const layoutMap = computeCenterGatheredLayout(items, sizesMap, widthsMap, slamId || floatingId);
+      const stageW = Math.max(boardStage.clientWidth || 1, 1);
+      const stageH = Math.max(boardStage.clientHeight || 1, 1);
 
       items.forEach(function (post) {
         const card = cardElements.get(post.id);
@@ -4153,14 +4071,35 @@
 
         card.style.width = pos.w + "px";
         card.style.zIndex = String(pos.z);
-        card.style.left = pos.x + "px";
-        card.style.top = pos.y + "px";
+
+        const localDrag = activeLocalDrags.get(post.id);
+        const isRemoteDragging =
+          canDragThisView &&
+          !localDrag &&
+          post.dragBy &&
+          post.dragBy !== clientId &&
+          typeof post.dragRatioX === "number" &&
+          typeof post.dragRatioY === "number";
+
+        card.classList.toggle("dragging-remote", Boolean(isRemoteDragging));
+
+        if (localDrag && canDragThisView) {
+          card.style.left = localDrag.currLeft + "px";
+          card.style.top = localDrag.currTop + "px";
+        } else if (isRemoteDragging) {
+          const rx = post.dragRatioX * stageW;
+          const ry = post.dragRatioY * stageH;
+          card.style.left = rx + "px";
+          card.style.top = ry + "px";
+        } else {
+          card.style.left = pos.x + "px";
+          card.style.top = pos.y + "px";
+        }
       });
     }
 
     window.addEventListener("resize", function () {
       if (currentRoom) {
-        applyBoardZoom(boardZoom);
         render(null, null);
       }
     });
@@ -4217,7 +4156,12 @@
         followUps: [],
         dialogues: [],
         answered: false,
-        createdAt: Date.now()
+        createdAt: Date.now(),
+        dragRatioX: null,
+        dragRatioY: null,
+        dragBy: null,
+        pinnedOffsetX: 0,
+        pinnedOffsetY: 0
       };
 
       knownPostIds.add(postId);
@@ -4240,7 +4184,12 @@
             followUps: [],
             dialogues: [],
             answered: false,
-            createdAt: newPost.createdAt
+            createdAt: newPost.createdAt,
+            dragRatioX: null,
+            dragRatioY: null,
+            dragBy: null,
+            pinnedOffsetX: 0,
+            pinnedOffsetY: 0
           });
         } catch (err) {
           console.error("Failed to save post to Firestore:", err);
@@ -4254,11 +4203,36 @@
       teacherToggleBtn.classList.toggle("active", teacherMode);
       teacherBar.classList.toggle("visible", teacherMode);
       if (!teacherMode) {
-        const remoteView = currentRoom ? (roomViewStore.get(currentRoom) || "board") : "board";
-        setRoomActiveView(remoteView, false);
-        return;
+        activeLocalDrags.clear();
+        if (activeOverlayView !== "board") {
+          activeOverlayView = "board";
+          applyOverlayViewUI();
+        }
       }
+      applyLockStateUI();
       render(null, null);
+    });
+
+    toggleLockBtn.addEventListener("click", async function () {
+      if (!currentRoom) return;
+      const nextLocked = !isPositionsLocked();
+      roomLockedStore.set(currentRoom, nextLocked);
+      if (!nextLocked) {
+        activeLocalDrags.clear();
+      }
+      applyLockStateUI();
+      statusLine.textContent = nextLocked
+        ? "コメント位置を固定しました（先生モードのみ移動できます）"
+        : "コメント位置の固定を解除しました（みんな自由に動かせます）";
+      render(null, null);
+
+      if (firestoreEnabled && db) {
+        try {
+          await setDoc(getRoomMetaDocRef(currentRoom), { positionsLocked: nextLocked }, { merge: true });
+        } catch (err) {
+          console.error("Failed to update positionsLocked:", err);
+        }
+      }
     });
 
     toggleCloseBtn.addEventListener("click", async function () {
@@ -4282,29 +4256,34 @@
 
     togglePickupBtn.addEventListener("click", function () {
       if (!currentRoom) return;
-      const nextView = activeOverlayView === "pickup" ? "board" : "pickup";
-      setRoomActiveView(nextView, teacherMode);
+      activeOverlayView = activeOverlayView === "pickup" ? "board" : "pickup";
+      applyOverlayViewUI();
+      render(null, null);
     });
 
     closePickupBtn.addEventListener("click", function () {
-      if (!currentRoom) return;
-      setRoomActiveView("board", teacherMode);
+      activeOverlayView = "board";
+      applyOverlayViewUI();
+      render(null, null);
     });
 
     toggleRankingBtn.addEventListener("click", function () {
       if (!currentRoom) return;
-      const nextView = activeOverlayView === "ranking" ? "board" : "ranking";
-      setRoomActiveView(nextView, teacherMode);
+      activeOverlayView = activeOverlayView === "ranking" ? "board" : "ranking";
+      applyOverlayViewUI();
+      render(null, null);
     });
 
     closeRankingBtn.addEventListener("click", function () {
-      if (!currentRoom) return;
-      setRoomActiveView("board", teacherMode);
+      activeOverlayView = "board";
+      applyOverlayViewUI();
+      render(null, null);
     });
 
     resetRoomBtn.addEventListener("click", async function () {
       if (!currentRoom) return;
       localRoomStore.set(currentRoom, []);
+      customOffsetsStore.clear();
       openFollowUpIds.clear();
       pickupDraftStore.clear();
       freshPostUntilMap.clear();
