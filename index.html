@@ -1465,8 +1465,8 @@
       -webkit-user-select: none;
       touch-action: none;
       will-change: left, top, transform;
-      transition: left 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
-                  top 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+      transition: left 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
+                  top 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
                   width 0.35s ease,
                   box-shadow 0.25s ease,
                   border-color 0.25s ease,
@@ -2454,7 +2454,8 @@
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
     const roomLockedStore = new Map();
-    const customOffsetsStore = new Map();
+    // 各カードの「ステージ上の絶対座標 { x, y }」を保持する
+    const pinnedCoordsStore = new Map();
     const openFollowUpIds = new Set();
     const pickupDraftStore = new Map();
     let currentRoom = null;
@@ -2907,7 +2908,7 @@
           roomClosedStore.set(roomName, Boolean(metaData.closed));
           roomLockedStore.set(roomName, nextLocked);
           if (prevLocked !== nextLocked) {
-            customOffsetsStore.clear();
+            pinnedCoordsStore.clear();
           }
           applyLockStateUI();
           applyClosedStateUI();
@@ -3351,7 +3352,6 @@
       return Math.round(baseW + ratio * 28);
     }
 
-    // 左右（横方向）と上端（y >= padY）がステージ内に収まるようクランプする
     function clampCardPosition(x, y, cardW, stageW, padX, padY) {
       const safeW = Math.max(120, stageW - padX * 2);
       const effectiveCardW = Math.min(cardW, safeW);
@@ -3370,6 +3370,7 @@
       );
     }
 
+    // 固定中：縦横整列グリッド
     function computeGridAlignedLayout(items, sizesMap, dims) {
       const stageW = dims.stageW;
       const gapX = 16;
@@ -3395,15 +3396,10 @@
         const baseX = padX + targetCol * (cellW + gapX);
         const baseY = colHeights[targetCol];
 
-        const localOff = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
-        const clamped = clampCardPosition(
-          baseX + (post.pinnedOffsetX || 0) + localOff.dx,
-          baseY + (post.pinnedOffsetY || 0) + localOff.dy,
-          cellW,
-          stageW,
-          padX,
-          padY
-        );
+        const saved = pinnedCoordsStore.get(post.id);
+        const rawX = saved ? saved.x : baseX + (post.pinnedOffsetX || 0);
+        const rawY = saved ? saved.y : baseY + (post.pinnedOffsetY || 0);
+        const clamped = clampCardPosition(rawX, rawY, cellW, stageW, padX, padY);
 
         resultMap.set(post.id, {
           x: clamped.x,
@@ -3420,6 +3416,7 @@
       return { layoutMap: resultMap, stageMinHeight: maxBottom + 24 };
     }
 
+    // 固定解除時：各カードの座標を保持し、重なるペアがなくなるまで反復して押し出す
     function computeNonOverlappingFreeLayout(items, sizesMap, widthsMap, dims, priorityId) {
       const stageW = dims.stageW;
       const padX = 12;
@@ -3432,12 +3429,9 @@
       const cols = Math.max(1, Math.min(items.length, Math.floor((usableW + gapX) / (avgW + gapX))));
       const colBottoms = new Array(cols).fill(padY);
 
-      const candidates = items.map(function (post, idx) {
+      const nodes = items.map(function (post, idx) {
         const w = Math.min(widthsMap.get(post.id) || dims.cardW, Math.max(120, stageW - padX * 2));
         const h = sizesMap.get(post.id) || 136;
-        const localOff = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
-        const offX = (post.pinnedOffsetX || 0) + localOff.dx;
-        const offY = (post.pinnedOffsetY || 0) + localOff.dy;
 
         let col = 0;
         for (let c = 1; c < cols; c++) {
@@ -3458,96 +3452,128 @@
 
         const colStep = (usableW + gapX) / cols;
         const slotLeft = padX + col * colStep;
-        const maxJitterX = Math.max(0, Math.min(12, (colStep - w) * 0.3));
+        const maxJitterX = Math.max(0, Math.min(10, (colStep - w) * 0.25));
         const jitterX = (hashStringToUnit(post.id + "_jx") - 0.5) * 2 * maxJitterX;
-        const jitterY = (hashStringToUnit(post.id + "_jy") - 0.5) * 6;
+        const jitterY = (hashStringToUnit(post.id + "_jy") - 0.5) * 4;
 
-        const baseClamped = clampCardPosition(slotLeft + jitterX, spanTop + jitterY, w, stageW, padX, padY);
-        const baseX = baseClamped.x;
-        const baseY = baseClamped.y;
-
+        const defaultClamped = clampCardPosition(slotLeft + jitterX, spanTop + jitterY, w, stageW, padX, padY);
         for (let c = col; c < col + colSpan; c++) {
-          colBottoms[c] = Math.max(colBottoms[c], baseY + h + gapY);
+          colBottoms[c] = Math.max(colBottoms[c], defaultClamped.y + h + gapY);
         }
 
-        const hasCustomMove = Math.abs(offX) > 0.5 || Math.abs(offY) > 0.5;
-        const desiredClamped = hasCustomMove
-          ? clampCardPosition(baseX + offX, baseY + offY, w, stageW, padX, padY)
-          : { x: baseX, y: baseY };
+        const saved = pinnedCoordsStore.get(post.id);
+        let initX = defaultClamped.x;
+        let initY = defaultClamped.y;
+        let isUserPinned = false;
+
+        if (saved && typeof saved.x === "number" && typeof saved.y === "number") {
+          initX = saved.x;
+          initY = saved.y;
+          isUserPinned = true;
+        } else if ((post.pinnedOffsetX || 0) !== 0 || (post.pinnedOffsetY || 0) !== 0) {
+          initX = defaultClamped.x + (post.pinnedOffsetX || 0);
+          initY = defaultClamped.y + (post.pinnedOffsetY || 0);
+          isUserPinned = true;
+        }
+
+        const clamped = clampCardPosition(initX, initY, w, stageW, padX, padY);
 
         return {
-          post: post,
+          id: post.id,
           idx: idx,
           w: w,
           h: h,
-          x: desiredClamped.x,
-          y: desiredClamped.y,
-          hasCustomMove: hasCustomMove
+          x: clamped.x,
+          y: clamped.y,
+          isUserPinned: isUserPinned
         };
       });
 
-      const ordered = candidates.slice().sort(function (a, b) {
-        if (priorityId) {
-          if (a.post.id === priorityId && b.post.id !== priorityId) return -1;
-          if (b.post.id === priorityId && a.post.id !== priorityId) return 1;
-        }
-        if (a.hasCustomMove && !b.hasCustomMove) return -1;
-        if (!a.hasCustomMove && b.hasCustomMove) return 1;
-        if (a.y !== b.y) return a.y - b.y;
-        return a.x - b.x;
+      // 優先度（直前に動かしたカード > ユーザーが動かしたカード > 上部カード）順に並べる
+      const orderRank = function (n) {
+        let score = 0;
+        if (priorityId && n.id === priorityId) score += 100000;
+        if (n.isUserPinned) score += 10000;
+        score -= n.y * 2 + n.x * 0.1;
+        return score;
+      };
+
+      const sortedNodes = nodes.slice().sort(function (a, b) {
+        return orderRank(b) - orderRank(a);
       });
 
-      const placed = [];
-      ordered.forEach(function (item) {
-        let pos = clampCardPosition(item.x, item.y, item.w, stageW, padX, padY);
-        let x = pos.x;
-        let y = pos.y;
+      // 全ペアの重なりが完全に消えるまで押し出し処理を反復
+      for (let pass = 0; pass < 80; pass++) {
+        let movedAny = false;
+        for (let i = 0; i < sortedNodes.length; i++) {
+          const cur = sortedNodes[i];
+          const posCur = clampCardPosition(cur.x, cur.y, cur.w, stageW, padX, padY);
+          cur.x = posCur.x;
+          cur.y = posCur.y;
 
-        for (let step = 0; step < 60; step++) {
-          let hit = null;
-          for (let p = 0; p < placed.length; p++) {
-            if (rectsOverlap({ x: x, y: y, w: item.w, h: item.h }, placed[p], gapX, gapY)) {
-              hit = placed[p];
-              break;
+          for (let j = 0; j < sortedNodes.length; j++) {
+            if (i === j) continue;
+            const other = sortedNodes[j];
+            if (!rectsOverlap(cur, other, gapX, gapY)) continue;
+
+            // priorityId（いまドラッグで置いたカード）は動かさず、相手（other）を押し出す
+            const curIsPriority = priorityId && cur.id === priorityId;
+            const otherIsPriority = priorityId && other.id === priorityId;
+
+            const mover = otherIsPriority ? cur : (curIsPriority ? other : (orderRank(cur) >= orderRank(other) ? other : cur));
+            const anchor = mover === cur ? other : cur;
+
+            const rightCandidateX = anchor.x + anchor.w + gapX;
+            const leftCandidateX = anchor.x - mover.w - gapX;
+            const bottomCandidateY = anchor.y + anchor.h + gapY;
+
+            // 横方向に並べる余地があり、かつ上下方向で重なり領域が大きい場合は横へずらす
+            const overlapY = Math.min(anchor.y + anchor.h, mover.y + mover.h) - Math.max(anchor.y, mover.y);
+            const canSlideSideways = overlapY > mover.h * 0.25;
+
+            if (canSlideSideways && rightCandidateX + mover.w <= stageW - padX && mover.x >= anchor.x) {
+              const c1 = clampCardPosition(rightCandidateX, mover.y, mover.w, stageW, padX, padY);
+              if (c1.x !== mover.x) {
+                mover.x = c1.x;
+                movedAny = true;
+                continue;
+              }
+            }
+            if (canSlideSideways && leftCandidateX >= padX && mover.x + mover.w <= anchor.x + anchor.w) {
+              const c2 = clampCardPosition(leftCandidateX, mover.y, mover.w, stageW, padX, padY);
+              if (c2.x !== mover.x) {
+                mover.x = c2.x;
+                movedAny = true;
+                continue;
+              }
+            }
+
+            // それ以外はアンカーの下側へ押し出す
+            const nextY = Math.max(mover.y, bottomCandidateY);
+            const c3 = clampCardPosition(mover.x, nextY, mover.w, stageW, padX, padY);
+            if (c3.y !== mover.y || c3.x !== mover.x) {
+              mover.x = c3.x;
+              mover.y = c3.y;
+              movedAny = true;
             }
           }
-          if (!hit) break;
-
-          const rightX = hit.x + hit.w + gapX;
-          const leftX = hit.x - item.w - gapX;
-          if (rightX + item.w <= stageW - padX && !placed.some(function (pl) {
-            return rectsOverlap({ x: rightX, y: y, w: item.w, h: item.h }, pl, gapX, gapY);
-          })) {
-            x = rightX;
-          } else if (leftX >= padX && !placed.some(function (pl) {
-            return rectsOverlap({ x: leftX, y: y, w: item.w, h: item.h }, pl, gapX, gapY);
-          })) {
-            x = leftX;
-          } else {
-            y = hit.y + hit.h + gapY;
-          }
-          pos = clampCardPosition(x, y, item.w, stageW, padX, padY);
-          x = pos.x;
-          y = pos.y;
         }
-
-        item.x = x;
-        item.y = y;
-        placed.push({ x: x, y: y, w: item.w, h: item.h });
-      });
+        if (!movedAny) break;
+      }
 
       const resultMap = new Map();
       let maxBottom = 460;
-      candidates.forEach(function (item) {
-        resultMap.set(item.post.id, {
-          x: item.x,
-          y: item.y,
-          w: item.w,
-          h: item.h,
-          z: Math.max(10, 42 - item.idx)
+      nodes.forEach(function (n) {
+        const finalPos = clampCardPosition(n.x, n.y, n.w, stageW, padX, padY);
+        resultMap.set(n.id, {
+          x: finalPos.x,
+          y: finalPos.y,
+          w: n.w,
+          h: n.h,
+          z: Math.max(10, 42 - n.idx)
         });
-        if (item.y + item.h + 28 > maxBottom) {
-          maxBottom = item.y + item.h + 28;
+        if (finalPos.y + n.h + 28 > maxBottom) {
+          maxBottom = finalPos.y + n.h + 28;
         }
       });
 
@@ -3637,15 +3663,13 @@
         const drag = activeLocalDrags.get(post.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
 
-        const deltaX = drag.currLeft - drag.origLeft;
-        const deltaY = drag.currTop - drag.origTop;
+        const stageW = Math.max(boardStage.clientWidth || boardStage.offsetWidth || 320, 280);
+        const cardW = card.offsetWidth || 220;
+        const finalClamped = clampCardPosition(drag.currLeft, drag.currTop, cardW, stageW, 12, 14);
         const currentPost = card._refs.postData;
-        const prevLocal = customOffsetsStore.get(currentPost.id) || { dx: 0, dy: 0 };
-        const nextLocal = {
-          dx: prevLocal.dx + deltaX,
-          dy: prevLocal.dy + deltaY
-        };
-        customOffsetsStore.set(currentPost.id, nextLocal);
+
+        // ドラッグで置いた最終座標をそのまま保存する
+        pinnedCoordsStore.set(currentPost.id, { x: finalClamped.x, y: finalClamped.y });
 
         activeLocalDrags.delete(currentPost.id);
         card.classList.remove("dragging-local");
@@ -3666,13 +3690,10 @@
               dragBy: null
             };
             if (teacherMode) {
-              const syncedX = (currentPost.pinnedOffsetX || 0) + nextLocal.dx;
-              const syncedY = (currentPost.pinnedOffsetY || 0) + nextLocal.dy;
-              currentPost.pinnedOffsetX = syncedX;
-              currentPost.pinnedOffsetY = syncedY;
-              customOffsetsStore.set(currentPost.id, { dx: 0, dy: 0 });
-              payload.pinnedOffsetX = syncedX;
-              payload.pinnedOffsetY = syncedY;
+              currentPost.pinnedOffsetX = finalClamped.x;
+              currentPost.pinnedOffsetY = finalClamped.y;
+              payload.pinnedOffsetX = finalClamped.x;
+              payload.pinnedOffsetY = finalClamped.y;
             }
             await updateDoc(docRef, payload);
           } catch (_err) {
@@ -3979,7 +4000,7 @@
         const list = getLocalPosts(currentRoom);
         const idx = list.findIndex(function (x) { return x.id === currentPost.id; });
         if (idx !== -1) list.splice(idx, 1);
-        customOffsetsStore.delete(currentPost.id);
+        pinnedCoordsStore.delete(currentPost.id);
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
         freshPostUntilMap.delete(currentPost.id);
@@ -4335,7 +4356,7 @@
       if (!currentRoom) return;
       const nextLocked = !isPositionsLocked();
       roomLockedStore.set(currentRoom, nextLocked);
-      customOffsetsStore.clear();
+      pinnedCoordsStore.clear();
       if (!nextLocked) {
         activeLocalDrags.clear();
       }
@@ -4416,7 +4437,7 @@
     resetRoomBtn.addEventListener("click", async function () {
       if (!currentRoom) return;
       localRoomStore.set(currentRoom, []);
-      customOffsetsStore.clear();
+      pinnedCoordsStore.clear();
       openFollowUpIds.clear();
       pickupDraftStore.clear();
       freshPostUntilMap.clear();
