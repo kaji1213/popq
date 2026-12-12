@@ -2298,6 +2298,7 @@
     const votedDeepIds = new Set();
     const knownPostIds = new Set();
     const burstPlayedIds = new Set();
+    const announcedPostIds = new Set();
     const cardElements = new Map();
 
     let db = null;
@@ -2423,6 +2424,9 @@
 
     function showFloatingPostAnnounce(post) {
       if (!post || !post.body) return;
+      if (post.id && announcedPostIds.has(post.id)) return;
+      if (post.id) announcedPostIds.add(post.id);
+
       const card = document.createElement("div");
       card.className = "cute-announce-card";
 
@@ -2717,6 +2721,7 @@
           if (currentRoom !== roomName) return;
           const nextPosts = [];
           let newlyAddedBurstId = null;
+          const newRemotePosts = [];
 
           snapshot.forEach(function (docSnap) {
             const data = docSnap.data() || {};
@@ -2735,12 +2740,21 @@
 
             if (!isInitialSnapshot && !knownPostIds.has(post.id)) {
               newlyAddedBurstId = post.id;
+              newRemotePosts.push(post);
             }
             knownPostIds.add(post.id);
           });
 
           isInitialSnapshot = false;
           localRoomStore.set(roomName, nextPosts);
+
+          newRemotePosts.sort(function (a, b) {
+            return a.createdAt - b.createdAt;
+          });
+          newRemotePosts.forEach(function (np) {
+            showFloatingPostAnnounce(np);
+          });
+
           render(newlyAddedBurstId);
         },
         function (err) {
