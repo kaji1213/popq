@@ -55,7 +55,6 @@
       transition: background-color 0.35s ease, background-image 0.35s ease;
     }
 
-    /* 哲学カフェ（一般）専用カラー（エメラルド／ティール系） */
     body.cafe-general-mode {
       background-color: #071211;
       background-image:
@@ -66,7 +65,6 @@
       background-size: 24px 24px, 100% 100%, 30px 30px, 30px 30px;
     }
 
-    /* テーマ投稿・投票ボードの背景切り替え（他ルーム） */
     body.theme-bg-mode:not(.cafe-general-mode) {
       background-color: #120e09;
       background-image:
@@ -77,7 +75,6 @@
       background-size: 24px 24px, 100% 100%, 30px 30px, 30px 30px;
     }
 
-    /* 哲学カフェ（一般）のテーマ投稿ボード背景 */
     body.cafe-general-mode.theme-bg-mode {
       background-color: #091512;
       background-image:
@@ -97,7 +94,6 @@
 
     .tok-com { color: var(--ink-muted); }
 
-    /* ルーム選択画面 */
     .lobby-view {
       max-width: 920px;
       margin: 34px auto 0;
@@ -227,7 +223,6 @@
       min-height: 22px;
     }
 
-    /* ルーム内ワークスペース */
     .workspace-view {
       display: block;
       width: 100%;
@@ -237,7 +232,6 @@
       display: none;
     }
 
-    /* ヘッダー */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -491,24 +485,14 @@
       color: #ffffff;
     }
 
-    .btn-theme-room {
-      background: var(--bg-card);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-
-    .btn-theme-room:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      border-color: var(--ink-muted);
-      color: #ffffff;
-    }
-
+    .btn-theme-room,
     .btn-back-comment {
       background: var(--bg-card);
       color: var(--ink);
       border-color: var(--line);
     }
 
+    .btn-theme-room:hover:not(:disabled),
     .btn-back-comment:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: var(--ink-muted);
@@ -557,7 +541,6 @@
       border-radius: 6px;
     }
 
-    /* 全ルーム共通：画面いっぱいキャンバス＋下部固定入力バー */
     .main-grid {
       display: block;
       width: 100%;
@@ -760,7 +743,6 @@
       }
     }
 
-    /* 投稿画面：枠なしの画面いっぱいフルスクリーンキャンバス */
     .board-panel {
       position: relative;
       width: 100%;
@@ -817,7 +799,6 @@
       100% { opacity: 0; }
     }
 
-    /* ニューポスト：かわいい星＆きらめきしゃぼん玉カプセル */
     .float-announce-layer {
       position: fixed;
       left: 50%;
@@ -1006,7 +987,6 @@
       gap: 8px;
     }
 
-    /* 上位ピックアップ（対話モード） */
     .pickup-view {
       position: relative;
       z-index: 2;
@@ -1237,7 +1217,6 @@
       white-space: nowrap;
     }
 
-    /* ランキングビュー */
     .ranking-view {
       position: relative;
       z-index: 2;
@@ -1405,7 +1384,6 @@
       white-space: nowrap;
     }
 
-    /* ニックネーム色付けバッジ */
     .nick-badge {
       display: inline-block;
       padding: 1px 7px;
@@ -1453,7 +1431,6 @@
       background: rgba(63, 185, 80, 0.14);
     }
 
-    /* ステージ外枠 */
     .board-viewport {
       position: relative;
       z-index: 2;
@@ -1466,7 +1443,6 @@
       display: none;
     }
 
-    /* 画面内に集まるステージ */
     .board-stage {
       position: relative;
       width: 100%;
@@ -1489,15 +1465,14 @@
       -webkit-user-select: none;
       touch-action: none;
       will-change: left, top, transform;
-      transition: left 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
-                  top 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
+      transition: left 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+                  top 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
                   width 0.35s ease,
                   box-shadow 0.25s ease,
                   border-color 0.25s ease,
                   background-color 0.25s ease;
     }
 
-    /* 先生モード以外で固定されている状態（動かせない） */
     .bubble-item.position-locked {
       cursor: default;
       border-style: dashed;
@@ -1550,7 +1525,6 @@
       opacity: 0.72;
     }
 
-    /* 新着コメントの注目バッジ＆枠強調 */
     .bubble-item.fresh-highlight {
       border-color: var(--accent-pink) !important;
       box-shadow: 0 0 24px rgba(255, 155, 206, 0.55), var(--shadow) !important;
@@ -1574,7 +1548,6 @@
       50% { transform: scale(1.08); }
     }
 
-    /* 控えめで上品にずっと光り続ける演出 */
     .bubble-item.glow-lv1::after,
     .bubble-item.glow-lv2::after,
     .bubble-item.glow-lv3::after,
@@ -1954,7 +1927,6 @@
       color: #ffffff;
     }
 
-    /* 届いた質問一覧 */
     .followup-list {
       margin: 0 0 8px;
       padding: 6px 8px;
@@ -1990,7 +1962,6 @@
       word-break: break-word;
     }
 
-    /* 追加質問入力ボックス */
     .followup-box {
       display: none;
       margin-top: 8px;
@@ -2183,7 +2154,6 @@
       font-size: 0.86rem;
     }
 
-    /* モーダル */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2268,7 +2238,6 @@
   <div id="floatAnnounceLayer" class="float-announce-layer" aria-live="polite"></div>
 
   <div id="appShell" class="app-shell">
-    <!-- ルーム選択画面 -->
     <section id="lobbyView" class="lobby-view" aria-label="ルーム選択">
       <div class="terminal-bar">
         <span class="terminal-dots" aria-hidden="true">
@@ -2303,7 +2272,6 @@
       <div id="lobbyStatus" class="lobby-status" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- ルーム内画面 -->
     <div id="workspaceView" class="workspace-view hidden">
       <header id="topbar" class="topbar">
         <div class="brand-block">
@@ -2368,7 +2336,6 @@
             </div>
           </div>
 
-          <!-- 上位ピックアップ（対話モード） -->
           <div id="pickupView" class="pickup-view" aria-label="上位ピックアップ">
             <div class="pickup-banner">
               <div>
@@ -2380,7 +2347,6 @@
             <div id="pickupGrid" class="pickup-grid"></div>
           </div>
 
-          <!-- ランキング表示 -->
           <div id="rankingView" class="ranking-view" aria-label="ランキング">
             <div class="ranking-banner">
               <span id="rankingBannerTitle" class="ranking-banner-title">投票数ランキング</span>
@@ -2397,7 +2363,6 @@
     </div>
   </div>
 
-  <!-- QRコード表示モーダル -->
   <div id="qrModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-card">
       <h2 id="qrModalTitle" class="modal-title">アクセス用QRコード</h2>
@@ -2427,7 +2392,6 @@
 
     // =========================================================================
     // 【ここにご自身の firebaseConfig を貼り付けてください】
-    // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
@@ -3384,7 +3348,26 @@
       const eng = getTotalEngagement(post);
       if (eng <= 0 || maxEng <= 0) return baseW;
       const ratio = Math.min(1, eng / Math.max(4, maxEng));
-      return Math.round(baseW + ratio * 36);
+      return Math.round(baseW + ratio * 28);
+    }
+
+    // 左右（横方向）と上端（y >= padY）がステージ内に収まるようクランプする
+    function clampCardPosition(x, y, cardW, stageW, padX, padY) {
+      const safeW = Math.max(120, stageW - padX * 2);
+      const effectiveCardW = Math.min(cardW, safeW);
+      const maxX = Math.max(padX, stageW - padX - effectiveCardW);
+      const clampedX = Math.min(maxX, Math.max(padX, x));
+      const clampedY = Math.max(padY, y);
+      return { x: clampedX, y: clampedY };
+    }
+
+    function rectsOverlap(a, b, gapX, gapY) {
+      return (
+        a.x < b.x + b.w + gapX &&
+        a.x + a.w + gapX > b.x &&
+        a.y < b.y + b.h + gapY &&
+        a.y + a.h + gapY > b.y
+      );
     }
 
     function computeGridAlignedLayout(items, sizesMap, dims) {
@@ -3413,12 +3396,18 @@
         const baseY = colHeights[targetCol];
 
         const localOff = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
-        const offX = (post.pinnedOffsetX || 0) + localOff.dx;
-        const offY = (post.pinnedOffsetY || 0) + localOff.dy;
+        const clamped = clampCardPosition(
+          baseX + (post.pinnedOffsetX || 0) + localOff.dx,
+          baseY + (post.pinnedOffsetY || 0) + localOff.dy,
+          cellW,
+          stageW,
+          padX,
+          padY
+        );
 
         resultMap.set(post.id, {
-          x: baseX + offX,
-          y: baseY + offY,
+          x: clamped.x,
+          y: clamped.y,
           w: cellW,
           h: h,
           z: Math.max(10, 40 - idx)
@@ -3431,83 +3420,146 @@
       return { layoutMap: resultMap, stageMinHeight: maxBottom + 24 };
     }
 
-    function computeCenterGatheredLayout(items, sizesMap, widthsMap, newPostId) {
-      const dims = getStageDimensions();
-      if (isPositionsLocked()) {
-        return computeGridAlignedLayout(items, sizesMap, dims);
-      }
-
+    function computeNonOverlappingFreeLayout(items, sizesMap, widthsMap, dims, priorityId) {
       const stageW = dims.stageW;
-      const stageH = dims.stageH;
+      const padX = 12;
+      const padY = 14;
+      const gapX = 16;
+      const gapY = 16;
 
-      const maxEng = items.reduce(function (m, it) {
-        return Math.max(m, getTotalEngagement(it));
-      }, 0);
+      const usableW = Math.max(220, stageW - padX * 2);
+      const avgW = dims.cardW || 240;
+      const cols = Math.max(1, Math.min(items.length, Math.floor((usableW + gapX) / (avgW + gapX))));
+      const colBottoms = new Array(cols).fill(padY);
 
-      const cx = stageW / 2;
-      const cy = stageH * 0.45;
-      const resultMap = new Map();
-
-      let spotlightId = newPostId || null;
-      if (!spotlightId && items.length > 0) {
-        let newest = items[0];
-        items.forEach(function (it) {
-          if ((it.createdAt || 0) > (newest.createdAt || 0)) {
-            newest = it;
-          }
-        });
-        if (Date.now() - (newest.createdAt || 0) < 15000) {
-          spotlightId = newest.id;
-        }
-      }
-
-      const total = items.length;
-      items.forEach(function (post, idx) {
-        const w = widthsMap.get(post.id) || dims.cardW;
+      const candidates = items.map(function (post, idx) {
+        const w = Math.min(widthsMap.get(post.id) || dims.cardW, Math.max(120, stageW - padX * 2));
         const h = sizesMap.get(post.id) || 136;
-
         const localOff = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
         const offX = (post.pinnedOffsetX || 0) + localOff.dx;
         const offY = (post.pinnedOffsetY || 0) + localOff.dy;
 
-        if (post.id === spotlightId) {
-          const spotCx = cx + offX;
-          const spotCy = Math.max(h * 0.55 + 8, stageH * 0.34 + offY);
-          resultMap.set(post.id, {
-            x: spotCx - w / 2,
-            y: spotCy - h / 2,
-            w: w,
-            h: h,
-            z: 82
-          });
-          return;
+        let col = 0;
+        for (let c = 1; c < cols; c++) {
+          if (colBottoms[c] < colBottoms[col]) {
+            col = c;
+          }
+        }
+        const colSpan = Math.max(1, Math.min(cols, Math.ceil((w + gapX) / ((usableW + gapX) / cols))));
+        if (col + colSpan > cols) {
+          col = Math.max(0, cols - colSpan);
+        }
+        let spanTop = padY;
+        for (let c = col; c < col + colSpan; c++) {
+          if (colBottoms[c] > spanTop) {
+            spanTop = colBottoms[c];
+          }
         }
 
-        const eng = getTotalEngagement(post);
-        const voteRatio = maxEng > 0 ? Math.max(0, Math.min(1, eng / maxEng)) : 0;
-        const rankFactor = total > 1 ? 1 - idx / (total - 1) : 1;
-        const pullToCenter = Math.min(1, voteRatio * 0.72 + rankFactor * 0.28);
+        const colStep = (usableW + gapX) / cols;
+        const slotLeft = padX + col * colStep;
+        const maxJitterX = Math.max(0, Math.min(12, (colStep - w) * 0.3));
+        const jitterX = (hashStringToUnit(post.id + "_jx") - 0.5) * 2 * maxJitterX;
+        const jitterY = (hashStringToUnit(post.id + "_jy") - 0.5) * 6;
 
-        const angle = idx * 2.39996323 + (hashStringToUnit(post.id + "_a") - 0.5) * 0.35;
-        const spreadScale = Math.min(1.55, 0.72 + Math.sqrt(Math.max(1, total)) * 0.16);
-        const radiusScale = Math.max(0.14, (1 - pullToCenter * 0.72) * spreadScale * (0.82 + hashStringToUnit(post.id + "_r") * 0.34));
+        const baseClamped = clampCardPosition(slotLeft + jitterX, spanTop + jitterY, w, stageW, padX, padY);
+        const baseX = baseClamped.x;
+        const baseY = baseClamped.y;
 
-        const baseRx = Math.max(70, (stageW - w) * 0.36);
-        const baseRy = Math.max(65, (stageH - h) * 0.34);
+        for (let c = col; c < col + colSpan; c++) {
+          colBottoms[c] = Math.max(colBottoms[c], baseY + h + gapY);
+        }
 
-        const targetCx = cx + Math.cos(angle) * baseRx * radiusScale + offX;
-        const targetCy = cy + Math.sin(angle) * baseRy * radiusScale + offY;
+        const hasCustomMove = Math.abs(offX) > 0.5 || Math.abs(offY) > 0.5;
+        const desiredClamped = hasCustomMove
+          ? clampCardPosition(baseX + offX, baseY + offY, w, stageW, padX, padY)
+          : { x: baseX, y: baseY };
 
-        resultMap.set(post.id, {
-          x: targetCx - w / 2,
-          y: targetCy - h / 2,
+        return {
+          post: post,
+          idx: idx,
           w: w,
           h: h,
-          z: idx === 0 && eng > 0 ? 45 : Math.max(8, 35 - idx)
-        });
+          x: desiredClamped.x,
+          y: desiredClamped.y,
+          hasCustomMove: hasCustomMove
+        };
       });
 
-      return { layoutMap: resultMap, stageMinHeight: 460 };
+      const ordered = candidates.slice().sort(function (a, b) {
+        if (priorityId) {
+          if (a.post.id === priorityId && b.post.id !== priorityId) return -1;
+          if (b.post.id === priorityId && a.post.id !== priorityId) return 1;
+        }
+        if (a.hasCustomMove && !b.hasCustomMove) return -1;
+        if (!a.hasCustomMove && b.hasCustomMove) return 1;
+        if (a.y !== b.y) return a.y - b.y;
+        return a.x - b.x;
+      });
+
+      const placed = [];
+      ordered.forEach(function (item) {
+        let pos = clampCardPosition(item.x, item.y, item.w, stageW, padX, padY);
+        let x = pos.x;
+        let y = pos.y;
+
+        for (let step = 0; step < 60; step++) {
+          let hit = null;
+          for (let p = 0; p < placed.length; p++) {
+            if (rectsOverlap({ x: x, y: y, w: item.w, h: item.h }, placed[p], gapX, gapY)) {
+              hit = placed[p];
+              break;
+            }
+          }
+          if (!hit) break;
+
+          const rightX = hit.x + hit.w + gapX;
+          const leftX = hit.x - item.w - gapX;
+          if (rightX + item.w <= stageW - padX && !placed.some(function (pl) {
+            return rectsOverlap({ x: rightX, y: y, w: item.w, h: item.h }, pl, gapX, gapY);
+          })) {
+            x = rightX;
+          } else if (leftX >= padX && !placed.some(function (pl) {
+            return rectsOverlap({ x: leftX, y: y, w: item.w, h: item.h }, pl, gapX, gapY);
+          })) {
+            x = leftX;
+          } else {
+            y = hit.y + hit.h + gapY;
+          }
+          pos = clampCardPosition(x, y, item.w, stageW, padX, padY);
+          x = pos.x;
+          y = pos.y;
+        }
+
+        item.x = x;
+        item.y = y;
+        placed.push({ x: x, y: y, w: item.w, h: item.h });
+      });
+
+      const resultMap = new Map();
+      let maxBottom = 460;
+      candidates.forEach(function (item) {
+        resultMap.set(item.post.id, {
+          x: item.x,
+          y: item.y,
+          w: item.w,
+          h: item.h,
+          z: Math.max(10, 42 - item.idx)
+        });
+        if (item.y + item.h + 28 > maxBottom) {
+          maxBottom = item.y + item.h + 28;
+        }
+      });
+
+      return { layoutMap: resultMap, stageMinHeight: maxBottom };
+    }
+
+    function computeBoardLayout(items, sizesMap, widthsMap, priorityId) {
+      const dims = getStageDimensions();
+      if (isPositionsLocked()) {
+        return computeGridAlignedLayout(items, sizesMap, dims);
+      }
+      return computeNonOverlappingFreeLayout(items, sizesMap, widthsMap, dims, priorityId);
     }
 
     async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
@@ -3557,20 +3609,27 @@
         const drag = activeLocalDrags.get(post.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
 
-        const nextLeft = drag.origLeft + (e.clientX - drag.startX);
-        const nextTop = drag.origTop + (e.clientY - drag.startY);
+        const stageW = Math.max(boardStage.clientWidth || boardStage.offsetWidth || 320, 280);
+        const cardW = card.offsetWidth || 220;
+        const clamped = clampCardPosition(
+          drag.origLeft + (e.clientX - drag.startX),
+          drag.origTop + (e.clientY - drag.startY),
+          cardW,
+          stageW,
+          12,
+          14
+        );
 
-        drag.currLeft = nextLeft;
-        drag.currTop = nextTop;
-        card.style.left = nextLeft + "px";
-        card.style.top = nextTop + "px";
+        drag.currLeft = clamped.x;
+        drag.currTop = clamped.y;
+        card.style.left = clamped.x + "px";
+        card.style.top = clamped.y + "px";
 
-        const stageW = Math.max(boardStage.offsetWidth, 1);
         const stageH = Math.max(boardStage.offsetHeight, 1);
         const now = Date.now();
         if (now - lastDragPushAt >= 75) {
           lastDragPushAt = now;
-          syncDragStateToFirestore(post.id, nextLeft / stageW, nextTop / stageH, true);
+          syncDragStateToFirestore(post.id, clamped.x / stageW, clamped.y / stageH, true);
         }
       });
 
@@ -3620,7 +3679,7 @@
           }
         }
 
-        render(null, null);
+        render(null, null, currentPost.id);
       }
 
       card.addEventListener("pointerup", endLocalDrag);
@@ -3943,7 +4002,7 @@
       return card;
     }
 
-    function render(floatingId, slamId) {
+    function render(floatingId, slamId, priorityId) {
       if (!currentRoom) return;
       const items = getSortedPosts();
       const themeMode = isThemeRoom();
@@ -4103,7 +4162,7 @@
         sizesMap.set(post.id, card.offsetHeight || 136);
       });
 
-      const layoutInfo = computeCenterGatheredLayout(items, sizesMap, widthsMap, slamId || floatingId);
+      const layoutInfo = computeBoardLayout(items, sizesMap, widthsMap, priorityId);
       const layoutMap = layoutInfo.layoutMap;
       boardStage.style.minHeight = layoutInfo.stageMinHeight + "px";
 
@@ -4283,7 +4342,7 @@
       applyLockStateUI();
       statusLine.textContent = nextLocked
         ? "縦横に整列して固定しました（全端末に共有・先生のみ移動可）"
-        : "固定を解除しました（全端末に共有・みんな自由に動かせます）";
+        : "固定を解除しました（全端末に共有・重ならない配置で自由に動かせます）";
       render(null, null);
 
       if (firestoreEnabled && db) {
