@@ -52,6 +52,7 @@
       line-height: 1.65;
       overflow-x: auto;
       -webkit-text-size-adjust: 100%;
+      text-align: left;
       transition: background-color 0.35s ease, background-image 0.35s ease;
     }
 
@@ -90,6 +91,7 @@
       max-width: none;
       margin: 0;
       padding: 16px 16px 144px;
+      text-align: left;
     }
 
     .tok-com { color: var(--ink-muted); }
@@ -238,6 +240,7 @@
     .workspace-view {
       display: block;
       width: 100%;
+      text-align: left;
     }
 
     .workspace-view.hidden {
@@ -257,6 +260,7 @@
       padding: 12px 16px;
       margin-bottom: 12px;
       backdrop-filter: blur(6px);
+      text-align: left;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -279,6 +283,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      text-align: left;
     }
 
     .brand-title {
@@ -291,6 +296,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      text-align: left;
     }
 
     .topbar.cafe-general .brand-title {
@@ -421,6 +427,7 @@
       font-size: 0.84rem;
       font-weight: 500;
       color: var(--ink-muted);
+      text-align: left;
     }
 
     .controls-row {
@@ -556,6 +563,7 @@
     .main-grid {
       display: block;
       width: 100%;
+      text-align: left;
     }
 
     .form-panel {
@@ -572,6 +580,7 @@
       background: rgba(13, 17, 23, 0.96);
       box-shadow: 0 -8px 24px rgba(1, 4, 9, 0.75);
       backdrop-filter: blur(8px);
+      text-align: left;
       transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
@@ -605,6 +614,7 @@
       background: rgba(255, 123, 114, 0.12);
       color: var(--accent-rose);
       font-weight: 700;
+      text-align: left;
     }
 
     .form-panel .closed-notice.visible {
@@ -618,6 +628,7 @@
       grid-template-columns: 290px 1fr auto;
       gap: 8px;
       align-items: center;
+      text-align: left;
     }
 
     #postForm .field {
@@ -638,6 +649,7 @@
       font-weight: 500;
       color: var(--ink);
       background: var(--bg-card);
+      text-align: left;
     }
 
     body.cafe-general-mode .text-input,
@@ -707,6 +719,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--accent-amber);
+      text-align: left;
     }
 
     #postForm .status-line:empty {
@@ -722,6 +735,7 @@
       box-shadow: none;
       padding: 4px 0 16px;
       overflow: visible;
+      text-align: left;
     }
 
     .board-panel.framed-mode {
@@ -885,6 +899,7 @@
       border: 0;
       border-radius: 0;
       padding: 2px 6px;
+      text-align: left;
     }
 
     .board-panel.framed-mode .feed-header {
@@ -904,6 +919,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent-blue);
+      text-align: left;
     }
 
     .feed-heading.cafe-general {
@@ -944,6 +960,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent-purple);
+      text-align: left;
     }
 
     .teacher-bar.visible {
@@ -964,6 +981,7 @@
       flex-direction: column;
       gap: 16px;
       min-height: 380px;
+      text-align: left;
     }
 
     .pickup-view.visible {
@@ -980,6 +998,7 @@
       border: 1.5px solid var(--accent-pink);
       border-radius: 10px;
       padding: 12px 16px;
+      text-align: left;
     }
 
     .pickup-banner-title {
@@ -1000,6 +1019,12 @@
       align-items: start;
     }
 
+    @media (max-width: 820px) {
+      .pickup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .pickup-card {
       display: flex;
       flex-direction: column;
@@ -1010,6 +1035,7 @@
       border-radius: 16px;
       padding: 18px 16px;
       box-shadow: var(--shadow);
+      text-align: left;
     }
 
     body.cafe-general-mode .pickup-card {
@@ -1064,12 +1090,13 @@
 
     .pickup-body {
       margin: 0;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.58;
       color: #ffffff;
       white-space: pre-wrap;
       word-break: break-word;
+      text-align: left;
     }
 
     .pickup-stats {
@@ -1081,6 +1108,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--ink-muted);
+      text-align: left;
     }
 
     .pickup-dialogue-box {
@@ -1089,6 +1117,7 @@
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--line);
+      text-align: left;
     }
 
     .pickup-dialogue-head {
@@ -1116,6 +1145,7 @@
       font-size: 0.74rem;
       color: var(--ink-muted);
       padding: 4px 2px;
+      text-align: left;
     }
 
     .pickup-msg {
@@ -1128,6 +1158,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      text-align: left;
     }
 
     .pickup-msg.is-question {
@@ -1147,6 +1178,7 @@
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
+      text-align: left;
     }
 
     .pickup-chat-form {
@@ -1166,6 +1198,7 @@
       font-size: 14px;
       color: var(--ink);
       background: var(--bg-page);
+      text-align: left;
     }
 
     .pickup-chat-input:focus {
@@ -1181,13 +1214,15 @@
       white-space: nowrap;
     }
 
+    /* ランキング表示：左揃え・上揃え・横幅フル活用で読みやすく */
     .ranking-view {
       position: relative;
       z-index: 2;
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-height: 360px;
+      text-align: left;
     }
 
     .ranking-view.visible {
@@ -1203,7 +1238,8 @@
       background: var(--bg-card);
       border: 1.5px solid var(--accent-amber);
       border-radius: 10px;
-      padding: 12px 16px;
+      padding: 10px 14px;
+      text-align: left;
     }
 
     body.cafe-general-mode .ranking-banner {
@@ -1212,9 +1248,10 @@
     }
 
     .ranking-banner-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--accent-amber);
+      text-align: left;
     }
 
     body.cafe-general-mode .ranking-banner-title {
@@ -1224,19 +1261,21 @@
     .ranking-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
+      text-align: left;
     }
 
     .rank-card {
       display: grid;
-      grid-template-columns: 74px 1fr auto;
-      align-items: center;
-      gap: 14px;
+      grid-template-columns: 68px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 12px;
       background: var(--bg-surface);
       border: 1.5px solid var(--line);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       box-shadow: var(--shadow-sm);
+      text-align: left;
     }
 
     body.cafe-general-mode .rank-card {
@@ -1268,13 +1307,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       border: 1.5px solid var(--line);
       background: var(--bg-card);
       color: var(--ink);
+      white-space: nowrap;
     }
 
     .rank-1 .rank-badge {
@@ -1303,39 +1343,81 @@
 
     .rank-main {
       min-width: 0;
+      text-align: left;
     }
 
     .rank-meta {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--ink-muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-start;
       gap: 6px;
+      text-align: left;
     }
 
     .rank-body {
       margin: 0;
       font-size: 0.92rem;
       font-weight: 500;
+      line-height: 1.62;
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
+      overflow-wrap: anywhere;
+      text-align: left;
     }
 
     .rank-score-box {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1.5px solid var(--accent-orange);
       background: rgba(255, 166, 87, 0.14);
       color: var(--accent-orange);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
+    }
+
+    /* スマホ幅では順位と票数を上段に並べ、本文の横幅を最大限広く確保 */
+    @media (max-width: 640px) {
+      .rank-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+      }
+      .rank-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .rank-card .rank-badge,
+      .rank-card .rank-score-box {
+        display: none;
+      }
+      .rank-mobile-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+      .rank-mobile-top .rank-badge,
+      .rank-mobile-top .rank-score-box {
+        display: inline-flex;
+      }
+    }
+
+    @media (min-width: 641px) {
+      .rank-mobile-top {
+        display: none;
+      }
     }
 
     .nick-badge {
@@ -1346,6 +1428,7 @@
       font-weight: 700;
       border: 1px solid currentColor;
       line-height: 1.45;
+      white-space: nowrap;
     }
 
     .nick-badge.nick-anon {
@@ -1392,13 +1475,13 @@
       overflow-x: auto;
       overflow-y: visible;
       border-radius: 0;
+      text-align: left;
     }
 
     .board-viewport.hidden {
       display: none;
     }
 
-    /* 通常時はブラウザの自然なスクロールを優先する */
     .board-stage {
       position: relative;
       width: 1200px;
@@ -1407,10 +1490,10 @@
       border-radius: 0;
       overflow: visible;
       touch-action: auto;
+      text-align: left;
       transition: min-height 0.35s ease;
     }
 
-    /* 2秒長押し中（移動モード発動中）のみタッチドラッグをロックしてカード移動に専念 */
     .bubble-item {
       position: absolute;
       background: rgba(13, 17, 23, 0.94);
@@ -1423,6 +1506,7 @@
       -webkit-user-select: none;
       -webkit-touch-callout: none;
       touch-action: auto;
+      text-align: left;
       will-change: left, top, transform;
       transition: left 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
                   top 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
@@ -1457,7 +1541,8 @@
       pointer-events: none;
     }
 
-    .bubble-item.longpress-armed .longpress-badge {
+    .bubble-item.longpress-armed .longpress-badge,
+    .bubble-item.dragging-local .longpress-badge {
       display: inline-block;
     }
 
@@ -1907,6 +1992,7 @@
       color: var(--ink);
       white-space: pre-wrap;
       word-break: break-word;
+      text-align: left;
     }
 
     .bubble-item.glow-lv3 .bubble-body,
@@ -1925,6 +2011,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      text-align: left;
     }
 
     .followup-list.empty {
@@ -1939,6 +2026,7 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 4px;
+      text-align: left;
     }
 
     .followup-label {
@@ -1973,6 +2061,7 @@
       font-size: 14px;
       color: var(--ink);
       background: var(--bg-page);
+      text-align: left;
     }
 
     .followup-input:focus {
@@ -2272,7 +2361,7 @@
             <span id="closedPill" class="closed-pill">締め切り中</span>
             <span id="syncBadge" class="sync-badge">接続準備中</span>
           </h1>
-          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ（2秒長押しでコメント移動・隙間に停止）</p>
+          <p id="brandSub" class="brand-sub">コメント、質問があったらどうぞ（1秒長押しでコメント移動・隙間に停止）</p>
         </div>
 
         <div class="controls-row">
@@ -2315,7 +2404,7 @@
           </div>
 
           <div id="teacherBar" class="teacher-bar">
-            <span id="teacherBarLabel">先生モード：2秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます</span>
+            <span id="teacherBarLabel">先生モード：1秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます</span>
             <div class="teacher-controls">
               <button id="toggleLockBtn" class="btn btn-sm btn-lock" type="button">コメントを固定する</button>
               <button id="toggleCloseBtn" class="btn btn-sm btn-warn" type="button">締め切る</button>
@@ -2419,7 +2508,7 @@
 
     const SHARED_STAGE_WIDTH = 1200;
     const SHARED_BASE_CARD_WIDTH = 250;
-    const LONG_PRESS_MS = 2000;
+    const LONG_PRESS_MS = 1000;
     const MIN_GAP_X = 20;
     const MIN_GAP_Y = 20;
 
@@ -2695,7 +2784,7 @@
       const locked = isPositionsLocked();
       lockPill.classList.toggle("visible", locked);
       lockPill.textContent = locked
-        ? (teacherMode ? "縦横整列・固定中（先生のみ2秒長押し移動可）" : "縦横整列・固定中")
+        ? (teacherMode ? "縦横整列・固定中（先生のみ1秒長押し移動可）" : "縦横整列・固定中")
         : "";
       toggleLockBtn.classList.toggle("active", locked);
       toggleLockBtn.textContent = locked ? "固定を解除する" : "コメントを固定する";
@@ -2802,7 +2891,7 @@
       feedHeading.classList.toggle("theme-mode", themeMode);
 
       teacherToggleBtn.textContent = modModeLabel;
-      teacherBarLabel.textContent = modModeLabel + "：2秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます";
+      teacherBarLabel.textContent = modModeLabel + "：1秒長押しで移動・締め切り・上位ピックアップ・ランキング・削除ができます";
 
       modeIndicator.classList.toggle("cafe-general", cafeGeneral);
       modeIndicator.classList.toggle("theme-mode", themeMode);
@@ -2832,7 +2921,7 @@
       }
 
       if (roomName === "哲学カフェ（一般）_テーマ") {
-        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマを投稿・投票（コメントは2秒長押しで移動）";
+        brandSub.textContent = "【テーマ投稿・投票ボード】普段から疑問に思っている哲学テーマを投稿・投票（1秒長押しで移動）";
         panelTitle.textContent = "哲学テーマを投稿する";
         bodyLabel.textContent = "哲学テーマ";
         bodyInput.placeholder = "【テーマ投稿欄】例：なぜ人はみんなでご飯を食べるのか？／正義って誰が決めるの？";
@@ -2840,7 +2929,7 @@
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (subTheme) {
-        brandSub.textContent = "【テーマ投稿・投票ボード】話したいテーマを投稿・投票（コメントは2秒長押しで移動）";
+        brandSub.textContent = "【テーマ投稿・投票ボード】話したいテーマを投稿・投票（1秒長押しで移動）";
         panelTitle.textContent = "テーマを投稿する";
         bodyLabel.textContent = "哲学対話のテーマ";
         bodyInput.placeholder = "【テーマ投稿欄】あなたが哲学対話で話したいことや、書きたいことを投稿して、投票してください";
@@ -2848,7 +2937,7 @@
         rankingBannerTitle.textContent = displayName + " 投票ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 対話テーマ ピックアップ（上位3件）";
       } else if (roomName === "哲学カフェ（一般）") {
-        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ（コメントは2秒長押しで移動・隙間に停止）";
+        brandSub.textContent = "【考えたこと・疑問ボード】自由にどうぞ（1秒長押しで移動・隙間に停止）";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "考えたこと・疑問に思ったこと";
         bodyInput.placeholder = "【考えたこと・疑問欄】考えたこと、疑問に思ったことを書いてください（例：なぜ人はみんなでご飯を食べるのか？）";
@@ -2856,7 +2945,7 @@
         rankingBannerTitle.textContent = displayName + " ランキング";
         pickupBannerTitle.textContent = "★ " + displayName + " 注目ピックアップ（上位3件）";
       } else {
-        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ（2秒長押しで移動・隙間に停止）";
+        brandSub.textContent = "【コメント・質問ボード】コメント、質問があったらどうぞ（1秒長押しで移動・隙間に停止）";
         panelTitle.textContent = "投稿する";
         bodyLabel.textContent = "コメント・質問内容";
         bodyInput.placeholder = "【コメント・質問欄】コメント、質問があったらどうぞ";
@@ -3330,6 +3419,17 @@
         else if (rankNum === 2) row.classList.add("rank-2");
         else if (rankNum === 3) row.classList.add("rank-3");
 
+        const mobileTop = document.createElement("div");
+        mobileTop.className = "rank-mobile-top";
+        const mBadge = document.createElement("div");
+        mBadge.className = "rank-badge";
+        mBadge.textContent = rankNum + "位";
+        const mScore = document.createElement("div");
+        mScore.className = "rank-score-box";
+        mScore.textContent = post.wakaru + " " + unitLabel;
+        mobileTop.appendChild(mBadge);
+        mobileTop.appendChild(mScore);
+
         const badge = document.createElement("div");
         badge.className = "rank-badge";
         badge.textContent = rankNum + "位";
@@ -3359,6 +3459,7 @@
         scoreBox.className = "rank-score-box";
         scoreBox.textContent = post.wakaru + " " + unitLabel;
 
+        row.appendChild(mobileTop);
         row.appendChild(badge);
         row.appendChild(main);
         row.appendChild(scoreBox);
@@ -3430,7 +3531,6 @@
       return { layoutMap: resultMap, stageMinHeight: maxBottom + 24 };
     }
 
-    // 自由配置時もコメント同士が重ならず、隙間に沿って止まるレイアウト計算
     function computeGapRestingLayout(items, sizesMap, widthsMap, dims, priorityId) {
       const stageW = dims.stageW;
       const padX = 16;
@@ -3465,12 +3565,12 @@
         let isUserPinned = false;
 
         if (saved && typeof saved.x === "number" && typeof saved.y === "number") {
-          initX = saved.x;
-          initY = saved.y;
+          initX = Math.max(padX, Math.min(stageW - padX - w, saved.x));
+          initY = Math.max(padY, saved.y);
           isUserPinned = true;
         } else if ((post.pinnedOffsetX || 0) !== 0 || (post.pinnedOffsetY || 0) !== 0) {
-          initX = post.pinnedOffsetX;
-          initY = post.pinnedOffsetY;
+          initX = Math.max(padX, Math.min(stageW - padX - w, post.pinnedOffsetX));
+          initY = Math.max(padY, post.pinnedOffsetY);
           isUserPinned = true;
         }
 
@@ -3591,7 +3691,6 @@
       }
     }
 
-    // 2秒長押しで移動モードになり、指を離すと隙間に収まるインタラクション
     function attachLongPressDrag(card, post) {
       card.addEventListener("pointerdown", function (e) {
         if (isPositionsLocked() && !teacherMode) return;
@@ -3599,18 +3698,19 @@
           return;
         }
 
-        clearPendingLongPress(post.id);
+        const currentPost = card._refs.postData;
+        clearPendingLongPress(currentPost.id);
 
         const startX = e.clientX;
         const startY = e.clientY;
         const pointerId = e.pointerId;
 
         const timerId = window.setTimeout(function () {
-          pendingLongPressMap.delete(post.id);
+          pendingLongPressMap.delete(currentPost.id);
           const startLeft = parseFloat(card.style.left) || 0;
           const startTop = parseFloat(card.style.top) || 0;
 
-          activeLocalDrags.set(post.id, {
+          activeLocalDrags.set(currentPost.id, {
             pointerId: pointerId,
             startX: startX,
             startY: startY,
@@ -3631,10 +3731,10 @@
           }
 
           const stageH = Math.max(boardStage.offsetHeight, 1);
-          syncDragStateToFirestore(post.id, startLeft / SHARED_STAGE_WIDTH, startTop / stageH, true);
+          syncDragStateToFirestore(currentPost.id, startLeft / SHARED_STAGE_WIDTH, startTop / stageH, true);
         }, LONG_PRESS_MS);
 
-        pendingLongPressMap.set(post.id, {
+        pendingLongPressMap.set(currentPost.id, {
           pointerId: pointerId,
           startX: startX,
           startY: startY,
@@ -3643,18 +3743,18 @@
       });
 
       card.addEventListener("pointermove", function (e) {
-        const pending = pendingLongPressMap.get(post.id);
+        const currentPost = card._refs.postData;
+        const pending = pendingLongPressMap.get(currentPost.id);
         if (pending && pending.pointerId === e.pointerId) {
           const movedDist = Math.hypot(e.clientX - pending.startX, e.clientY - pending.startY);
-          // 2秒経つ前に大きく動かした場合はスクロール操作とみなして長押しをキャンセル
-          if (movedDist > 10) {
-            clearPendingLongPress(post.id);
+          if (movedDist > 12) {
+            clearPendingLongPress(currentPost.id);
             card.classList.remove("longpress-armed");
           }
           return;
         }
 
-        const drag = activeLocalDrags.get(post.id);
+        const drag = activeLocalDrags.get(currentPost.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
 
         e.preventDefault();
@@ -3670,23 +3770,23 @@
         const now = Date.now();
         if (now - lastDragPushAt >= 75) {
           lastDragPushAt = now;
-          syncDragStateToFirestore(post.id, nextX / SHARED_STAGE_WIDTH, nextY / stageH, true);
+          syncDragStateToFirestore(currentPost.id, nextX / SHARED_STAGE_WIDTH, nextY / stageH, true);
         }
       });
 
       async function endPointerInteraction(e) {
-        const pending = pendingLongPressMap.get(post.id);
+        const currentPost = card._refs.postData;
+        const pending = pendingLongPressMap.get(currentPost.id);
         if (pending && pending.pointerId === e.pointerId) {
-          clearPendingLongPress(post.id);
+          clearPendingLongPress(currentPost.id);
           card.classList.remove("longpress-armed");
         }
 
-        const drag = activeLocalDrags.get(post.id);
+        const drag = activeLocalDrags.get(currentPost.id);
         if (!drag || drag.pointerId !== e.pointerId) return;
 
         const droppedX = drag.currLeft;
         const droppedY = drag.currTop;
-        const currentPost = card._refs.postData;
 
         activeLocalDrags.delete(currentPost.id);
         card.classList.remove("dragging-local", "longpress-armed");
@@ -3694,7 +3794,6 @@
           try { card.releasePointerCapture(e.pointerId); } catch (_err) {}
         }
 
-        // 指を離した位置を候補として記録し、他コメントと重ならない隙間に着地させる
         pinnedCoordsStore.set(currentPost.id, { x: droppedX, y: droppedY });
         currentPost.dragRatioX = null;
         currentPost.dragRatioY = null;
@@ -4385,8 +4484,8 @@
       }
       applyLockStateUI();
       statusLine.textContent = nextLocked
-        ? "縦横に整列して固定しました（全端末に共有・先生のみ2秒長押し移動可）"
-        : "固定を解除しました（2秒長押しで移動・隙間に停止します）";
+        ? "縦横に整列して固定しました（全端末に共有・先生のみ1秒長押し移動可）"
+        : "固定を解除しました（1秒長押しで移動・隙間に停止します）";
       render(null, null);
 
       if (firestoreEnabled && db) {
