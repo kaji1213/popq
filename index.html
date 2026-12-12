@@ -55,7 +55,6 @@
       transition: background-color 0.35s ease, background-image 0.35s ease;
     }
 
-    /* 哲学カフェ（一般）専用カラー（エメラルド／ティール系） */
     body.cafe-general-mode {
       background-color: #071211;
       background-image:
@@ -66,7 +65,6 @@
       background-size: 24px 24px, 100% 100%, 30px 30px, 30px 30px;
     }
 
-    /* テーマ投稿・投票ボードの背景切り替え（他ルーム） */
     body.theme-bg-mode:not(.cafe-general-mode) {
       background-color: #120e09;
       background-image:
@@ -77,7 +75,6 @@
       background-size: 24px 24px, 100% 100%, 30px 30px, 30px 30px;
     }
 
-    /* 哲学カフェ（一般）のテーマ投稿ボード背景 */
     body.cafe-general-mode.theme-bg-mode {
       background-color: #091512;
       background-image:
@@ -237,7 +234,6 @@
       display: none;
     }
 
-    /* ヘッダー */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -418,7 +414,7 @@
       padding: 7px 12px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
       background: var(--bg-card);
       color: var(--ink);
     }
@@ -426,16 +422,10 @@
     .btn:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: var(--accent-cyan);
-      transform: translate(-1px, -1px);
     }
 
     body.cafe-general-mode .btn:hover:not(:disabled) {
       border-color: var(--accent-cafe);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0px #010409;
     }
 
     .btn:disabled {
@@ -476,24 +466,14 @@
       color: #ffffff;
     }
 
-    .btn-theme-room {
-      background: var(--bg-card);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-
-    .btn-theme-room:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      border-color: var(--ink-muted);
-      color: #ffffff;
-    }
-
+    .btn-theme-room,
     .btn-back-comment {
       background: var(--bg-card);
       color: var(--ink);
       border-color: var(--line);
     }
 
+    .btn-theme-room:hover:not(:disabled),
     .btn-back-comment:hover:not(:disabled) {
       background: var(--bg-subtle);
       border-color: var(--ink-muted);
@@ -536,7 +516,6 @@
       border-radius: 6px;
     }
 
-    /* 全ルーム共通：画面いっぱいキャンバス＋下部固定入力バー */
     .main-grid {
       display: block;
       width: 100%;
@@ -739,7 +718,6 @@
       }
     }
 
-    /* 投稿画面：枠なしの画面いっぱいフルスクリーンキャンバス */
     .board-panel {
       position: relative;
       width: 100%;
@@ -762,38 +740,6 @@
     body.cafe-general-mode .board-panel.framed-mode {
       background: rgba(9, 24, 23, 0.93);
       border-color: rgba(45, 212, 191, 0.45);
-    }
-
-    .board-panel.board-shake {
-      animation: boardImpactShake 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .board-panel.board-flash::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(57, 197, 207, 0.14) 0%, transparent 72%);
-      pointer-events: none;
-      animation: boardPulseGlow 0.9s ease-out forwards;
-      z-index: 1;
-    }
-
-    body.cafe-general-mode .board-panel.board-flash::before {
-      background: radial-gradient(circle at center, rgba(45, 212, 191, 0.16) 0%, transparent 72%);
-    }
-
-    @keyframes boardImpactShake {
-      0% { transform: translate(0, 0); }
-      18% { transform: translate(-4px, 5px); }
-      38% { transform: translate(4px, -3px); }
-      60% { transform: translate(-2px, 2px); }
-      82% { transform: translate(2px, -1px); }
-      100% { transform: translate(0, 0); }
-    }
-
-    @keyframes boardPulseGlow {
-      0% { opacity: 1; }
-      100% { opacity: 0; }
     }
 
     /* ニューポスト：かわいい星＆きらめきしゃぼん玉カプセル */
@@ -908,7 +854,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: transparent;
       border: 0;
       border-radius: 0;
@@ -1118,7 +1064,6 @@
       color: var(--ink-muted);
     }
 
-    /* ピックアップ対話スレッド＆入力欄 */
     .pickup-dialogue-box {
       display: flex;
       flex-direction: column;
@@ -1217,7 +1162,7 @@
       white-space: nowrap;
     }
 
-    /* ランキングビュー（枠で分けたセクション表示） */
+    /* ランキングビュー */
     .ranking-view {
       position: relative;
       z-index: 2;
@@ -1385,7 +1330,6 @@
       white-space: nowrap;
     }
 
-    /* ニックネーム色付けバッジ */
     .nick-badge {
       display: inline-block;
       padding: 1px 7px;
@@ -1433,48 +1377,41 @@
       background: rgba(63, 185, 80, 0.14);
     }
 
-    /* ステージ外枠 */
+    /* 固定グリッド表示（移動なし・順番不変） */
     .board-viewport {
       position: relative;
       z-index: 2;
       width: 100%;
-      overflow-x: auto;
-      overflow-y: visible;
-      -webkit-overflow-scrolling: touch;
-      border-radius: 0;
     }
 
     .board-viewport.hidden {
       display: none;
     }
 
-    /* 自由移動＋中心集約＋非重なりステージ */
     .board-stage {
-      position: relative;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: start;
       width: 100%;
-      min-height: 620px;
-      border-radius: 0;
-      touch-action: pan-x pan-y;
+      min-height: 360px;
+    }
+
+    @media (max-width: 600px) {
+      .board-stage {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
     }
 
     .bubble-item {
-      position: absolute;
+      position: relative;
+      width: 100%;
       background: rgba(13, 17, 23, 0.94);
       border: 1.5px solid var(--line);
       border-radius: 14px;
       box-shadow: var(--shadow);
       padding: 11px 13px 13px;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-      will-change: left, top, transform;
-      transition: left 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
-                  top 0.55s cubic-bezier(0.22, 1.15, 0.36, 1),
-                  width 0.35s ease,
-                  box-shadow 0.25s ease,
-                  border-color 0.25s ease,
-                  background-color 0.25s ease;
     }
 
     body.cafe-general-mode .bubble-item {
@@ -1490,26 +1427,6 @@
     body.cafe-general-mode.theme-bg-mode .bubble-item {
       background: rgba(12, 30, 27, 0.96);
       border-color: rgba(94, 234, 212, 0.42);
-    }
-
-    .bubble-item.dragging-local {
-      cursor: grabbing;
-      z-index: 95 !important;
-      transition: none !important;
-      transform: scale(1.03) rotate(-1deg);
-      border-color: var(--accent-cyan);
-      box-shadow: 8px 10px 0px rgba(1, 4, 9, 0.92);
-    }
-
-    body.cafe-general-mode .bubble-item.dragging-local {
-      border-color: var(--accent-cafe);
-    }
-
-    .bubble-item.dragging-remote {
-      z-index: 85 !important;
-      transition: left 0.08s linear, top 0.08s linear !important;
-      transform: scale(1.02) rotate(0.8deg);
-      border-color: var(--accent-purple);
     }
 
     .bubble-item.answered {
@@ -1695,14 +1612,6 @@
       50% { opacity: 0.92; transform: scale(1.03); }
     }
 
-    .bubble-item.slam-enter {
-      animation: boardSlamDrop 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .bubble-item.floating-wake {
-      animation: voteAscendPulse 0.95s cubic-bezier(0.2, 1.3, 0.35, 1);
-    }
-
     .shock-wave {
       position: absolute;
       inset: -14px;
@@ -1751,30 +1660,6 @@
       animation: dustSpeckFly 2.1s cubic-bezier(0.12, 0.9, 0.25, 1) forwards;
     }
 
-    @keyframes boardSlamDrop {
-      0% {
-        opacity: 0;
-        transform: scale(1.85) translateY(-60px) rotate(-4deg);
-        filter: brightness(1.8);
-      }
-      32% {
-        opacity: 1;
-        transform: scale(0.9) translateY(7px) rotate(1.5deg);
-        filter: brightness(1.25);
-      }
-      55% {
-        transform: scale(1.06) translateY(-4px) rotate(-0.8deg);
-      }
-      78% {
-        transform: scale(0.98) translateY(2px) rotate(0.3deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0px) rotate(0deg);
-        filter: brightness(1);
-      }
-    }
-
     @keyframes shockWaveExpand {
       0% {
         opacity: 0.95;
@@ -1813,22 +1698,6 @@
       100% {
         opacity: 0;
         transform: translate(-50%, -50%) translate(calc(var(--dx) * 1.25), calc(var(--dy) + 16px)) rotate(280deg) scale(0.25);
-      }
-    }
-
-    @keyframes voteAscendPulse {
-      0% {
-        transform: translateY(0px) scale(1);
-      }
-      30% {
-        transform: translateY(-12px) scale(1.05);
-        box-shadow: 0 0 18px rgba(63, 185, 80, 0.45), 6px 8px 0px #010409;
-      }
-      65% {
-        transform: translateY(-3px) scale(1.01);
-      }
-      100% {
-        transform: translateY(0px) scale(1);
       }
     }
 
@@ -1901,7 +1770,6 @@
       color: #ffffff;
     }
 
-    /* 届いた質問一覧 */
     .followup-list {
       margin: 0 0 8px;
       padding: 6px 8px;
@@ -1937,7 +1805,6 @@
       word-break: break-word;
     }
 
-    /* 追加質問入力ボックス */
     .followup-box {
       display: none;
       margin-top: 8px;
@@ -1988,7 +1855,6 @@
       gap: 5px;
     }
 
-    /* 「わかる！」は色付けなし（落ち着いたダークスタイル） */
     .wakaru-btn {
       display: inline-flex;
       align-items: center;
@@ -2003,13 +1869,12 @@
       color: var(--ink);
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
     }
 
     .wakaru-btn:hover:not(:disabled) {
       background: rgba(36, 44, 56, 0.95);
       border-color: var(--ink-muted);
-      transform: translateY(-1px);
     }
 
     .wakaru-btn.voted {
@@ -2061,13 +1926,12 @@
       background: rgba(22, 27, 34, 0.85);
       color: var(--ink-muted);
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+      transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
     }
 
     .sub-react-btn:hover:not(:disabled) {
       border-color: var(--accent-pink);
       color: var(--accent-pink);
-      transform: translateY(-1px);
     }
 
     .sub-react-btn.active-deep,
@@ -2119,13 +1983,9 @@
     }
 
     .empty-state {
-      position: absolute;
-      left: 50%;
-      top: 45%;
-      transform: translate(-50%, -50%);
-      width: min(460px, 86vw);
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 24px 18px;
+      padding: 48px 18px;
       color: var(--ink-muted);
       font-weight: 500;
       font-size: 0.86rem;
@@ -2371,10 +2231,6 @@
       increment
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // =========================================================================
-    // 【ここにご自身の firebaseConfig を貼り付けてください】
-    // Firebaseコンソール > プロジェクト設定 > マイアプリ からコピーした内容に置き換えます
-    // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyAkAQ4ruDajQgAZ1NUkqNNl8sdfxQHJx9U",
       authDomain: "tetsu-bb810.firebaseapp.com",
@@ -2384,7 +2240,6 @@
       appId: "1:651155902738:web:a40c72ebb4b4e0e9fb63cb",
       measurementId: "G-R7Z9PMM4CV"
     };
-    // =========================================================================
 
     const VALID_ROOMS = [
       "おうりん",
@@ -2410,7 +2265,6 @@
       "哲学カフェ（一般）_テーマ": "哲学カフェ（一般）"
     };
 
-    // 1人1票（1つの投稿のみ）を保存するキー
     const SINGLE_VOTE_STORAGE_KEY = "popq_single_voted_post_id_v1";
 
     function loadSingleVotedIdFromStorage() {
@@ -2433,22 +2287,18 @@
       }
     }
 
-    const clientId = "c_" + Math.random().toString(36).slice(2, 9);
     const localRoomStore = new Map();
     const roomClosedStore = new Map();
-    const customOffsetsStore = new Map();
     const openFollowUpIds = new Set();
     const pickupDraftStore = new Map();
     let currentRoom = null;
     let teacherMode = false;
-    let activeOverlayView = "board"; // "board" | "ranking" | "pickup"
+    let activeOverlayView = "board";
     let myVotedPostId = loadSingleVotedIdFromStorage();
     const votedDeepIds = new Set();
     const knownPostIds = new Set();
-    const slamPlayedIds = new Set();
-    const activeLocalDrags = new Map();
+    const burstPlayedIds = new Set();
     const cardElements = new Map();
-    let lastDragPushAt = 0;
 
     let db = null;
     let firestoreEnabled = false;
@@ -2512,10 +2362,6 @@
 
     function isThemeRoom() {
       return isSubThemeRoom();
-    }
-
-    function isMapRoom() {
-      return Boolean(SUB_THEME_MAP[currentRoom]);
     }
 
     function isCafeGeneralRoom() {
@@ -2806,21 +2652,7 @@
       if (firestoreEnabled) {
         subscribeToRoom(currentRoom);
       } else {
-        render(null, null);
-      }
-
-      if (isMapRoom()) {
-        requestAnimationFrame(function () {
-          centerViewportHorizontally();
-        });
-      }
-    }
-
-    function centerViewportHorizontally() {
-      if (!isMapRoom()) return;
-      const maxScroll = boardViewport.scrollWidth - boardViewport.clientWidth;
-      if (maxScroll > 0) {
-        boardViewport.scrollLeft = Math.floor(maxScroll / 2);
+        render(null);
       }
     }
 
@@ -2871,7 +2703,7 @@
           const closed = docSnap.exists() ? Boolean((docSnap.data() || {}).closed) : false;
           roomClosedStore.set(roomName, closed);
           applyClosedStateUI();
-          render(null, null);
+          render(null);
         },
         function (err) {
           console.error("Room meta snapshot error:", err);
@@ -2884,7 +2716,7 @@
         function (snapshot) {
           if (currentRoom !== roomName) return;
           const nextPosts = [];
-          let newlyAddedSlamId = null;
+          let newlyAddedBurstId = null;
 
           snapshot.forEach(function (docSnap) {
             const data = docSnap.data() || {};
@@ -2897,26 +2729,19 @@
               followUps: Array.isArray(data.followUps) ? data.followUps : [],
               dialogues: Array.isArray(data.dialogues) ? data.dialogues : [],
               answered: Boolean(data.answered),
-              createdAt: Number(data.createdAt) || Date.now(),
-              dragRatioX: typeof data.dragRatioX === "number" ? data.dragRatioX : null,
-              dragRatioY: typeof data.dragRatioY === "number" ? data.dragRatioY : null,
-              dragBy: data.dragBy || null
+              createdAt: Number(data.createdAt) || Date.now()
             };
             nextPosts.push(post);
 
             if (!isInitialSnapshot && !knownPostIds.has(post.id)) {
-              newlyAddedSlamId = post.id;
+              newlyAddedBurstId = post.id;
             }
             knownPostIds.add(post.id);
           });
 
-          const wasFirstLoad = isInitialSnapshot;
           isInitialSnapshot = false;
           localRoomStore.set(roomName, nextPosts);
-          render(null, newlyAddedSlamId);
-          if (wasFirstLoad && isMapRoom()) {
-            centerViewportHorizontally();
-          }
+          render(newlyAddedBurstId);
         },
         function (err) {
           console.error("Firestore snapshot error:", err);
@@ -2932,12 +2757,6 @@
       const hh = String(d.getHours()).padStart(2, "0");
       const mm = String(d.getMinutes()).padStart(2, "0");
       return hh + ":" + mm;
-    }
-
-    function triggerBoardImpact() {
-      boardPanel.classList.remove("board-shake", "board-flash");
-      void boardPanel.offsetWidth;
-      boardPanel.classList.add("board-shake", "board-flash");
     }
 
     function attachDustBurst(card) {
@@ -2997,7 +2816,18 @@
       return (post.wakaru || 0) * 2 + (post.wantMore || 0) + fuCount + dlgCount;
     }
 
-    function getSortedPosts() {
+    // 常に投稿順（新しい投稿が先頭）で固定
+    function getChronologicalPosts() {
+      if (!currentRoom) return [];
+      const list = getLocalPosts(currentRoom).slice();
+      list.sort(function (a, b) {
+        return b.createdAt - a.createdAt;
+      });
+      return list;
+    }
+
+    // ランキング・ピックアップ用の投票順
+    function getRankedPosts() {
       if (!currentRoom) return [];
       const list = getLocalPosts(currentRoom).slice();
       list.sort(function (a, b) {
@@ -3029,7 +2859,7 @@
 
       post.dialogues = nextDialogues;
       pickupDraftStore.delete(post.id);
-      render(null, null);
+      render(null);
 
       if (firestoreEnabled && db) {
         try {
@@ -3042,7 +2872,7 @@
       }
     }
 
-    function renderPickup(sortedItems) {
+    function renderPickup(rankedItems) {
       const themeMode = isThemeRoom();
       const unitLabel = themeMode ? "票" : "わかる";
       const closed = isRoomClosed();
@@ -3056,13 +2886,10 @@
 
       pickupGrid.innerHTML = "";
 
-      const topThree = sortedItems.slice(0, 3);
+      const topThree = rankedItems.slice(0, 3);
       if (topThree.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.style.position = "static";
-        empty.style.transform = "none";
-        empty.style.margin = "24px auto";
         empty.textContent = "ピックアップ対象の投稿がありません。";
         pickupGrid.appendChild(empty);
         return;
@@ -3231,23 +3058,20 @@
       });
     }
 
-    function renderRanking(sortedItems) {
+    function renderRanking(rankedItems) {
       const themeMode = isThemeRoom();
       const unitLabel = themeMode ? "票" : "わかる";
       rankingList.innerHTML = "";
 
-      if (sortedItems.length === 0) {
+      if (rankedItems.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.style.position = "static";
-        empty.style.transform = "none";
-        empty.style.margin = "24px auto";
         empty.textContent = "ランキング対象のデータがありません。";
         rankingList.appendChild(empty);
         return;
       }
 
-      sortedItems.forEach(function (post, idx) {
+      rankedItems.forEach(function (post, idx) {
         const rankNum = idx + 1;
         const row = document.createElement("div");
         row.className = "rank-card";
@@ -3291,238 +3115,6 @@
       });
     }
 
-    function rectsOverlap(a, b, padX, padY) {
-      return !(
-        a.x + a.w + padX <= b.x ||
-        b.x + b.w + padX <= a.x ||
-        a.y + a.h + padY <= b.y ||
-        b.y + b.h + padY <= a.y
-      );
-    }
-
-    function getStageDimensions(itemCount) {
-      const viewportW = Math.max(boardViewport.clientWidth, 300);
-      if (isMapRoom()) {
-        const minMapWidth = itemCount > 4 ? 760 : 620;
-        const stageW = Math.max(viewportW, minMapWidth);
-        const cardW = viewportW < 520 ? 205 : 245;
-        return { stageW: stageW, cardW: cardW };
-      } else {
-        const cardW = Math.max(230, Math.min(280, Math.floor((viewportW - 44) / 3)));
-        return { stageW: viewportW, cardW: cardW };
-      }
-    }
-
-    function getGrownCardWidth(baseW, post, maxEng) {
-      const eng = getTotalEngagement(post);
-      if (eng <= 0 || maxEng <= 0) return baseW;
-      const ratio = Math.min(1, eng / Math.max(4, maxEng));
-      return Math.round(baseW + ratio * 52);
-    }
-
-    function computeCenterGravityNonOverlappingLayout(items, sizesMap, widthsMap) {
-      const dims = getStageDimensions(items.length);
-      const stageW = dims.stageW;
-      boardStage.style.width = stageW + "px";
-
-      const maxEng = items.reduce(function (m, it) {
-        return Math.max(m, getTotalEngagement(it));
-      }, 0);
-
-      const baseHeight = Math.max(580, Math.ceil(items.length / 2.3) * 165 + 200);
-      const cx = stageW / 2;
-      const cy = baseHeight / 2;
-
-      const placed = [];
-      const resultMap = new Map();
-
-      items.forEach(function (post, idx) {
-        const w = widthsMap.get(post.id) || dims.cardW;
-        const h = sizesMap.get(post.id) || 144;
-
-        const eng = getTotalEngagement(post);
-        const voteRatio = maxEng > 0 ? Math.max(0, Math.min(1, eng / maxEng)) : 0;
-        const rankFactor = items.length > 1 ? 1 - idx / (items.length - 1) : 1;
-        const attraction = Math.min(1, voteRatio * 0.74 + rankFactor * 0.26);
-
-        const goldenAngle = idx * 2.39996323;
-        const jitterAngle = (hashStringToUnit(post.id + "_ang") - 0.5) * 0.45;
-        const angle = goldenAngle + jitterAngle;
-
-        const maxRadiusX = Math.max(90, (stageW - w) * 0.44);
-        const maxRadiusY = Math.max(95, (baseHeight - h) * 0.42);
-
-        const desiredRadiusScale = Math.pow(1 - attraction * 0.88, 1.15);
-        const radiusJitter = 0.85 + hashStringToUnit(post.id + "_rad") * 0.3;
-
-        let targetCx = cx + Math.cos(angle) * maxRadiusX * desiredRadiusScale * radiusJitter;
-        let targetCy = cy + Math.sin(angle) * maxRadiusY * desiredRadiusScale * radiusJitter;
-
-        const customOffset = customOffsetsStore.get(post.id);
-        if (customOffset) {
-          targetCx += customOffset.dx;
-          targetCy += customOffset.dy;
-        }
-
-        let x = Math.max(8, Math.min(stageW - w - 8, targetCx - w / 2));
-        let y = Math.max(10, targetCy - h / 2);
-
-        const padX = 14;
-        const padY = 16;
-
-        let candidate = { x: x, y: y, w: w, h: h };
-        const hasCollision = function (rect) {
-          for (let k = 0; k < placed.length; k++) {
-            if (rectsOverlap(rect, placed[k], padX, padY)) {
-              return true;
-            }
-          }
-          return false;
-        };
-
-        if (hasCollision(candidate)) {
-          let found = false;
-          for (let step = 1; step <= 280; step++) {
-            const rStep = 14 * Math.sqrt(step);
-            const theta = step * 0.72 + jitterAngle;
-            const tryCx = targetCx + Math.cos(theta) * rStep;
-            const tryCy = targetCy + Math.sin(theta) * rStep * 0.85;
-            const clampedX = Math.max(8, Math.min(stageW - w - 8, tryCx - w / 2));
-            const clampedY = Math.max(10, tryCy - h / 2);
-            const testRect = { x: clampedX, y: clampedY, w: w, h: h };
-            if (!hasCollision(testRect)) {
-              candidate = testRect;
-              found = true;
-              break;
-            }
-          }
-
-          if (!found) {
-            let maxBottom = 10;
-            placed.forEach(function (p) {
-              if (p.y + p.h + padY > maxBottom) {
-                maxBottom = p.y + p.h + padY;
-              }
-            });
-            candidate = { x: x, y: maxBottom, w: w, h: h };
-          }
-        }
-
-        placed.push(candidate);
-        resultMap.set(post.id, {
-          x: candidate.x,
-          y: candidate.y,
-          w: w,
-          h: h,
-          z: idx === 0 && eng > 0 ? 40 : Math.max(6, 30 - idx)
-        });
-      });
-
-      let lowestBottom = 560;
-      placed.forEach(function (rect) {
-        if (rect.y + rect.h + 28 > lowestBottom) {
-          lowestBottom = rect.y + rect.h + 28;
-        }
-      });
-      boardStage.style.height = Math.max(560, lowestBottom) + "px";
-
-      return resultMap;
-    }
-
-    async function syncDragStateToFirestore(postId, ratioX, ratioY, isDragging) {
-      if (!firestoreEnabled || !db || !currentRoom) return;
-      try {
-        const docRef = doc(db, "popq_rooms", currentRoom, "posts", postId);
-        await updateDoc(docRef, {
-          dragRatioX: isDragging ? ratioX : null,
-          dragRatioY: isDragging ? ratioY : null,
-          dragBy: isDragging ? clientId : null
-        });
-      } catch (_err) {
-      }
-    }
-
-    function attachPointerDrag(card, post) {
-      card.addEventListener("pointerdown", function (e) {
-        if (e.target.closest("button") || e.target.closest("input") || e.target.closest("textarea")) {
-          return;
-        }
-        e.preventDefault();
-        card.setPointerCapture(e.pointerId);
-
-        const startLeft = parseFloat(card.style.left) || 0;
-        const startTop = parseFloat(card.style.top) || 0;
-
-        activeLocalDrags.set(post.id, {
-          pointerId: e.pointerId,
-          startX: e.clientX,
-          startY: e.clientY,
-          origLeft: startLeft,
-          origTop: startTop,
-          currLeft: startLeft,
-          currTop: startTop
-        });
-
-        card.classList.add("dragging-local");
-
-        const stageW = Math.max(boardStage.offsetWidth, 1);
-        const stageH = Math.max(boardStage.offsetHeight, 1);
-        syncDragStateToFirestore(post.id, startLeft / stageW, startTop / stageH, true);
-      });
-
-      card.addEventListener("pointermove", function (e) {
-        const drag = activeLocalDrags.get(post.id);
-        if (!drag || drag.pointerId !== e.pointerId) return;
-
-        const stageW = Math.max(boardStage.offsetWidth, 1);
-        const stageH = Math.max(boardStage.offsetHeight, 1);
-        const cardW = card.offsetWidth || 210;
-        const cardH = card.offsetHeight || 140;
-
-        const nextLeft = Math.max(0, Math.min(stageW - cardW, drag.origLeft + (e.clientX - drag.startX)));
-        const nextTop = Math.max(0, Math.min(stageH - cardH - 12, drag.origTop + (e.clientY - drag.startY)));
-
-        drag.currLeft = nextLeft;
-        drag.currTop = nextTop;
-        card.style.left = nextLeft + "px";
-        card.style.top = nextTop + "px";
-
-        const now = Date.now();
-        if (now - lastDragPushAt >= 75) {
-          lastDragPushAt = now;
-          syncDragStateToFirestore(post.id, nextLeft / stageW, nextTop / stageH, true);
-        }
-      });
-
-      function endLocalDrag(e) {
-        const drag = activeLocalDrags.get(post.id);
-        if (!drag || drag.pointerId !== e.pointerId) return;
-
-        const deltaX = drag.currLeft - drag.origLeft;
-        const deltaY = drag.currTop - drag.origTop;
-        const prevOffset = customOffsetsStore.get(post.id) || { dx: 0, dy: 0 };
-        customOffsetsStore.set(post.id, {
-          dx: prevOffset.dx + deltaX,
-          dy: prevOffset.dy + deltaY
-        });
-
-        activeLocalDrags.delete(post.id);
-        card.classList.remove("dragging-local");
-        if (card.hasPointerCapture(e.pointerId)) {
-          card.releasePointerCapture(e.pointerId);
-        }
-
-        post.dragRatioX = null;
-        post.dragRatioY = null;
-        post.dragBy = null;
-        syncDragStateToFirestore(post.id, null, null, false);
-        render(null, null);
-      }
-
-      card.addEventListener("pointerup", endLocalDrag);
-      card.addEventListener("pointercancel", endLocalDrag);
-    }
-
     function createCardElement(post) {
       const card = document.createElement("article");
       card.className = "bubble-item";
@@ -3562,7 +3154,6 @@
       const reactionGroup = document.createElement("div");
       reactionGroup.className = "reaction-group";
 
-      // メイン共感・投票ボタン（1人につき1つの投稿だけに1票・取り消しのみ可能）
       const wakaruBtn = document.createElement("button");
       wakaruBtn.type = "button";
       wakaruBtn.className = "wakaru-btn";
@@ -3573,7 +3164,6 @@
       wakaruBtn.appendChild(labelSpan);
       wakaruBtn.appendChild(countSpan);
 
-      // 質問したい（＋追加質問フォーム開閉）ボタン
       const deepBtn = document.createElement("button");
       deepBtn.type = "button";
       deepBtn.className = "sub-react-btn";
@@ -3605,7 +3195,6 @@
       actions.appendChild(reactionGroup);
       actions.appendChild(teacherActions);
 
-      // 追加質問フォーム
       const followUpBox = document.createElement("div");
       followUpBox.className = "followup-box";
 
@@ -3660,24 +3249,21 @@
         postData: post
       };
 
-      wakaruBtn.addEventListener("click", async function (e) {
-        e.stopPropagation();
+      wakaruBtn.addEventListener("click", async function () {
         if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
 
-        // すでに別の投稿に1票入れている場合は、他の投稿には投票できない
         if (myVotedPostId && myVotedPostId !== currentPost.id) {
           statusLine.textContent = "投票は1人1票（1つのコメントだけ）です。別のコメントに投票したい場合は今の投票を取り消してください。";
           return;
         }
 
-        // 自分が投票した投稿を押した場合のみ、1票を取り消せる
         if (myVotedPostId === currentPost.id) {
           myVotedPostId = null;
           saveSingleVotedIdToStorage(null);
           currentPost.wakaru = Math.max(0, currentPost.wakaru - 1);
           statusLine.textContent = "";
-          render(currentPost.id, null);
+          render(null);
 
           if (firestoreEnabled && db) {
             try {
@@ -3691,12 +3277,11 @@
           return;
         }
 
-        // まだどこにも投票していないので1票を入れる
         myVotedPostId = currentPost.id;
         saveSingleVotedIdToStorage(currentPost.id);
         currentPost.wakaru = (currentPost.wakaru || 0) + 1;
         statusLine.textContent = "";
-        render(currentPost.id, null);
+        render(null);
 
         if (firestoreEnabled && db) {
           try {
@@ -3709,8 +3294,7 @@
         }
       });
 
-      deepBtn.addEventListener("click", async function (e) {
-        e.stopPropagation();
+      deepBtn.addEventListener("click", async function () {
         if (!currentRoom || isRoomClosed()) return;
         const currentPost = card._refs.postData;
         const adding = !votedDeepIds.has(currentPost.id);
@@ -3724,7 +3308,7 @@
         }
         currentPost.wantMore = nextDeep;
         openFollowUpIds.add(currentPost.id);
-        render(currentPost.id, null);
+        render(null);
         requestAnimationFrame(function () {
           followUpInput.focus();
         });
@@ -3740,16 +3324,15 @@
         }
       });
 
-      followUpCancelBtn.addEventListener("click", function (e) {
-        e.stopPropagation();
+      followUpCancelBtn.addEventListener("click", function () {
         const currentPost = card._refs.postData;
         openFollowUpIds.delete(currentPost.id);
         followUpInput.value = "";
-        render(null, null);
+        render(null);
       });
 
       async function submitFollowUpQuestion(e) {
-        if (e) e.stopPropagation();
+        if (e) e.preventDefault();
         if (!currentRoom || isRoomClosed()) return;
         const qText = followUpInput.value.trim();
         if (!qText) {
@@ -3769,7 +3352,7 @@
         currentPost.followUps = nextFollowUps;
         followUpInput.value = "";
         openFollowUpIds.delete(currentPost.id);
-        render(currentPost.id, null);
+        render(null);
 
         if (firestoreEnabled && db) {
           try {
@@ -3790,13 +3373,12 @@
         }
       });
 
-      toggleAnsBtn.addEventListener("click", async function (e) {
-        e.stopPropagation();
+      toggleAnsBtn.addEventListener("click", async function () {
         if (!currentRoom) return;
         const currentPost = card._refs.postData;
         const nextAnswered = !currentPost.answered;
         currentPost.answered = nextAnswered;
-        render(null, null);
+        render(null);
 
         if (firestoreEnabled && db) {
           try {
@@ -3809,21 +3391,19 @@
         }
       });
 
-      delBtn.addEventListener("click", async function (e) {
-        e.stopPropagation();
+      delBtn.addEventListener("click", async function () {
         if (!currentRoom) return;
         const currentPost = card._refs.postData;
         const list = getLocalPosts(currentRoom);
         const idx = list.findIndex(function (x) { return x.id === currentPost.id; });
         if (idx !== -1) list.splice(idx, 1);
-        customOffsetsStore.delete(currentPost.id);
         openFollowUpIds.delete(currentPost.id);
         pickupDraftStore.delete(currentPost.id);
         if (myVotedPostId === currentPost.id) {
           myVotedPostId = null;
           saveSingleVotedIdToStorage(null);
         }
-        render(null, null);
+        render(null);
 
         if (firestoreEnabled && db) {
           try {
@@ -3834,22 +3414,22 @@
         }
       });
 
-      attachPointerDrag(card, post);
       return card;
     }
 
-    function render(floatingId, slamId) {
+    function render(burstId) {
       if (!currentRoom) return;
-      const items = getSortedPosts();
+      const items = getChronologicalPosts();
+      const rankedItems = getRankedPosts();
       const themeMode = isThemeRoom();
       const closed = isRoomClosed();
       const displayName = getDisplayRoomName(currentRoom);
       feedMeta.textContent = items.length + "件";
 
       if (activeOverlayView === "ranking") {
-        renderRanking(items);
+        renderRanking(rankedItems);
       } else if (activeOverlayView === "pickup") {
-        renderPickup(items);
+        renderPickup(rankedItems);
       }
 
       const visibleIds = new Set(items.map(function (it) { return it.id; }));
@@ -3857,14 +3437,11 @@
         if (!visibleIds.has(id)) {
           el.remove();
           cardElements.delete(id);
-          activeLocalDrags.delete(id);
         }
       }
 
       const existingEmpty = boardStage.querySelector(".empty-state");
       if (items.length === 0) {
-        boardStage.style.width = "100%";
-        boardStage.style.height = "520px";
         const emptyText = currentRoom === "哲学カフェ（一般）_テーマ"
           ? "【テーマ投稿・投票ボード】まだテーマが投稿されていません。「なぜ人はみんなでご飯を食べるのか？」など、普段疑問に思っている哲学テーマを投稿して投票してください。"
           : (isSubThemeRoom()
@@ -3886,33 +3463,22 @@
         existingEmpty.remove();
       }
 
-      const dims = getStageDimensions(items.length);
-      const maxEng = items.reduce(function (m, it) {
-        return Math.max(m, getTotalEngagement(it));
-      }, 0);
-
-      const sizesMap = new Map();
-      const widthsMap = new Map();
+      const topRankId = rankedItems.length > 0 ? rankedItems[0].id : null;
 
       items.forEach(function (post, idx) {
         let card = cardElements.get(post.id);
         if (!card) {
           card = createCardElement(post);
           cardElements.set(post.id, card);
-          boardStage.appendChild(card);
         }
 
         const refs = card._refs;
         refs.postData = post;
 
-        const grownW = getGrownCardWidth(dims.cardW, post, maxEng);
-        widthsMap.set(post.id, grownW);
-        card.style.width = grownW + "px";
-
         const eng = getTotalEngagement(post);
         const votes = post.wakaru || 0;
         card.classList.remove("glow-lv1", "glow-lv2", "glow-lv3", "is-center-star");
-        if (votes >= 6 || eng >= 10 || (idx === 0 && (votes >= 3 || eng >= 5))) {
+        if (votes >= 6 || eng >= 10 || (post.id === topRankId && (votes >= 3 || eng >= 5))) {
           card.classList.add("glow-lv3", "is-center-star");
         } else if (votes >= 3 || eng >= 5) {
           card.classList.add("glow-lv2");
@@ -3984,64 +3550,14 @@
         refs.teacherActions.classList.toggle("visible", teacherMode);
         refs.toggleAnsBtn.textContent = post.answered ? "未完了に戻す" : "完了にする";
 
-        sizesMap.set(post.id, card.offsetHeight || 144);
-      });
+        boardStage.appendChild(card);
 
-      const layoutMap = computeCenterGravityNonOverlappingLayout(items, sizesMap, widthsMap);
-      const stageW = Math.max(boardStage.offsetWidth, 1);
-      const stageH = Math.max(boardStage.offsetHeight, 1);
-
-      items.forEach(function (post) {
-        const card = cardElements.get(post.id);
-        if (!card) return;
-        const pos = layoutMap.get(post.id);
-
-        if (floatingId && post.id === floatingId) {
-          card.classList.remove("floating-wake");
-          void card.offsetWidth;
-          card.classList.add("floating-wake");
-        }
-
-        if (slamId && post.id === slamId && !slamPlayedIds.has(post.id)) {
-          slamPlayedIds.add(post.id);
-          card.classList.add("slam-enter");
-          triggerBoardImpact();
+        if (burstId && post.id === burstId && !burstPlayedIds.has(post.id)) {
+          burstPlayedIds.add(post.id);
           attachDustBurst(card);
-        }
-
-        card.style.width = pos.w + "px";
-        card.style.zIndex = String(pos.z);
-
-        const localDrag = activeLocalDrags.get(post.id);
-        const isRemoteDragging =
-          !localDrag &&
-          post.dragBy &&
-          post.dragBy !== clientId &&
-          typeof post.dragRatioX === "number" &&
-          typeof post.dragRatioY === "number";
-
-        card.classList.toggle("dragging-remote", Boolean(isRemoteDragging));
-
-        if (localDrag) {
-          card.style.left = localDrag.currLeft + "px";
-          card.style.top = localDrag.currTop + "px";
-        } else if (isRemoteDragging) {
-          const rx = Math.max(0, Math.min(stageW - pos.w, post.dragRatioX * stageW));
-          const ry = Math.max(0, Math.min(stageH - 130, post.dragRatioY * stageH));
-          card.style.left = rx + "px";
-          card.style.top = ry + "px";
-        } else {
-          card.style.left = pos.x + "px";
-          card.style.top = pos.y + "px";
         }
       });
     }
-
-    window.addEventListener("resize", function () {
-      if (currentRoom) {
-        render(null, null);
-      }
-    });
 
     enterRoomBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -4095,10 +3611,7 @@
         followUps: [],
         dialogues: [],
         answered: false,
-        createdAt: Date.now(),
-        dragRatioX: null,
-        dragRatioY: null,
-        dragBy: null
+        createdAt: Date.now()
       };
 
       knownPostIds.add(postId);
@@ -4108,7 +3621,7 @@
       bodyInput.value = "";
       statusLine.textContent = "";
       showFloatingPostAnnounce(newPost);
-      render(null, postId);
+      render(postId);
 
       if (firestoreEnabled && db) {
         try {
@@ -4120,10 +3633,7 @@
             followUps: [],
             dialogues: [],
             answered: false,
-            createdAt: newPost.createdAt,
-            dragRatioX: null,
-            dragRatioY: null,
-            dragBy: null
+            createdAt: newPost.createdAt
           });
         } catch (err) {
           console.error("Failed to save post to Firestore:", err);
@@ -4140,7 +3650,7 @@
         activeOverlayView = "board";
         applyOverlayViewUI();
       }
-      render(null, null);
+      render(null);
     });
 
     toggleCloseBtn.addEventListener("click", async function () {
@@ -4151,7 +3661,7 @@
       statusLine.textContent = nextClosed
         ? "「" + getDisplayRoomName(currentRoom) + "」を締め切りました"
         : "「" + getDisplayRoomName(currentRoom) + "」の受付を再開しました";
-      render(null, null);
+      render(null);
 
       if (firestoreEnabled && db) {
         try {
@@ -4166,36 +3676,35 @@
       if (!currentRoom) return;
       activeOverlayView = activeOverlayView === "pickup" ? "board" : "pickup";
       applyOverlayViewUI();
-      render(null, null);
+      render(null);
     });
 
     closePickupBtn.addEventListener("click", function () {
       activeOverlayView = "board";
       applyOverlayViewUI();
-      render(null, null);
+      render(null);
     });
 
     toggleRankingBtn.addEventListener("click", function () {
       if (!currentRoom) return;
       activeOverlayView = activeOverlayView === "ranking" ? "board" : "ranking";
       applyOverlayViewUI();
-      render(null, null);
+      render(null);
     });
 
     closeRankingBtn.addEventListener("click", function () {
       activeOverlayView = "board";
       applyOverlayViewUI();
-      render(null, null);
+      render(null);
     });
 
     resetRoomBtn.addEventListener("click", async function () {
       if (!currentRoom) return;
       localRoomStore.set(currentRoom, []);
-      customOffsetsStore.clear();
       openFollowUpIds.clear();
       pickupDraftStore.clear();
       statusLine.textContent = "「" + getDisplayRoomName(currentRoom) + "」の投稿を全消去しました";
-      render(null, null);
+      render(null);
 
       if (firestoreEnabled && db) {
         try {
